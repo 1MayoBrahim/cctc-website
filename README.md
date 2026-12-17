@@ -20,34 +20,20 @@ Permanent rebuild of [cctc-td.ca](https://cctc-td.ca), migrating from WordPress 
 
 ## Local setup
 
-Prerequisites: **Node 20+**, **pnpm 9+**, the **Supabase CLI** (`npm i -g supabase`), **Docker** (for local Postgres).
+Use Node 24 and npm with the checked-in package-lock.json. See [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) for implemented features and release blockers. The stack overview includes planned integrations.
 
 ```bash
-pnpm install
-cp .env.example .env.local
-# Fill in NEXT_PUBLIC_SUPABASE_ANON_KEY and SUPABASE_SERVICE_ROLE_KEY from
-# the Supabase dashboard: Settings → API. Leave Stripe/Resend/Sentry blank
-# until those phases.
-
-supabase start                 # starts local Postgres, Auth, Storage
-supabase db push               # applies migrations/0001_init.sql
-pnpm db:types                  # generates lib/supabase/database.types.ts
-
-pnpm dev                       # http://localhost:3000
+npm ci
+# Create .env.local with NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY.
+# For public UI testing only, use http://127.0.0.1:54321 and local-test-only.
+# Set NEXT_PUBLIC_SITE_URL to the public origin before building for release.
+npm run dev
 ```
 
-## Scripts
-
-- `pnpm dev` — Next.js dev server
-- `pnpm build` — production build
-- `pnpm check` — Biome lint + format in one pass
-- `pnpm typecheck` — strict TS check, no emit
-- `pnpm test` — Vitest unit tests
-- `pnpm test:e2e` — Playwright end-to-end
-- `pnpm test:a11y` — accessibility suite (axe-core)
-- `pnpm db:push` — apply Supabase migrations to the linked project
-- `pnpm db:reset` — nuke and rebuild local DB from migrations
-- `pnpm db:types` — regenerate TS types from the DB schema
+Keep private keys out of .env.example and browser code. No service key is needed for the public pages.
+Run npm run check, npm run typecheck, npm test, npm run build, then npm run test:e2e (includes axe).
+Playwright needs Chromium installed via npx playwright install chromium.
+Test SQL only against disposable local instances. The db:push and db:types scripts target a linked project. Do not run them as local setup.
 
 ## Project layout
 
@@ -78,17 +64,8 @@ pnpm dev                       # http://localhost:3000
 
 Vercel: import the repo, set env vars (see `.env.example`), point the custom domain `cctc-td.ca` once the production build is reviewed. DNS A/AAAA records move from WHC to Vercel at launch; **MX records stay with WHC** so email keeps working. DKIM/SPF/DMARC TXT records for Resend go in the WHC DNS panel.
 
-## Security posture
-
-- All writes go through Server Actions / API routes. **No service-role key in the browser.**
-- Row-Level Security is on for every app-schema table — see `supabase/migrations/0001_init.sql`.
-- CSP, HSTS, Permissions-Policy, Referrer-Policy sent via `next.config.ts`.
-- Stripe webhook signature verification is mandatory (Phase 5).
-- Loi 25 / PIPEDA: cookie consent recorded on `profiles`, data-residency `ca-central-1`.
-- Tax receipts kept 7 years (CRA requirement); intake docs purged on request.
-
 ## Contributing
 
-- **Branch from `main`.** PRs run lint + typecheck + build; tests run when `tests/**/*.spec.ts` exists.
+- **Branch from `main`.** PRs run lint + typecheck + build; unit and Chromium tests run on every PR.
 - **Never** mark pre-launch content as the live site's data — placeholder content must be clearly flagged.
 - Update the plan doc (`docs/01-phase1-audit-and-plan.md`) when scope changes; don't let it drift.

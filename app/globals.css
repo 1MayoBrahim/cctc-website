@@ -14,18 +14,18 @@
   --font-mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, monospace;
 
   /* Brand palette (editorial, from Chadian flag, desaturated) */
-  --color-ink-950: #0b1830;         /* deep navy — primary surface dark */
-  --color-ink-900: #101418;         /* near-black ink */
+  --color-ink-950: #0b1830; /* deep navy — primary surface dark */
+  --color-ink-900: #101418; /* near-black ink */
   --color-ink-700: #1f2a44;
-  --color-paper-50: #fbf8f1;        /* warm paper */
-  --color-paper-100: #f6f1e8;       /* page background */
+  --color-paper-50: #fbf8f1; /* warm paper */
+  --color-paper-100: #f6f1e8; /* page background */
   --color-paper-200: #ebe4d4;
-  --color-ember-600: #c94436;       /* accent, from flag red */
+  --color-ember-600: #c94436; /* accent, from flag red */
   --color-ember-700: #a9372c;
-  --color-saffron-500: #e6b23b;     /* secondary accent, from flag yellow */
+  --color-saffron-500: #e6b23b; /* secondary accent, from flag yellow */
   --color-saffron-600: #c7962a;
-  --color-fog-500: #7889a4;         /* neutral — NOT for body text on paper (WCAG fail) */
-  --color-fog-700: #4a5a76;         /* for muted text on paper */
+  --color-fog-500: #7889a4; /* neutral — NOT for body text on paper (WCAG fail) */
+  --color-fog-700: #4a5a76; /* for muted text on paper */
 
   /* Semantic tokens */
   --color-background: var(--color-paper-100);
@@ -66,6 +66,7 @@
   }
 
   body {
+    overflow-wrap: anywhere;
     background: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-body);
@@ -73,7 +74,10 @@
     line-height: 1.6;
   }
 
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: var(--font-display);
     letter-spacing: -0.015em;
     line-height: 1.1;
@@ -92,7 +96,9 @@
 
   /* Honor prefers-reduced-motion everywhere */
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
@@ -112,7 +118,14 @@
     color: var(--color-paper-50);
     border-radius: 0 0 var(--radius-md) 0;
   }
-  .skip-link:focus { left: 0; }
+  .skip-link:focus {
+    position: relative;
+    display: inline-block;
+    left: 0;
+  }
 
-  .container-prose { max-width: var(--container-prose); margin-inline: auto; }
+  .container-prose {
+    max-width: var(--container-prose);
+    margin-inline: auto;
+  }
 }

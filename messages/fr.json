@@ -1,4 +1,51 @@
 {
+  "directory": {
+    "title": "Services communautaires",
+    "lead": "Vous cherchez un premier emploi, du soutien pour un proche ou des occasions de rencontrer d’autres familles ? Le CCTC vous aide à trouver les ressources qui répondent à vos besoins.",
+    "contact": "Nous joindre",
+    "privacy": "Pour un premier contact, décrivez votre besoin en quelques mots. Évitez d’envoyer des documents ou des renseignements sensibles par courriel.",
+    "limits": "Nous offrons de l’information générale et de l’orientation. Pour un avis juridique, un diagnostic ou des soins, consultez un professionnel autorisé.",
+    "law": {
+      "title": "Information juridique",
+      "description": "Mieux comprendre vos droits et trouver une clinique juridique ou un professionnel du droit."
+    },
+    "arrival": {
+      "title": "Immigration et installation",
+      "description": "Repérer les services d’accueil, les cours de français et les ressources pour vos démarches d’installation."
+    },
+    "family": {
+      "title": "Accueil et entraide familiale",
+      "description": "Trouver de l’aide pour les besoins du quotidien et créer des liens avec d’autres familles."
+    },
+    "work": {
+      "title": "Emploi et insertion professionnelle",
+      "description": "Identifier les ressources pour préparer votre candidature, faire reconnaître vos compétences ou trouver une formation."
+    },
+    "wellness": {
+      "title": "Santé mentale et soutien psychosocial",
+      "description": "Trouver un espace d’écoute ou un service de soutien adapté en période de stress ou d’isolement."
+    },
+    "youth": {
+      "title": "Jeunesse et éducation",
+      "description": "Explorer les possibilités d’aide aux devoirs, de mentorat et de soutien à la réussite scolaire."
+    },
+    "women": {
+      "title": "Autonomie des femmes et des familles",
+      "description": "Découvrir des réseaux d’entraide et des ressources pour gagner en autonomie financière et sociale."
+    },
+    "seniors": {
+      "title": "Aînés et inclusion sociale",
+      "description": "Trouver des activités de proximité et des occasions d’échanger entre générations."
+    },
+    "dialogue": {
+      "title": "Médiation communautaire",
+      "description": "Chercher des ressources pour rétablir le dialogue et résoudre un différend dans le respect de chacun."
+    },
+    "culture": {
+      "title": "Culture et vie communautaire",
+      "description": "Découvrir des activités pour partager les traditions tchadiennes et rencontrer des membres de la communauté."
+    }
+  },
   "meta": {
     "siteName": "Centre Communautaire Tchadien du Canada",
     "siteShortName": "CCTC",

@@ -1,4 +1,51 @@
 {
+  "directory": {
+    "title": "Community services",
+    "lead": "Looking for your first job, help for a loved one or a chance to meet other families? CCTC can help you find resources that fit your needs.",
+    "contact": "Contact us",
+    "privacy": "Start with a brief description of what you need. Please keep sensitive details and documents out of your email.",
+    "limits": "We provide general information and referrals. For legal advice, diagnosis or treatment, consult a licensed professional.",
+    "law": {
+      "title": "Legal information",
+      "description": "Learn about your rights and find a legal clinic or a qualified legal professional."
+    },
+    "arrival": {
+      "title": "Immigration and settlement",
+      "description": "Find newcomer services, French classes and practical resources for settling in Canada."
+    },
+    "family": {
+      "title": "Family support",
+      "description": "Find help with everyday needs and connect with other families."
+    },
+    "work": {
+      "title": "Employment and training",
+      "description": "Find resources to prepare job applications, get your qualifications recognized or explore training options."
+    },
+    "wellness": {
+      "title": "Mental health and psychosocial support",
+      "description": "Find someone to listen or a support service that suits your needs when you feel stressed or isolated."
+    },
+    "youth": {
+      "title": "Youth and education",
+      "description": "Explore homework help, mentoring and other ways to support success at school."
+    },
+    "women": {
+      "title": "Women and family empowerment",
+      "description": "Connect with peer networks and resources for greater financial and social independence."
+    },
+    "seniors": {
+      "title": "Seniors and social inclusion",
+      "description": "Find local activities and opportunities to connect across generations."
+    },
+    "dialogue": {
+      "title": "Community mediation",
+      "description": "Find resources to reopen communication and resolve disagreements respectfully."
+    },
+    "culture": {
+      "title": "Culture and community life",
+      "description": "Discover activities where you can share Chadian traditions and meet other community members."
+    }
+  },
   "meta": {
     "siteName": "Chadian Community Centre of Canada",
     "siteShortName": "CCTC",
