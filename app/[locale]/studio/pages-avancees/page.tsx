@@ -205,6 +205,7 @@ export default async function AdvancedPages({ params, searchParams }: Props) {
           action={save.bind(null, en)}
           en={en}
           initial={defaults.blocks}
+          initialLocale={defaults.locale}
         >
           {row && (
             <>

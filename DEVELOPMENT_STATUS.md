@@ -17,7 +17,7 @@ Only three Supabase dependencies were installed. Lint, typecheck, unit, E2E, axe
 
 ## Local validation
 
-Biome lint and check, TypeScript, 48 Vitest cases, production build and 44 Chromium tests passed. Fifteen public routes in both locales were checked for language, canonical URL, keyboard skip navigation, browser exceptions, horizontal overflow and axe WCAG A/AA rules at 360, 768 and 1280 px. Use localhost for the local Next server. A test bound to 127.0.0.1 redirected repeatedly during locale rewrites. Verify host handling in preview.
+Biome lint and check, TypeScript, 50 Vitest cases, production build and 45 Chromium tests passed. Fifteen public routes in both locales were checked for language, canonical URL, keyboard skip navigation, browser exceptions, horizontal overflow and axe WCAG A/AA rules at 360, 768 and 1280 px. Use localhost for the local Next server. A test bound to 127.0.0.1 redirected repeatedly during locale rewrites. Verify host handling in preview.
 
 ## Database and release risks
 
@@ -53,7 +53,7 @@ Both migrations and supabase/tests/access.sql passed on isolated PostgreSQL 15 w
 - /inscription-evenement and /demande-service require verified email and consent. Registration locks each event for the seat check and rejects started events. Intake records a service and email follow-up preference. No file collection. /studio/suivi lists registrations and lets authorized staff advance service requests. Administrators see unassigned requests. Staff assignment controls and notifications are pending.
 - /faire-un-don uses a separate test ledger for verified account holders. Only one-time whole CAD amounts from 1 to 10000 are supported. Stripe integration tests use simulated HTTP responses. No live checkout, monthly donations, official receipts or donor portal. See [staging](docs/staging.md).
 - Added a bilingual privacy draft, home organization data, dynamic sitemap, crawler controls and partial CSP. Indexing is off by default. Privacy officer details, retention schedule, provider disclosures, review by CCTC and manual accessibility checks are pending. CSP does not yet lock down script sources.
-- All 15 local migrations and 13 rollback suites passed on a disposable PostgreSQL instance. The offline staging checker accepted synthetic isolated settings and rejected indexing. No preview environment or external account was provisioned.
+- All 16 local migrations and 14 rollback suites passed on a disposable PostgreSQL instance. The offline staging checker accepted synthetic isolated settings and rejected indexing. No preview environment or external account was provisioned.
 
 ## December 17 integration
 
@@ -61,10 +61,13 @@ Both migrations and supabase/tests/access.sql passed on isolated PostgreSQL 15 w
 - The simple editor handles one prose block. Administrators can use /studio/pages-avancees to add, reorder and remove headings, prose, callouts, link grids and local images visually. The live preview shows completed blocks before saving, with links disabled to avoid leaving the form. The editor keeps the existing JSON schema and an optional JSON mode. Undo restores the last removed block before saving. Choose Draft to keep a new page private. Saving a published page changes it immediately. New pages start blank. Use a local path such as /brand/cctc.png for images. External HTTP(S) links are supported. Verify any imported media paths before migration because invalid blocks prevent public rendering.
 - Apply 0013 through 0015 in sequence after 0012 on an isolated staging database. Migration 0015 restricts updates to both old and new page structures so staff cannot replace an advanced page through the API. Review legacy empty arrays as an administrator. The local SQL checks use simulated Auth and Storage.
 
+- Studio /studio/medias lets administrators upload private JPEG, PNG or WebP photos, organize them by folder, search by folder or title and publish with bilingual alternative text. The image picker copies the selected language's description into each page, where editors can customize it. Later metadata edits leave existing descriptions intact. Withdrawal hides library images and captions from public resource pages. Original static assets remain independent. No permanent deletion or replacement of stored objects.
+- Migration 0016 creates the private studio-media bucket and media metadata table. Sharp is now an explicit dependency. Uploads are limited to 5 MiB and 25 megapixels and converted to a single WebP up to 2048 pixels per side. Local test fixtures exercise the HTTP flow. Real Storage integration still requires isolated staging.
+
 ## Priorities
 
 1. Finish Phase 2 in a disposable Supabase stack. Test actual Auth, session expiry, assigned and unrelated staff, privacy boundaries and all policies in CI. Verify private buckets in staging and add signed access, audit coverage, consent records and retention procedures. Review Law 25 and Canadian privacy obligations with counsel. Configure CSP, monitoring and rate limits. No compliance sign-off yet.
 2. Validate the canonical domain (brief and plan differ), contact details, logo, licensed photos, typography and content. Complete design-system review, manual keyboard and screen reader checks, Lighthouse and cross-browser testing. Build reported 103 kB first-load JS. No measured LCP or CLS yet.
 3. Validate mission, vision and values. Complete history, governance details and verified board, service details, original events, six original posts and FAQ. Validate standalone programs/projects scope. Many legacy redirects still target absent pages or differ from planned language and retirement rules. Expand structured data, verify redirects and add feeds.
 4. Verify the test checkout on an isolated Stripe account, implement recurring gifts and refund reconciliation, and validate receipt rules before real payments. Add volunteer scheduling and transactional notifications.
-5. Expand Studio with media management, role-specific dashboards and content migration. Confirm hosting and launch approvals before any deployment or DNS changes.
+5. Expand Studio with homepage controls, role-specific dashboards and content migration. Confirm hosting and launch approvals before any deployment or DNS changes.

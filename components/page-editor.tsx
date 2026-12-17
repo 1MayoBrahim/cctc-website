@@ -5,6 +5,7 @@ import { type ReactNode, useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { BlockFields } from "./block-fields";
 import { Blocks } from "./blocks";
+import { MediaPicker } from "./media-picker";
 
 const templates: Block[] = [
   { type: "prose", text: "" },
@@ -37,14 +38,17 @@ function Save({ en }: { en: boolean }) {
 export function PageEditor({
   en,
   initial,
+  initialLocale,
   action,
   children,
 }: {
   en: boolean;
   initial: string;
+  initialLocale: string;
   action: (form: FormData) => Promise<void>;
   children: ReactNode;
 }) {
+  const [locale, setLocale] = useState(initialLocale);
   const names = en
     ? {
         prose: "paragraph",
@@ -131,6 +135,10 @@ export function PageEditor({
     <form
       className="min-w-0 space-y-5"
       action={action}
+      onChange={(e) => {
+        const field = e.target;
+        if (field instanceof HTMLSelectElement && field.name === "locale") setLocale(field.value);
+      }}
       onSubmit={(e) => {
         if (!valid) {
           e.preventDefault();
@@ -208,6 +216,17 @@ export function PageEditor({
                   </button>
                 </div>
               </div>
+              {block.type === "media" && (
+                <MediaPicker
+                  en={en}
+                  locale={locale}
+                  choose={(src, alt) =>
+                    setRows(
+                      rows.map((r) => (r.id === id ? { id, block: { ...block, src, alt } } : r)),
+                    )
+                  }
+                />
+              )}
               <BlockFields
                 en={en}
                 block={block}

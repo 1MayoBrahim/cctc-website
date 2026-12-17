@@ -9,6 +9,7 @@ export default defineConfig({
     command: "npm run build && npm run start -- --hostname localhost --port 3178",
     url: baseURL,
     env: {
+      NEXT_PUBLIC_SITE_URL: baseURL,
       NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:3179",
       SUPABASE_SERVICE_ROLE_KEY: "fixture-service",
       RESEND_API_KEY: "",

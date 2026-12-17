@@ -7,6 +7,7 @@ import {
   Files,
   Handshake,
   History,
+  Image as ImageIcon,
   LayoutDashboard,
   Newspaper,
 } from "lucide-react";
@@ -26,6 +27,7 @@ export function StudioNavigation({ admin }: { admin: boolean }) {
     ["/contenu", en ? "News and events" : "Nouvelles et activités", Newspaper, false],
     ["/services", en ? "Services and pages" : "Services et pages", Files, false],
     ["/pages-avancees", en ? "Advanced pages" : "Pages avancées", BlocksIcon, true],
+    ["/medias", en ? "Media library" : "Médiathèque", ImageIcon, true],
     ["/partenaires", en ? "Partners" : "Partenaires", Handshake, false],
     ["/journal", en ? "Audit log" : "Journal d’audit", History, true],
   ] as const;

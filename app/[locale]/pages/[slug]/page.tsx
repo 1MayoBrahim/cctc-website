@@ -3,6 +3,7 @@ import { pageBlocks, slug } from "@/lib/catalog";
 import { createClient } from "@/lib/supabase/server";
 import { notFound } from "next/navigation";
 import { cache } from "react";
+import { z } from "zod";
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ locale: string; slug: string }> };
 const read = cache(async (locale: string, id: string) => {
@@ -19,8 +20,27 @@ const read = cache(async (locale: string, id: string) => {
   if (error) throw new Error("Unable to load resource");
   const parsed = pageBlocks.safeParse(data?.blocks);
   if (!data || !parsed.success) notFound();
+  // Omit captions and alternative text as well as the image after withdrawal.
+  const prefix = "/api/media/";
+  const ids = parsed.data.flatMap((b) => {
+    if (b.type !== "media" || !b.src.startsWith(prefix) || !b.src.endsWith(".webp")) return [];
+    const id = b.src.slice(prefix.length, -5);
+    return z.string().uuid().safeParse(id).success ? [id] : [];
+  });
+  const visible = new Set<string>();
+  if (ids.length) {
+    const result = await client
+      .from("studio_media")
+      .select("id")
+      .in("id", ids)
+      .eq("published", true);
+    for (const row of result.data ?? []) visible.add(`${prefix + row.id}.webp`);
+  }
+  const blocks = parsed.data.filter(
+    (b) => b.type !== "media" || !b.src.startsWith(prefix) || visible.has(b.src),
+  );
   const firstProse = parsed.data.find((b) => b.type === "prose");
-  return { title: data.title, blocks: parsed.data, description: firstProse?.text ?? null };
+  return { title: data.title, blocks, description: firstProse?.text ?? null };
 });
 export async function generateMetadata({ params }: Props) {
   const { locale, slug } = await params;

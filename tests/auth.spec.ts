@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { expect, test } from "@playwright/test";
 import { serveEditorial } from "./editorial-fixtures";
@@ -26,8 +27,61 @@ let reviewedVolunteer = false;
 let reviewedMember = false;
 let volunteered = false;
 let advancedPage: Record<string, unknown> | undefined;
+let media: Record<string, unknown> | undefined;
+const images = new Map<string, Buffer>();
 const auth = createServer(async (req, res) => {
   res.setHeader("Content-Type", "application/json");
+
+  const path = new URL(req.url ?? "/", "http://localhost").pathname;
+  const object = path.match(
+    /^\/storage\/v1\/object\/(?:authenticated\/)?studio-media\/([a-f0-9-]+)\.webp$/i,
+  );
+  const imageId = object?.[1];
+  if (imageId && req.headers.authorization === "Bearer fixture-service") {
+    if (req.method === "POST") {
+      const chunks: Buffer[] = [];
+      for await (const chunk of req) chunks.push(chunk);
+      const bytes = Buffer.concat(chunks);
+      if (bytes.toString("ascii", 0, 4) !== "RIFF" || bytes.toString("ascii", 8, 12) !== "WEBP") {
+        res.writeHead(400).end();
+        return;
+      }
+      images.set(imageId, bytes);
+      res.end(JSON.stringify({ Key: `studio-media/${imageId}.webp`, Id: imageId }));
+      return;
+    }
+    if (req.method === "GET" && images.has(imageId)) {
+      res.writeHead(200, { "Content-Type": "image/webp" }).end(images.get(imageId));
+      return;
+    }
+    res.writeHead(404).end();
+    return;
+  }
+  if (path === "/rest/v1/studio_media" && role === "admin" && req.method === "POST") {
+    let body = "";
+    for await (const chunk of req) body += chunk;
+    const payload = JSON.parse(body);
+    media = Array.isArray(payload) ? payload[0] : payload;
+    res.writeHead(201).end(JSON.stringify([media]));
+    return;
+  }
+  if (path === "/rest/v1/studio_media" && req.method === "PATCH" && role === "admin" && media) {
+    let body = "";
+    for await (const chunk of req) body += chunk;
+    media = { ...media, ...JSON.parse(body) };
+    res.end(JSON.stringify([media]));
+    return;
+  }
+  if (path === "/rest/v1/studio_media" && req.method === "GET") {
+    const publishedOnly =
+      new URL(req.url ?? "/", "http://localhost").searchParams.get("published") === "eq.true";
+    res.end(
+      JSON.stringify(
+        media && (media.published || (!publishedOnly && role === "admin")) ? [media] : [],
+      ),
+    );
+    return;
+  }
 
   if (req.url === "/rest/v1/partners" && req.method === "POST" && role === "staff") {
     let body = "";
@@ -506,6 +560,93 @@ test("admin publishes a rich page through the block editor", async ({ page }) =>
   } finally {
     role = "member";
     advancedPage = undefined;
+  }
+});
+
+test("admin uploads a verified image and chooses it in the visual editor", async ({ page }) => {
+  role = "admin";
+  try {
+    await page.goto("/en/connexion");
+    await page.getByLabel("Email address").fill(user.email);
+    await page.getByLabel("Password").fill("fictional-test-password");
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await expect(page.getByText(user.email)).toBeVisible();
+    const title = "Community centre logo";
+    const alt = "CCTC emblem";
+    const upload = (buffer: Buffer) =>
+      page.request.post("/api/studio/media", {
+        headers: { origin: "http://localhost:3178" },
+        maxRedirects: 0,
+        multipart: {
+          locale: "en",
+          title,
+          folder: "brand",
+          alt_fr: "Emblème du CCTC",
+          alt_en: alt,
+          published: "on",
+          file: { name: "photo.png", mimeType: "image/png", buffer },
+        },
+      });
+    const invalid = await upload(Buffer.from("not an image"));
+    expect(invalid.headers().location).toMatch(/\/en\/studio\/medias\?error=image$/);
+    expect(images.size).toBe(0);
+    expect(media).toBeUndefined();
+    const valid = await upload(await readFile("public/brand/cctc.png"));
+    expect(valid.headers().location).toMatch(/\/en\/studio\/medias\?saved=1$/);
+    expect(images.size).toBe(1);
+    expect(media).toMatchObject({
+      id: [...images.keys()][0],
+      title,
+      folder: "brand",
+      alt_fr: "Emblème du CCTC",
+      alt_en: alt,
+      published: true,
+    });
+    await page.goto("/en/studio/medias");
+    await expect(page.getByText(title, { exact: true }).first()).toBeVisible();
+    await page.goto("/en/studio/pages-avancees");
+    await page.getByRole("button", { name: "Add image" }).click();
+    await page.getByRole("button", { name: "Choose from library" }).click();
+    await page.getByRole("button", { name: new RegExp(title) }).click();
+    await expect(page.getByRole("textbox", { name: "Alternative text" })).toHaveValue(alt);
+    const preview = page.locator("section").filter({
+      has: page.getByRole("heading", { level: 2, name: "Live preview" }),
+    });
+    const image = preview.getByRole("img", { name: alt });
+    await image.scrollIntoViewIfNeeded();
+    await expect(image).toBeVisible();
+    await expect
+      .poll(() => image.evaluate((node: HTMLImageElement) => node.naturalWidth))
+      .toBeGreaterThan(0);
+    await page.getByLabel("Caption (optional)").fill("Image caption");
+    const src = await image.getAttribute("src");
+    if (!src) throw Error("Missing image");
+    await page.locator("[name=slug]").fill("photo-page");
+    await page.locator("[name=title]").fill("Photo page");
+    await page.locator("[name=status]").selectOption("published");
+    await page.getByRole("button", { name: "Save", exact: true }).click();
+    await expect(page).toHaveURL(/saved=1/);
+    await page.goto("/en/pages/photo-page");
+    await expect(page.getByAltText(alt)).toBeVisible();
+    await expect(page.getByText("Image caption")).toBeVisible();
+    await page.goto("/en/studio/medias");
+    await page.locator("summary").filter({ hasText: "Edit details" }).click();
+    await page.getByRole("checkbox", { name: /Publish this image/ }).uncheck();
+    await page.getByRole("button", { name: "Save changes" }).click();
+    await expect(page).toHaveURL(/saved=1/);
+    await expect(page.getByText("Private", { exact: true })).toBeVisible();
+    role = "staff";
+    expect((await upload(Buffer.from("blocked"))).status()).toBe(403);
+    expect((await page.request.get(src)).status()).toBe(404);
+    await page.goto("/en/pages/photo-page");
+    await expect(page.getByRole("heading", { name: "Photo page" })).toBeVisible();
+    await expect(page.getByAltText(alt)).toHaveCount(0);
+    await expect(page.getByText("Image caption")).toHaveCount(0);
+  } finally {
+    role = "member";
+    advancedPage = undefined;
+    media = undefined;
+    images.clear();
   }
 });
 
