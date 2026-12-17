@@ -135,6 +135,14 @@ export async function Editorial({
       {entry ? (
         <div className="mt-9 max-w-prose border-t border-saffron-500 pt-6">
           <Dateline entry={entry} locale={locale} />
+          {entry.end && Date.parse(entry.date) > Date.now() && (
+            <a
+              className="mt-6 inline-block rounded-full bg-ember-700 px-6 py-3 text-paper-50"
+              href={`${locale === "en" ? "/en" : ""}/inscription-evenement?slug=${encodeURIComponent(entry.slug)}`}
+            >
+              {locale === "en" ? "Register for this event" : "Inscription"}
+            </a>
+          )}
           {entry.summary && (
             <p lang={entry.summaryLang} className="mt-8 whitespace-pre-line text-xl">
               {entry.summary}

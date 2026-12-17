@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 type Props = {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ error?: string; updated?: string }>;
+  searchParams: Promise<{ error?: string; updated?: string; returnTo?: string; slug?: string }>;
 };
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
@@ -18,11 +18,14 @@ export default async function Login({ params, searchParams }: Props) {
   const { locale } = await params;
   const t = await getTranslations({ locale });
   const copy = membership(locale);
+  const { returnTo, slug } = await searchParams;
   const invalid = (await searchParams).error === "invalid";
   const field = "block mt-2 w-full rounded-md border border-fog-700 bg-white px-3 py-3";
   return (
     <AccountPanel title={t("nav.signIn")}>
       <form action={signIn.bind(null, locale)} className="space-y-6">
+        <input type="hidden" name="returnTo" value={returnTo ?? ""} />
+        <input type="hidden" name="slug" value={slug ?? ""} />
         <p>{t("auth.intro")}</p>
         {(await searchParams).updated === "1" && <output>{copy.saved}</output>}
         {invalid && (

@@ -4,8 +4,9 @@ insert into auth.users (id) values
  ('00000000-0000-4000-8000-000000000001'),
  ('00000000-0000-4000-8000-000000000002');
 update public.profiles set role = 'super_admin' where id = '00000000-0000-4000-8000-000000000002';
-insert into public.services (id, slug, title_fr, status)
- values ('00000000-0000-4000-8000-000000000003', 'access-test', 'Test', 'published');
+update auth.users set email='test@example.invalid', email_confirmed_at=now() where id='00000000-0000-4000-8000-000000000001';
+insert into public.services (id, slug, title_fr, status,published_at)
+ values ('00000000-0000-4000-8000-000000000003', 'access-test', 'Test', 'published',now());
 
 set local role anon;
 do $$
@@ -33,8 +34,7 @@ begin
   exception when insufficient_privilege then null;
   end;
   if has_any_column_privilege('public.volunteers','INSERT') then raise exception 'Direct volunteer insert'; end if;
-  insert into public.service_intakes (profile_id, service_id)
-    values (auth.uid(), '00000000-0000-4000-8000-000000000003');
+  perform public.request_service('access-test',true);
   if has_column_privilege('public.volunteers', 'background_check_at', 'UPDATE')
     or has_column_privilege('public.volunteers', 'status', 'INSERT')
     or has_column_privilege('public.service_intakes', 'assigned_staff_id', 'INSERT')

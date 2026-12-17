@@ -51,6 +51,8 @@ export default async function Account({ params, searchParams }: Props) {
       </div>
       <div className="mb-8 flex flex-wrap gap-6 underline">
         <a href={`${copy.prefix}/devenir-benevole`}>{t("nav.volunteer")}</a>
+        <a href={`${copy.prefix}/inscription-evenement`}>{t("nav.events")}</a>
+        <a href={`${copy.prefix}/demande-service`}>{t("nav.services")}</a>
         {canEnterStudio(profile?.role) && <a href={`${copy.prefix}/studio`}>Studio</a>}
       </div>
       <form action={signOut.bind(null, locale)}>

@@ -27,7 +27,10 @@ export default async function Services({ params }: Props) {
         <p className="text-xl">{t("lead")}</p>
         <p className="border-l-4 border-saffron-500 pl-5 text-muted">{t("limits")}</p>
       </div>
-      <div className="mt-7">
+      <div className="mt-7 flex flex-wrap items-center gap-5">
+        <ActionLink href={locale === "en" ? "/en/demande-service" : "/demande-service"}>
+          {locale === "en" ? "Request a service" : "Demander un service"}
+        </ActionLink>
         <ActionLink href={locale === "en" ? "/en/contact" : "/contact"}>
           {t("contact")}
           <ArrowDown size={18} aria-hidden="true" />
