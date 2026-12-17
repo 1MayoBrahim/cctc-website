@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide visuel · CCTC</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#f6f1e8; color:#0b1830; font:1rem/1.6 Inter,system-ui,sans-serif }
+  main { max-width:1200px; margin:auto; padding:clamp(20px,5vw,72px) }
+  h1,h2 { font:400 clamp(2.5rem,6vw,4.5rem)/1.1 Fraunces,Georgia,serif; letter-spacing:-.015em; margin:.4em 0 }
+  h2 { font-size:2rem }
+  p { max-width:60ch; color:#4a5a76 }
+  b { color:#a9372c; font-size:.875rem; letter-spacing:.1em; text-transform:uppercase }
+  section { border-top:1px solid #c4baa6; margin-top:3rem; padding-top:1rem }
+  ul { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr)); gap:.5rem; padding:0; list-style:none }
+  li { background:#fbf8f1; padding:1rem; border-radius:.75rem }
+  li::before { content:""; display:block; height:6rem; background:var(--paint); margin-bottom:1rem; border-radius:.45rem }
+  code {display:block}
+  a { color:inherit; text-underline-offset:.25em }
+  a:focus-visible { outline:2px solid #c94436; outline-offset:3px }
+  .action { display:inline-flex; gap:.75rem; padding:1rem 1.5rem; border-radius:3rem; background:#a9372c; color:#fbf8f1; text-decoration:none; font-weight:500 }
+  .action:hover {background:#0b1830}
+  .row { display:flex; justify-content:space-between; align-items:center; padding:1.25rem 0; border-top:1px solid #ebe4d4; text-decoration:none; font-size:1.125rem; font-weight:500 }
+  .row:hover { color:#a9372c; text-decoration:underline }
+  .panel { background:#fbf8f1; padding:clamp(16px,4vw,48px); margin-top:2rem }
+  .panel:target {box-shadow:inset 4px 0 #a9372c}
+</style>
+</head>
+<body>
+<main>
+<b>CCTC · Guide visuel · 01</b>
+<h1>Unis par nos racines,<br>engagés pour notre avenir</h1>
+<p>Aperçu pour validation. Les titres utilisent Fraunces et le texte utilise Inter. En attendant les fichiers de polices, le navigateur peut afficher Georgia et la police du système.</p>
+<a class="action" href="#services">Découvrir nos services <span aria-hidden="true">↗</span></a>
+<section id="palette">
+<h2>Couleurs et contrastes</h2>
+<ul>
+<li style="--paint:#0b1830">Ink 950<code>#0B1830</code></li>
+<li style="--paint:#f6f1e8">Paper 100<code>#F6F1E8</code></li>
+<li style="--paint:#a9372c">Ember 700<code>#A9372C</code></li>
+<li style="--paint:#c94436">Ember 600<code>#C94436</code></li>
+<li style="--paint:#e6b23b">Saffron 500<code>#E6B23B</code></li>
+<li style="--paint:#4a5a76">Fog 700<code>#4A5A76</code></li>
+</ul>
+<p>Sur fond Paper 100, le texte en Ember 700 atteint un contraste de 5,71 pour 1. Réserver Ember 600 aux contours et aux illustrations sur ce fond.</p>
+</section>
+<section>
+<h2>Navigation au clavier</h2>
+<p>Utilisez la touche Tab pour parcourir les liens et Entrée pour atteindre un service. Le contour rouge indique le lien actif au clavier.</p>
+<div class="panel" id="services">
+<b>Services communautaires</b>
+<a class="row" href="#arrival">Immigration et installation <span aria-hidden="true">↗</span></a>
+<a class="row" href="#work">Emploi et insertion professionnelle <span aria-hidden="true">↗</span></a>
+</div>
+<div class="panel" id="arrival">
+<b>02</b>
+<h2>Immigration et installation</h2>
+<p>Repérer les services d’accueil, les cours de français et les ressources pour vos démarches d’installation.</p>
+<a href="#services">Retour aux services</a>
+</div>
+<div class="panel" id="work">
+<b>04</b>
+<h2>Emploi et insertion professionnelle</h2>
+<p>Identifier les ressources pour préparer votre candidature, faire reconnaître vos compétences ou trouver une formation.</p>
+<a href="#services">Retour aux services</a>
+</div>
+</section>
+</main>
+</body>
+</html>

@@ -13,17 +13,24 @@ Only three Supabase dependencies were installed. Lint, typecheck, unit, E2E, axe
 - Restored the npm lock and aligned CI to npm and Node 24. Read-only Biome checks, strict types, unit tests, production build and Chromium with axe now have explicit steps. No new application dependencies.
 - Explicit French default and /en routes, deterministic language switch, localized titles and alternate URLs. Replaced the scaffold with navigation, original decorative SVG, contact links and a ten-area services directory. Existing hero copy retained. Donations CTA deferred until checkout exists. Service descriptions are editorial drafts for CCTC review. Referrals do not replace legal or health professionals.
 - Split private environment parsing from browser imports. Public Supabase URL and anonymous key required, site origin defaults to localhost. Locale is fixed by routing. Stripe, Resend, Sentry and Upstash settings are reserved. No production credentials needed for UI checks.
-- Session middleware preserves cookies, denies anonymous account access and checks Studio roles. Protected pages still need server-side authorization and sign-in UX. Current denials return HTTP 401 or 403.
+- Session middleware preserves cookies, denies anonymous account access and checks Studio roles. Account access also checks the authenticated user server-side. Future Studio pages must repeat the role check. Unauthenticated requests now redirect to the localized sign-in page. Studio denies authenticated non-staff with 403.
 
 ## Local validation
 
-Biome lint and check, TypeScript, nine Vitest cases, production build and four Chromium tests passed. Both locales on home and services were checked for language, canonical URL, keyboard skip navigation, browser exceptions, horizontal overflow and axe WCAG A/AA rules at 360, 768 and 1280 px. Use localhost for the local Next server. A test bound to 127.0.0.1 redirected repeatedly during locale rewrites. Verify host handling in preview.
+Biome lint and check, TypeScript, nine Vitest cases, production build and seven Chromium tests passed. Both locales on home, services and sign-in were checked for language, canonical URL, keyboard skip navigation, browser exceptions, horizontal overflow and axe WCAG A/AA rules at 360, 768 and 1280 px. Use localhost for the local Next server. A test bound to 127.0.0.1 redirected repeatedly during locale rewrites. Verify host handling in preview.
 
 ## Database and release risks
 
 0001 defines 17 RLS-enabled tables, profile creation and staff helpers. Its grants allowed profile role changes, volunteer approval fields and internal intake data through self-service. Local follow-up 0002 narrows grants, audits role changes, limits staff notes and blocks direct event and newsletter inserts. Review both migrations together before any rollout. No linked database was queried or modified. Local CLI metadata does not verify region, migration history, grants, auth providers, backups or Storage policies.
 
-Both migrations and supabase/tests/access.sql passed on isolated PostgreSQL 15 with mock auth.users and auth.uid(). This verifies a subset of privileges, not the deployed Supabase configuration. No Storage bucket provisioning, generated types or general audit triggers yet. Local email confirmation and TOTP are off. No seed file. Verify published dates and public media visibility before loading real content.
+Both migrations and supabase/tests/access.sql passed on isolated PostgreSQL 15 with mock auth.users and auth.uid(). This verifies a subset of privileges, not the deployed Supabase configuration. Migration 0003 provisions private buckets. Generated types and general audit triggers are outstanding. Local email confirmation and secure password changes are on, with a 12-character minimum for new passwords. TOTP remains off. No seed file. Verify published dates and public media visibility before loading real content.
+
+## Foundation and design follow-up
+
+- Local secrets are in ignored .env.local. The example contains blank key fields. Existing users can sign in with a password, see their authenticated email and sign out on this device. Registration, password recovery, magic links, Google login, staff MFA and member data remain open. No production settings changed.
+- Playwright builds with loopback test settings. A simulated Auth server verified invalid login, successful login, reload, logout and guest redirects. Rebuild with npm run build before using npm start outside tests. Do not deploy test output.
+- 0003 requires RLS and empty private buckets. Receipt reads require a unique path tied to the donor. Intake paths use the intake UUID followed by a slash and filename. Owners and assigned staff may read. Browser writes are closed. Server uploads, signed URL workflow and file validation remain open. All three migrations and both rollback suites passed with tests/postgres.sql simulating Auth and Storage tables. CI repeats these checks on disposable PostgreSQL. Never run that bootstrap against an existing project.
+- Phase 3 started with design-system.html, shared action links, service navigation, account controls and ten bilingual deep links. Fonts still use system fallbacks. Brand and content sign-off are pending.
 
 ## Priorities
 

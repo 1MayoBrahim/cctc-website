@@ -21,7 +21,7 @@ export function Header() {
             {t("meta.siteName")}
           </span>
         </a>
-        <nav className="order-last flex w-full gap-6 text-sm font-medium md:order-none md:ml-auto md:w-auto md:gap-9 md:pr-6">
+        <nav className="order-last flex w-full flex-wrap justify-between gap-x-3 text-sm font-medium lg:order-none lg:ml-auto lg:w-auto lg:gap-9 lg:pr-6">
           <a
             href={`${prefix}/services`}
             aria-current={pathname === "/services" ? "page" : undefined}
@@ -31,6 +31,13 @@ export function Header() {
           </a>
           <a href="#contact" className="py-2 underline-offset-8 hover:underline">
             {t("nav.contact")}
+          </a>
+          <a
+            href={`${prefix}/compte`}
+            aria-current={pathname === "/compte" ? "page" : undefined}
+            className="py-2 underline-offset-8 hover:underline aria-[current=page]:underline"
+          >
+            {t("nav.account")}
           </a>
         </nav>
         <a

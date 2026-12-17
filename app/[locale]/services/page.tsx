@@ -1,19 +1,9 @@
+import { ActionLink } from "@/components/action-link";
+import { services } from "@/components/service-index";
 import { ArrowDown } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 type Props = { params: Promise<{ locale: string }> };
-const services = [
-  "law",
-  "arrival",
-  "family",
-  "work",
-  "wellness",
-  "youth",
-  "women",
-  "seniors",
-  "dialogue",
-  "culture",
-] as const;
 
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
@@ -37,16 +27,20 @@ export default async function Services({ params }: Props) {
         <p className="text-xl">{t("lead")}</p>
         <p className="border-l-4 border-saffron-500 pl-5 text-muted">{t("limits")}</p>
       </div>
-      <a
-        href="#contact"
-        className="mt-7 inline-flex items-center gap-3 rounded-full bg-ember-700 px-6 py-3 font-medium text-paper-50 hover:bg-ink-950"
-      >
-        {t("contact")}
-        <ArrowDown size={18} aria-hidden="true" />
-      </a>
+      <div className="mt-7">
+        <ActionLink href="#contact">
+          {t("contact")}
+          <ArrowDown size={18} aria-hidden="true" />
+        </ActionLink>
+      </div>
       <ul className="mt-12 grid gap-x-14 md:grid-cols-2">
-        {services.map((key, index) => (
-          <li key={key} className="flex gap-4 border-t border-paper-200 py-8">
+        {services.map(({ key }, index) => (
+          <li
+            key={key}
+            id={key}
+            tabIndex={-1}
+            className="flex scroll-mt-8 gap-4 border-t border-paper-200 py-8 target:border-ember-700 target:bg-paper-50 target:px-4"
+          >
             <span aria-hidden="true" className="mt-1 font-mono text-sm text-ember-700">
               {String(index + 1).padStart(2, "0")}
             </span>
