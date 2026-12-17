@@ -78,6 +78,36 @@ test("Studio approvals, role boundaries and private membership records", async (
     expect((await membership()).status).toBe("active");
     await applicant.reload();
     await expect(applicant.getByText("Your membership is active.")).toBeVisible();
+    const inbox = async () =>
+      (
+        await member.api
+          .from("member_notifications")
+          .select("id,kind,read_at")
+          .eq("source_id", application.id)
+          .single()
+          .throwOnError()
+      ).data;
+    const notice = await inbox();
+    expect(notice).toMatchObject({ kind: "membership_active", read_at: null });
+    for (const user of [other, staff, admin]) {
+      const rows = await user.api
+        .from("member_notifications")
+        .select("id")
+        .eq("id", notice.id)
+        .throwOnError();
+      expect(rows.data).toEqual([]);
+      await user.api.rpc("read_notification", { notification_id: notice.id }).throwOnError();
+    }
+    expect((await inbox()).read_at).toBeNull();
+    const mark = applicant.getByRole("button", { name: "Mark as read" });
+    await mark.click();
+    await expect(mark).toHaveCount(0);
+    const timestamp = (await inbox()).read_at;
+    expect(timestamp).toBeTruthy();
+    await member.api.rpc("read_notification", { notification_id: notice.id }).throwOnError();
+    expect((await inbox()).read_at).toBe(timestamp);
+    await applicant.reload();
+    await expect(mark).toHaveCount(0);
     for (const user of [other, staff]) {
       const { data } = await user.api
         .from("members")

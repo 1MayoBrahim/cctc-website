@@ -20,7 +20,7 @@ New-Item -ItemType Directory -Path $dir -ErrorAction Stop | Out-Null
 Copy-Item supabase/migrations,supabase/templates -Destination $dir -Recurse
 node -e "const fs=require('fs');fs.writeFileSync('scratchpad/auth-review/supabase/config.jsonc',fs.readFileSync('supabase/config.jsonc','utf8').replace('cctc','cctc-auth-review').replaceAll('5432','5842'))"
 $cli = 'node_modules/.bin/supabase.cmd'
-& $cli --workdir scratchpad/auth-review start -x studio,postgres-meta,edge-runtime,realtime,vector,logflare,imgproxy,storage-api
+& $cli --workdir scratchpad/auth-review start -x studio,postgres-meta,edge-runtime,realtime,vector,logflare,imgproxy
 if ($LASTEXITCODE -ne 0) { throw 'Local stack failed to start' }
 $env:CCTC_LOCAL_ANON_KEY = ((& $cli --workdir scratchpad/auth-review status -o env | Select-String '^ANON_KEY=').Line -split '"')[1]
 $env:CCTC_LOCAL_SERVICE_KEY = ((& $cli --workdir scratchpad/auth-review status -o env | Select-String '^SERVICE_ROLE_KEY=').Line -split '"')[1]
@@ -30,6 +30,8 @@ node_modules/.bin/playwright.cmd test -c integration/playwright.config.ts
 The member test reads confirmation and recovery codes from local Mailpit, submits a synthetic application and checks invalid codes, password replacement, session persistence and sign-out. The Studio test uses the local service key to create synthetic accounts and inspect the approval audit record. It exercises permissions with separate user sessions. Start with an empty stack so all applications fit on the first review page.
 
 The booking tests use the service key to publish synthetic records and count stored submissions. Two authenticated members compete for one event seat. The test checks consent, retries, concurrent service submissions, account visibility and privacy. The volunteer test uses member and staff sessions to check approval, adjacent and overlapping shifts, attendance limits and private hour totals.
+
+Leave Storage enabled. The test server uses the disposable service key to upload a synthetic PNG and serve the converted WebP from the private bucket. The media test checks EXIF removal, staff restrictions, guest access during publication and withdrawal. The Studio test checks that only the notification recipient can read the approval notice or change its read timestamp.
 
 Keep CLI output private. After testing, confirm the copied project ID is cctc-auth-review before discarding its synthetic records. Rebuild to restore normal local settings.
 
