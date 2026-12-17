@@ -9,7 +9,11 @@ export const metadata: Metadata = {
   },
   description:
     "Organisme de bienfaisance engagé pour l'intégration, la solidarité et l'épanouissement de la communauté tchadienne au Canada.",
-  robots: { index: true, follow: true, "max-image-preview": "large" },
+  robots: {
+    index: process.env.CCTC_INDEXING === "true",
+    follow: process.env.CCTC_INDEXING === "true",
+    "max-image-preview": "large",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

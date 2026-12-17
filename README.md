@@ -1,6 +1,6 @@
 # Centre Communautaire Tchadien du Canada — Website & Platform
 
-Permanent rebuild of [cctc-td.ca](https://cctc-td.ca), migrating from WordPress + Elementor to a modern Next.js stack with a bilingual (FR/EN) marketing site, Stripe donations with CRA-compliant tax receipts, member & volunteer management, and a custom in-tree admin CMS called **CCTC Studio**.
+Permanent rebuild of [cctc-td.ca](https://cctc-td.ca), migrating from WordPress + Elementor to a modern Next.js stack with a bilingual (FR/EN) marketing site, a test-only Stripe donation flow, member & volunteer management, and a custom in-tree admin CMS called **CCTC Studio**.
 
 **Canonical plan:** [`docs/01-phase1-audit-and-plan.md`](./docs/01-phase1-audit-and-plan.md).
 
@@ -12,8 +12,8 @@ Permanent rebuild of [cctc-td.ca](https://cctc-td.ca), migrating from WordPress 
 | Language | TypeScript (strict) |
 | UI | Tailwind CSS v4 + Radix primitives + shadcn-style components |
 | i18n | next-intl (`fr-CA` default, `en-CA` at `/en/*`) |
-| DB + Auth | Supabase (Postgres + Auth + Storage), region `ca-central-1` |
-| Payments | Stripe (Checkout + Subscriptions + webhooks) — Phase 5 |
+| DB + Auth | Supabase (Postgres + Auth + Storage), target region `ca-central-1` (unverified) |
+| Payments | One-time CAD Stripe Checkout and webhook simulation only. No tax receipts or live payments. |
 | Email | Resend — DNS lives at WHC.ca for `cctc-td.ca` |
 | Hosting | Vercel |
 | Tooling | Biome · Vitest · Playwright + axe-core · Sentry |
@@ -61,6 +61,8 @@ Test SQL only against disposable local instances. The db:push and db:types scrip
 ```
 
 ## Deployment
+
+Read [the isolated staging checklist](docs/staging.md) first. Keep CCTC_INDEXING=false and STRIPE_TEST_MODE=false by default. Deployment and DNS changes require explicit approval.
 
 Vercel: import the repo, set env vars (see `.env.example`), point the custom domain `cctc-td.ca` once the production build is reviewed. DNS A/AAAA records move from WHC to Vercel at launch; **MX records stay with WHC** so email keeps working. DKIM/SPF/DMARC TXT records for Resend go in the WHC DNS panel.
 

@@ -5,7 +5,10 @@ for (const path of ["", "/en"].flatMap((prefix) =>
   [
     "",
     "/services",
+    "/pages",
     "/contact",
+    "/confidentialite",
+    "/faire-un-don",
     "/infolettre",
     "/devenir-benevole",
     "/connexion",

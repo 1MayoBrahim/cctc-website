@@ -13,6 +13,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const href = `${prefix}/services`;
   return (
     <>
+      <script type="application/ld+json">
+        {JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "Centre Communautaire Tchadien du Canada",
+          alternateName: "CCTC",
+          url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+          email: t.raw("footer.email"),
+          telephone: "+15145725566",
+        }).replaceAll("<", "\\u003c")}
+      </script>
       <article className="mx-auto grid max-w-xl items-center gap-12 px-5 py-14 md:px-10 lg:grid-cols-[1.25fr_1fr] lg:py-20">
         <div>
           <p className="text-sm font-semibold uppercase tracking-widest text-ember-700">
@@ -63,6 +74,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             ["/qui-sommes-nous", t("nav.about")],
             ["/devenir-membre", t("nav.member")],
             ["/devenir-benevole", t("nav.volunteer")],
+            ["/faire-un-don", t("nav.donate")],
             ["/compte", t("nav.account")],
           ].map(([path, label]) => (
             <a

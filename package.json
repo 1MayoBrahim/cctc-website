@@ -5,6 +5,7 @@
   "description": "Centre Communautaire Tchadien du Canada — website and community services platform",
   "scripts": {
     "dev": "next dev",
+    "staging:check": "node scripts/check-staging.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "biome lint .",

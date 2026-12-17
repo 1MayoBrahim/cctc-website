@@ -10,7 +10,11 @@ export function Header() {
   const pathname = usePathname();
   const english = locale === "en";
   const prefix = english ? "/en" : "";
-  const alternatePath = pathname.startsWith("/blog/") ? "/blog" : pathname;
+  const alternatePath = pathname.startsWith("/blog/")
+    ? "/blog"
+    : pathname.startsWith("/pages/")
+      ? "/pages"
+      : pathname;
   const alternate = english ? "fr" : "en";
 
   const links = [
@@ -129,6 +133,9 @@ export function Footer() {
         >
           {[
             ["/contact", t("nav.contact")],
+            ["/pages", prefix ? "Resources" : "Ressources"],
+            ["/confidentialite", t("footer.privacy")],
+            ["/faire-un-don", t("nav.donate")],
             ["/devenir-benevole", t("nav.volunteer")],
             ["/infolettre", prefix ? "Newsletter" : "Infolettre"],
             ["/blog", prefix ? "News" : "Actualit\u00e9s"],

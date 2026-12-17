@@ -18,6 +18,7 @@ const session = {
   token_type: "bearer",
   user,
 };
+let published = false;
 let role = "member";
 let closed = false;
 let reviewedVolunteer = false;
@@ -26,6 +27,62 @@ let volunteered = false;
 const auth = createServer(async (req, res) => {
   res.setHeader("Content-Type", "application/json");
 
+  if (role === "staff" && req.url === "/rest/v1/posts" && req.method === "POST") {
+    let body = "";
+    for await (const part of req) body += part;
+    const input = JSON.parse(body);
+    published =
+      input.status === "published" &&
+      input.author_profile_id === user.id &&
+      input.slug === "studio-test";
+    res.writeHead(published ? 201 : 400).end();
+    return;
+  }
+  if (
+    role === "staff" &&
+    req.url?.startsWith("/rest/v1/posts?") &&
+    req.url.includes("updated_at")
+  ) {
+    res.end("[]");
+    return;
+  }
+  if (req.url?.startsWith("/rest/v1/services?")) {
+    res.end(JSON.stringify([{ slug: "welcome", title_fr: "Accueil", title_en: "Welcome" }]));
+    return;
+  }
+  if (req.url?.startsWith("/rest/v1/events?") && req.url.includes("starts_at=gt.")) {
+    res.end(
+      JSON.stringify([
+        {
+          slug: "atelier",
+          title_fr: "Atelier",
+          title_en: "Reading workshop",
+          starts_at: "2099-01-06T14:00:00Z",
+        },
+      ]),
+    );
+    return;
+  }
+  if (req.url?.startsWith("/rest/v1/pages?")) {
+    res.end("[]");
+    return;
+  }
+  if (
+    req.headers.authorization === "Bearer local-access" &&
+    ["/rest/v1/rpc/register_event", "/rest/v1/rpc/request_service"].includes(req.url ?? "")
+  ) {
+    let body = "";
+    for await (const chunk of req) body += chunk;
+    const data = JSON.parse(body);
+    res
+      .writeHead(
+        data.consent_given && (data.event_slug === "atelier" || data.service_slug === "welcome")
+          ? 204
+          : 400,
+      )
+      .end();
+    return;
+  }
   if (req.url?.startsWith("/rest/v1/events?") || req.url?.startsWith("/rest/v1/posts?"))
     return serveEditorial(req, res);
   if (
@@ -77,6 +134,30 @@ const auth = createServer(async (req, res) => {
       profiles: { email: "test@example.test", full_name: "Example" },
       membership_year: 2026,
     };
+
+    if (req.url.startsWith("/rest/v1/service_intakes?")) {
+      res.end(
+        JSON.stringify(
+          req.method === "PATCH"
+            ? [{ id: row.id }]
+            : [
+                {
+                  ...row,
+                  status: "new",
+                  submitted_at: row.created_at,
+                  services: { title_en: "New request", title_fr: "Demande" },
+                },
+              ],
+        ),
+      );
+      return;
+    }
+    if (req.url.startsWith("/rest/v1/event_registrations?")) {
+      res.end(
+        JSON.stringify([{ ...row, events: { title_en: "Workshop", starts_at: row.created_at } }]),
+      );
+      return;
+    }
     if (req.url.startsWith("/rest/v1/profiles?")) {
       res.end(JSON.stringify([{ role }]));
       return;
@@ -280,5 +361,50 @@ test("volunteer status and role-dependent Studio inbox", async ({ page }) => {
   await page.getByRole("button", { name: "Close request" }).click();
   await expect.poll(() => closed).toBe(true);
   await expect(page.getByText("Status updated.")).toBeVisible();
+  await page.goto("/en/studio/suivi");
+  await page.getByRole("button", { name: "Review request" }).click();
+  await expect(page.getByText("Status updated.")).toBeVisible();
+  await page.getByRole("link", { name: "Event registrations" }).click();
+  await expect(page.getByRole("heading", { name: "Workshop" })).toBeVisible();
+  role = "member";
+});
+
+test("verified event and service booking with sign-in return", async ({ page }) => {
+  await page.goto("/en/inscription-evenement?slug=atelier");
+  await page.locator("main").getByRole("link", { name: "Sign in" }).click();
+  await page.getByLabel("Email address").fill(user.email);
+  await page.getByLabel("Password").fill("fictional-test-password");
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(page.locator("select")).toHaveValue("atelier");
+  await page.getByRole("checkbox").check();
+  await page.getByRole("button", { name: "Confirm registration" }).click();
+  await expect(page.getByText("Your registration is confirmed.")).toBeVisible();
+  await page.goto("/en/demande-service?slug=welcome");
+  await page.getByRole("checkbox").check();
+  await page.getByRole("button", { name: "Request an email reply" }).click();
+  await expect(page.getByText(/Your request is on file/)).toBeVisible();
+});
+test("staging indexing and disabled payment endpoint", async ({ request }) => {
+  expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /");
+  const map = await (await request.get("/sitemap.xml")).text();
+  expect(map).toContain("/en/qui-sommes-nous");
+  expect(map).not.toContain("/studio");
+  expect((await request.post("/api/stripe/checkout")).status()).toBe(404);
+});
+
+test("staff publish an article through Studio", async ({ page }) => {
+  role = "staff";
+  await page.goto("/en/connexion");
+  await page.getByLabel("Email address").fill(user.email);
+  await page.getByLabel("Password").fill("fictional-test-password");
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(page.getByText(user.email)).toBeVisible();
+  await page.goto("/en/studio/contenu?kind=posts&edit=new");
+  await page.locator("[name=slug]").fill("studio-test");
+  await page.locator("[name=title]").fill("Community update");
+  await page.locator("[name=body_mdx]").fill("Local test article");
+  await page.getByRole("button", { name: "Publish now" }).click();
+  await expect.poll(() => published).toBe(true);
+  await expect(page).toHaveURL(/saved=1/);
   role = "member";
 });
