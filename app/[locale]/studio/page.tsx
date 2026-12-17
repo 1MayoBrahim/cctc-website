@@ -1,7 +1,9 @@
 import { reviewer } from "@/components/studio-access";
 import { StudioDecision } from "@/components/studio-decision";
+import { StudioSummary, studioSummary } from "@/components/studio-summary";
 import { membership } from "@/lib/auth/membership";
 import { decision, periods, skills, volunteerCopy } from "@/lib/auth/reviews";
+import { queueTotal } from "@/lib/dashboard";
 import { ArrowUpRight, Inbox, ShieldCheck } from "lucide-react";
 import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
@@ -91,16 +93,14 @@ export default async function Studio({ params, searchParams }: Props) {
     view[kind] * pageSize,
   ];
   const [
-    { data: members, error: membersError },
-    { data: volunteers, error: volunteersError },
+    { data: members, count: memberCount, error: membersError },
+    { data: volunteers, count: volunteerCount, error: volunteersError },
     inbox,
-    pendingMembersCount,
-    pendingVolunteersCount,
-    openRequestsCount,
+    summary,
   ] = await Promise.all([
     client
       .from("members")
-      .select("id,created_at,membership_year,profiles(email,full_name)")
+      .select("id,created_at,membership_year,profiles(email,full_name)", { count: "exact" })
       .eq("status", "pending")
       .neq("profile_id", user.id)
       .order("created_at")
@@ -108,7 +108,7 @@ export default async function Studio({ params, searchParams }: Props) {
       .range(...range("members")),
     client
       .from("volunteers")
-      .select("id,created_at,skills,availability,profiles(email,full_name)")
+      .select("id,created_at,skills,availability,profiles(email,full_name)", { count: "exact" })
       .eq("status", "pending")
       .neq("profile_id", user.id)
       .order("created_at")
@@ -117,33 +117,23 @@ export default async function Studio({ params, searchParams }: Props) {
     admin
       ? client
           .from("contact_requests")
-          .select("id,created_at,kind,full_name,email,message")
+          .select("id,created_at,kind,full_name,email,message", { count: "exact" })
           .eq("status", closed ? "closed" : "new")
           .order("created_at", { ascending: !closed })
           .order("id")
           .range(...range("contact_requests"))
       : null,
-    client
-      .from("members")
-      .select("id", { count: "exact", head: true })
-      .eq("status", "pending")
-      .neq("profile_id", user.id),
-    client
-      .from("volunteers")
-      .select("id", { count: "exact", head: true })
-      .eq("status", "pending")
-      .neq("profile_id", user.id),
-    admin
-      ? client
-          .from("contact_requests")
-          .select("id", { count: "exact", head: true })
-          .eq("status", "new")
-      : Promise.resolve({ count: null as number | null }),
+    studioSummary(closed),
   ]);
+  const unknown = en ? "Unavailable" : "Indisponible";
   const kpi = {
-    members: pendingMembersCount.count ?? 0,
-    volunteers: pendingVolunteersCount.count ?? 0,
-    requests: openRequestsCount.count ?? 0,
+    members: queueTotal(memberCount, members?.length, view.members, pageSize) ?? unknown,
+    volunteers:
+      queueTotal(volunteerCount, volunteers?.length, view.volunteers, pageSize) ?? unknown,
+    requests: closed
+      ? (summary.openCount ?? unknown)
+      : (queueTotal(inbox?.count ?? null, inbox?.data?.length, view.contact_requests, pageSize) ??
+        unknown),
   };
   const empty = (
     <div className="flex items-start gap-3 rounded-xl border border-dashed border-fog-500 p-6 text-muted">
@@ -203,7 +193,7 @@ export default async function Studio({ params, searchParams }: Props) {
       dateStyle: "long",
     });
   return (
-    <article className="mx-auto max-w-xl space-y-10 px-5 py-12 md:px-10">
+    <article className="mx-auto max-w-xl [overflow-wrap:anywhere] space-y-10 px-5 py-12 md:px-10">
       <header className="space-y-6">
         <div aria-hidden="true" className="flex h-2 w-28">
           <span className="flex-1 bg-ink-950" />
@@ -227,16 +217,20 @@ export default async function Studio({ params, searchParams }: Props) {
             {admin ? (en ? "Administrator" : "Administration") : en ? "Staff" : "Équipe"}
           </span>
         </div>
-        <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div
+          className={
+            admin ? "grid gap-4 sm:grid-cols-2 lg:grid-cols-3" : "grid gap-4 sm:grid-cols-2"
+          }
+        >
           <a
             href={`${dashboard(locale, view)}#members`}
             className="group flex items-end justify-between gap-4 rounded-xl border border-paper-200 bg-paper-50 p-5 hover:border-ember-600"
           >
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-ember-700">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ember-700">
                 {en ? "Membership pending" : "Adhésions en attente"}
-              </dt>
-              <dd className="mt-2 font-display text-3xl text-ink-950">{kpi.members}</dd>
+              </p>
+              <p className="mt-2 font-display text-3xl text-ink-950">{kpi.members}</p>
             </div>
             <ArrowUpRight
               aria-hidden="true"
@@ -248,10 +242,10 @@ export default async function Studio({ params, searchParams }: Props) {
             className="group flex items-end justify-between gap-4 rounded-xl border border-paper-200 bg-paper-50 p-5 hover:border-ember-600"
           >
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-ember-700">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ember-700">
                 {en ? "Volunteers pending" : "Bénévoles en attente"}
-              </dt>
-              <dd className="mt-2 font-display text-3xl text-ink-950">{kpi.volunteers}</dd>
+              </p>
+              <p className="mt-2 font-display text-3xl text-ink-950">{kpi.volunteers}</p>
             </div>
             <ArrowUpRight
               aria-hidden="true"
@@ -260,14 +254,14 @@ export default async function Studio({ params, searchParams }: Props) {
           </a>
           {admin && (
             <a
-              href={`${dashboard(locale, { ...view, closed: undefined })}#contact_requests`}
+              href={`${dashboard(locale, { ...view, closed: undefined, contact_requests: 1 })}#contact_requests`}
               className="group flex items-end justify-between gap-4 rounded-xl border border-paper-200 bg-paper-50 p-5 hover:border-ember-600"
             >
               <div>
-                <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-ember-700">
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ember-700">
                   {en ? "Open contact requests" : "Demandes ouvertes"}
-                </dt>
-                <dd className="mt-2 font-display text-3xl text-ink-950">{kpi.requests}</dd>
+                </p>
+                <p className="mt-2 font-display text-3xl text-ink-950">{kpi.requests}</p>
               </div>
               <ArrowUpRight
                 aria-hidden="true"
@@ -275,7 +269,7 @@ export default async function Studio({ params, searchParams }: Props) {
               />
             </a>
           )}
-        </dl>
+        </div>
       </header>
       {raw.result === "error" && (
         <p role="alert" className="border-l-4 border-ember-700 bg-paper-50 p-5">
@@ -289,6 +283,7 @@ export default async function Studio({ params, searchParams }: Props) {
           <strong>{en ? "Status updated." : "Statut mis à jour."}</strong> {feedback[result.data]}
         </div>
       )}
+      <StudioSummary en={en} summary={summary} />
       <div className="grid gap-10 md:grid-cols-2">
         {(
           [

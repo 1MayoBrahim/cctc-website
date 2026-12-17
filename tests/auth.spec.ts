@@ -129,6 +129,26 @@ const auth = createServer(async (req, res) => {
     res.end(JSON.stringify(partner?.status === "published" ? [{ ...partner, id: user.id }] : []));
     return;
   }
+  if (path === "/rest/v1/rpc/dashboard_giving" && req.method === "POST" && role === "admin") {
+    res.end(
+      JSON.stringify([
+        { donation_count: 2, donation_cents: 12500, test_count: 1, test_cents: 3300 },
+      ]),
+    );
+    return;
+  }
+  if (
+    path === "/rest/v1/audit_log" &&
+    role === "admin" &&
+    searchParams.get("select") === "id,at,entity_type,action"
+  ) {
+    res.end(
+      JSON.stringify([
+        { id: 2, at: user.email_confirmed_at, entity_type: "partners", action: "insert" },
+      ]),
+    );
+    return;
+  }
   if (req.url?.startsWith("/rest/v1/audit_log?") && role === "admin" && !req.url.includes("diff")) {
     res.end(
       JSON.stringify([
@@ -167,7 +187,13 @@ const auth = createServer(async (req, res) => {
     res.end(JSON.stringify([{ slug: "welcome", title_fr: "Accueil", title_en: "Welcome" }]));
     return;
   }
-  if (req.url?.startsWith("/rest/v1/events?") && req.url.includes("starts_at=gt.")) {
+  if (
+    path === "/rest/v1/events" &&
+    searchParams.get("select") === "slug,title_fr,title_en,starts_at" &&
+    searchParams.get("status") === "eq.published" &&
+    searchParams.get("published_at")?.startsWith("lte.") &&
+    searchParams.get("starts_at")?.startsWith("gt.")
+  ) {
     res.end(
       JSON.stringify([
         {
@@ -474,6 +500,14 @@ test("volunteer status and role-dependent Studio inbox", async ({ page }) => {
   await page.goto("/en/studio");
   await expect(page.getByRole("heading", { name: "Volunteering" })).toBeVisible();
   await expect(page.getByText("Private fixture")).toHaveCount(0);
+  const upcoming = page.getByRole("heading", { name: "Upcoming events", exact: true });
+  const donations = page.getByRole("heading", { name: "Donations", exact: true });
+  const recent = page.getByRole("heading", { name: "Recent activity", exact: true });
+  await expect(upcoming).toBeVisible();
+  await expect(page.getByText("Reading workshop")).toBeVisible();
+  await expect(donations).toHaveCount(0);
+  await expect(recent).toHaveCount(0);
+  await expect(page.getByText("Test payments")).toHaveCount(0);
 
   await page
     .locator("section")
@@ -490,6 +524,13 @@ test("volunteer status and role-dependent Studio inbox", async ({ page }) => {
   await expect.poll(() => reviewedVolunteer).toBe(true);
   role = "admin";
   await page.reload();
+  await expect(upcoming).toBeVisible();
+  await expect(page.getByText("Reading workshop")).toBeVisible();
+  await expect(donations).toBeVisible();
+  await expect(recent).toBeVisible();
+  await expect(page.getByText("Test payments")).toBeVisible();
+  await expect(page.getByText(/125\.00/)).toBeVisible();
+  await expect(page.getByText(/33\.00/)).toBeVisible();
   await page.getByText(/Test applicant/).click();
   await page.getByRole("button", { name: "Close request" }).click();
   await expect.poll(() => closed).toBe(true);
@@ -499,6 +540,10 @@ test("volunteer status and role-dependent Studio inbox", async ({ page }) => {
   await expect(page.getByText("Status updated.")).toBeVisible();
   await page.getByRole("link", { name: "Event registrations" }).click();
   await expect(page.getByRole("heading", { name: "Workshop" })).toBeVisible();
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/studio");
+  await expect(page.getByRole("heading", { name: "Dons", exact: true })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
   role = "member";
 });
 

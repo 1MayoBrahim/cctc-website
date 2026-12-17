@@ -17,7 +17,7 @@ Only three Supabase dependencies were installed. Lint, typecheck, unit, E2E, axe
 
 ## Local validation
 
-Biome lint and check, TypeScript, 53 Vitest cases, production build and 46 Chromium tests passed. Fifteen public routes in both locales were checked for language, canonical URL, keyboard skip navigation, browser exceptions, horizontal overflow and axe WCAG A/AA rules at 360, 768 and 1280 px. Use localhost for the local Next server. A test bound to 127.0.0.1 redirected repeatedly during locale rewrites. Verify host handling in preview.
+Biome lint and check, TypeScript, 55 Vitest cases, production build and 46 Chromium tests passed. Fifteen public routes in both locales were checked for language, canonical URL, keyboard skip navigation, browser exceptions, horizontal overflow and axe WCAG A/AA rules at 360, 768 and 1280 px. Use localhost for the local Next server. A test bound to 127.0.0.1 redirected repeatedly during locale rewrites. Verify host handling in preview.
 
 ## Database and release risks
 
@@ -53,7 +53,7 @@ Both migrations and supabase/tests/access.sql passed on isolated PostgreSQL 15 w
 - /inscription-evenement and /demande-service require verified email and consent. Registration locks each event for the seat check and rejects started events. Intake records a service and email follow-up preference. No file collection. /studio/suivi lists registrations and lets authorized staff advance service requests. Administrators see unassigned requests. Staff assignment controls and notifications are pending.
 - /faire-un-don uses a separate test ledger for verified account holders. Only one-time whole CAD amounts from 1 to 10000 are supported. Stripe integration tests use simulated HTTP responses. No live checkout, monthly donations, official receipts or donor portal. See [staging](docs/staging.md).
 - Added a bilingual privacy draft, home organization data, dynamic sitemap, crawler controls and partial CSP. Indexing is off by default. Privacy officer details, retention schedule, provider disclosures, review by CCTC and manual accessibility checks are pending. CSP does not yet lock down script sources.
-- All 17 local migrations and 15 rollback suites passed on a disposable PostgreSQL instance. The offline staging checker accepted synthetic isolated settings and rejected indexing. No preview environment or external account was provisioned.
+- All 18 local migrations and 16 rollback suites passed on a disposable PostgreSQL instance. The offline staging checker accepted synthetic isolated settings and rejected indexing. No preview environment or external account was provisioned.
 
 ## December 17 integration
 
@@ -66,10 +66,12 @@ Both migrations and supabase/tests/access.sql passed on isolated PostgreSQL 15 w
 
 - Migration 0017 provides one live homepage record per language. Administrators use /studio/accueil or /en/studio/accueil to preview and publish a title, welcome message, announcement, library image and featured internal link. Empty values use the original defaults. Restore defaults requires publication. Changes stay in the browser until publication and are lost on navigation. Concurrent edits use updated_at to reject stale writes. Withdrawing the selected image restores the original photo on the public site. The logo stays fixed.
 
+- The Studio overview pairs pending reviews with the next three published events. Administrators also see open contact requests, four recent audit actions and separate lifetime CAD totals for successful donations and test payments. Migration 0018 returns counts and sums only, without donor identity or transaction data. It does not enable checkout. Missing counts display as unavailable when the current page cannot establish an exact total.
+
 ## Priorities
 
 1. Finish Phase 2 in a disposable Supabase stack. Test actual Auth, session expiry, assigned and unrelated staff, privacy boundaries and all policies in CI. Verify private buckets in staging and add signed access, audit coverage, consent records and retention procedures. Review Law 25 and Canadian privacy obligations with counsel. Configure CSP, monitoring and rate limits. No compliance sign-off yet.
 2. Validate the canonical domain (brief and plan differ), contact details, logo, licensed photos, typography and content. Complete design-system review, manual keyboard and screen reader checks, Lighthouse and cross-browser testing. Build reported 103 kB first-load JS. No measured LCP or CLS yet.
 3. Validate mission, vision and values. Complete history, governance details and verified board, service details, original events, six original posts and FAQ. Validate standalone programs/projects scope. Many legacy redirects still target absent pages or differ from planned language and retirement rules. Expand structured data, verify redirects and add feeds.
 4. Verify the test checkout on an isolated Stripe account, implement recurring gifts and refund reconciliation, and validate receipt rules before real payments. Add volunteer scheduling and transactional notifications.
-5. Expand Studio with role-specific dashboards and content migration. Confirm hosting and launch approvals before any deployment or DNS changes.
+5. Complete Studio content migration. Confirm hosting and launch approvals before any deployment or DNS changes.
