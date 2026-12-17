@@ -17,7 +17,7 @@ Only three Supabase dependencies were installed. Lint, typecheck, unit, E2E, axe
 
 ## Local validation
 
-Biome lint and check, TypeScript, 48 Vitest cases, production build and 42 Chromium tests passed. Fifteen public routes in both locales were checked for language, canonical URL, keyboard skip navigation, browser exceptions, horizontal overflow and axe WCAG A/AA rules at 360, 768 and 1280 px. Use localhost for the local Next server. A test bound to 127.0.0.1 redirected repeatedly during locale rewrites. Verify host handling in preview.
+Biome lint and check, TypeScript, 48 Vitest cases, production build and 44 Chromium tests passed. Fifteen public routes in both locales were checked for language, canonical URL, keyboard skip navigation, browser exceptions, horizontal overflow and axe WCAG A/AA rules at 360, 768 and 1280 px. Use localhost for the local Next server. A test bound to 127.0.0.1 redirected repeatedly during locale rewrites. Verify host handling in preview.
 
 ## Database and release risks
 
@@ -58,7 +58,7 @@ Both migrations and supabase/tests/access.sql passed on isolated PostgreSQL 15 w
 ## December 17 integration
 
 - The homepage shows up to three upcoming or ongoing events and three recent posts. Published partners and sponsors are grouped separately. Empty sections stay hidden. Studio includes partner editing and an administrator audit view that excludes raw change details.
-- The simple editor handles one prose block. Administrators can use /studio/pages-avancees to save JSON arrays of headings, prose, callouts, links and local images. The preview shows the stored version. New pages start blank. Use a local path such as /brand/cctc.png for images. External HTTP(S) links are supported. Verify any imported media paths before migration because invalid blocks prevent public rendering.
+- The simple editor handles one prose block. Administrators can use /studio/pages-avancees to add, reorder and remove headings, prose, callouts, link grids and local images visually. The live preview shows completed blocks before saving, with links disabled to avoid leaving the form. The editor keeps the existing JSON schema and an optional JSON mode. Undo restores the last removed block before saving. Choose Draft to keep a new page private. Saving a published page changes it immediately. New pages start blank. Use a local path such as /brand/cctc.png for images. External HTTP(S) links are supported. Verify any imported media paths before migration because invalid blocks prevent public rendering.
 - Apply 0013 through 0015 in sequence after 0012 on an isolated staging database. Migration 0015 restricts updates to both old and new page structures so staff cannot replace an advanced page through the API. Review legacy empty arrays as an administrator. The local SQL checks use simulated Auth and Storage.
 
 ## Priorities
@@ -67,4 +67,4 @@ Both migrations and supabase/tests/access.sql passed on isolated PostgreSQL 15 w
 2. Validate the canonical domain (brief and plan differ), contact details, logo, licensed photos, typography and content. Complete design-system review, manual keyboard and screen reader checks, Lighthouse and cross-browser testing. Build reported 103 kB first-load JS. No measured LCP or CLS yet.
 3. Validate mission, vision and values. Complete history, governance details and verified board, service details, original events, six original posts and FAQ. Validate standalone programs/projects scope. Many legacy redirects still target absent pages or differ from planned language and retirement rules. Expand structured data, verify redirects and add feeds.
 4. Verify the test checkout on an isolated Stripe account, implement recurring gifts and refund reconciliation, and validate receipt rules before real payments. Add volunteer scheduling and transactional notifications.
-5. Expand Studio with a visual block editor, media management, role-specific dashboards and content migration. Confirm hosting and launch approvals before any deployment or DNS changes.
+5. Expand Studio with media management, role-specific dashboards and content migration. Confirm hosting and launch approvals before any deployment or DNS changes.

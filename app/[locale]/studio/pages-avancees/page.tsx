@@ -1,5 +1,4 @@
-import { Submit } from "@/components/account-panel";
-import { Blocks } from "@/components/blocks";
+import { PageEditor } from "@/components/page-editor";
 import { reviewer } from "@/components/studio-access";
 import { pageBlocks, slug as slugSchema } from "@/lib/catalog";
 import { status, version } from "@/lib/cms";
@@ -41,8 +40,8 @@ const errorMessages: Record<ErrorCode, { fr: string; en: string }> = {
     en: "Invalid JSON. Check syntax (commas, quotes, brackets).",
   },
   blocks: {
-    fr: "La structure des blocs n'est pas valide. Voir la référence ci-dessous.",
-    en: "The block structure is not valid. See the reference below.",
+    fr: "La structure des blocs n'est pas valide. Vérifiez les champs.",
+    en: "The block structure is not valid. Check the fields.",
   },
   duplicate: {
     fr: "Une page avec ce slug et cette langue existe déjà.",
@@ -135,7 +134,6 @@ export default async function AdvancedPages({ params, searchParams }: Props) {
     .order("title");
 
   const row = data?.find((r) => r.id === query.edit);
-  const blocksForPreview = row ? pageBlocks.safeParse(row.blocks) : null;
   const defaults = row
     ? {
         slug: row.slug,
@@ -202,7 +200,12 @@ export default async function AdvancedPages({ params, searchParams }: Props) {
           ))}
         </div>
 
-        <form key={row?.id ?? "new"} action={save.bind(null, en)} className="space-y-5">
+        <PageEditor
+          key={row ? row.id + row.updated_at : "new"}
+          action={save.bind(null, en)}
+          en={en}
+          initial={defaults.blocks}
+        >
           {row && (
             <>
               <input type="hidden" name="id" value={row.id} />
@@ -256,68 +259,8 @@ export default async function AdvancedPages({ params, searchParams }: Props) {
               <option value="archived">{en ? "Archive" : "Archiver"}</option>
             </select>
           </label>
-          <label className="block">
-            {en ? "Blocks (JSON)" : "Blocs (JSON)"}
-            <textarea
-              className={`${field} font-mono text-sm`}
-              name="blocks"
-              placeholder={JSON.stringify(
-                [{ type: "prose", text: en ? "Your text" : "Votre texte" }],
-                null,
-                2,
-              )}
-              required
-              rows={18}
-              defaultValue={defaults.blocks}
-              aria-describedby="blocks-help"
-            />
-          </label>
-          <details id="blocks-help" className="rounded-md bg-paper-50 p-4 text-sm text-muted">
-            <summary className="cursor-pointer font-semibold text-ink-900">
-              {en ? "Block reference" : "Référence des blocs"}
-            </summary>
-            <ul className="mt-3 list-disc space-y-2 pl-5">
-              <li>
-                <code>{`{"type":"prose","text":"…"}`}</code> —{" "}
-                {en ? "paragraph (whitespace preserved)." : "paragraphe (espaces préservés)."}
-              </li>
-              <li>
-                <code>{`{"type":"heading","level":2|3,"text":"…"}`}</code> —{" "}
-                {en ? "section heading." : "titre de section."}
-              </li>
-              <li>
-                <code>{`{"type":"callout","tone":"info|success|warning","title":"…","body":"…"}`}</code>{" "}
-                — {en ? "highlighted notice." : "encart signalé."}
-              </li>
-              <li>
-                <code>{`{"type":"linkGrid","items":[{"title":"…","description":"…","href":"/…"}]}`}</code>{" "}
-                — {en ? "2-up grid of links. Max 12." : "grille de liens (2 colonnes). 12 max."}
-              </li>
-              <li>
-                <code>{`{"type":"media","src":"/brand/cctc.png","alt":"…","caption":"…"}`}</code> —{" "}
-                {en
-                  ? "Use a local PNG, JPEG, WebP, AVIF or GIF file with a simple filename."
-                  : "Utilisez un fichier local PNG, JPEG, WebP, AVIF ou GIF avec un nom simple."}
-              </li>
-            </ul>
-          </details>
-          <Submit>{en ? "Save" : "Enregistrer"}</Submit>
-        </form>
+        </PageEditor>
       </div>
-
-      {row && blocksForPreview?.success && (
-        <section className="mt-16 border-t border-paper-200 pt-10">
-          <h2 className="text-2xl text-ink-950">{en ? "Live preview" : "Aperçu en direct"}</h2>
-          <p className="mt-2 text-sm text-muted">
-            {en
-              ? "Rendered from the stored blocks. Edit and save to update."
-              : "Rendu à partir des blocs enregistrés. Modifiez et enregistrez pour mettre à jour."}
-          </p>
-          <div className="mt-6 rounded-xl border border-paper-200 bg-paper-50 p-6">
-            <Blocks blocks={blocksForPreview.data} />
-          </div>
-        </section>
-      )}
     </article>
   );
 }

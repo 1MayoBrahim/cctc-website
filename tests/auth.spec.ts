@@ -483,7 +483,8 @@ test("admin publishes a rich page through the block editor", async ({ page }) =>
       null,
       2,
     );
-    await page.locator("[name=blocks]").fill(blocks);
+    await page.getByRole("button", { name: "Edit JSON" }).click();
+    await page.locator("textarea[name=blocks]").fill(blocks);
     await page.getByRole("button", { name: "Save" }).click();
 
     await expect(page).toHaveURL(/saved=1/);
@@ -508,6 +509,53 @@ test("admin publishes a rich page through the block editor", async ({ page }) =>
   }
 });
 
+test("visual editor previews and saves reordered blocks", async ({ page }) => {
+  role = "admin";
+  try {
+    await page.goto("/en/connexion");
+    await page.getByLabel("Email address").fill(user.email);
+    await page.getByLabel("Password").fill("fictional-test-password");
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await expect(page.getByText(user.email)).toBeVisible();
+
+    await page.goto("/en/studio/pages-avancees");
+    await page.locator("[name=slug]").fill("visual-resource");
+    await page.locator("[name=title]").fill("Visual resource");
+    const paragraph = page.getByRole("textbox", { name: "Text", exact: true });
+    const heading = page.getByRole("textbox", { name: "Heading", exact: true });
+    await expect(paragraph).toHaveCount(0);
+    await expect(heading).toHaveCount(0);
+    await page.getByRole("button", { name: "Add paragraph" }).click();
+    await paragraph.fill("A short introduction.");
+    await page.getByRole("button", { name: "Add heading" }).click();
+    await heading.fill("Getting started");
+    await page.getByRole("button", { name: "Remove block 1" }).click();
+    await expect(paragraph).toHaveCount(0);
+    await page.getByRole("button", { name: "Undo removal" }).click();
+    await expect(paragraph).toHaveValue("A short introduction.");
+    await page.getByRole("button", { name: "Edit JSON" }).click();
+    await page.getByRole("button", { name: "Visual editor" }).click();
+    await page.getByRole("button", { name: "Move block 2 up" }).click();
+    const preview = page
+      .locator("section")
+      .filter({ has: page.getByRole("heading", { level: 2, name: "Live preview" }) });
+    const content = preview.locator("h2, h3, p").filter({
+      hasText: /^(Getting started|A short introduction\.)$/,
+    });
+    await expect(content).toHaveText(["Getting started", "A short introduction."]);
+    await page.getByRole("button", { name: "Save" }).click();
+    await expect(page).toHaveURL(/saved=1/);
+    expect(advancedPage?.blocks).toEqual([
+      expect.objectContaining({ type: "heading", text: "Getting started" }),
+      { type: "prose", text: "A short introduction." },
+    ]);
+    await expect(content).toHaveText(["Getting started", "A short introduction."]);
+  } finally {
+    role = "member";
+    advancedPage = undefined;
+  }
+});
+
 test("block editor rejects invalid JSON with a bilingual error", async ({ page }) => {
   role = "admin";
   try {
@@ -518,14 +566,16 @@ test("block editor rejects invalid JSON with a bilingual error", async ({ page }
     await expect(page.getByText(user.email)).toBeVisible();
 
     await page.goto("/en/studio/pages-avancees");
-    await expect(page.locator("[name=blocks]")).toHaveValue("");
+    await page.getByRole("button", { name: "Edit JSON" }).click();
+    await expect(page.locator("textarea[name=blocks]")).toHaveValue("");
     await page.locator("[name=slug]").fill("bad-json");
     await page.locator("[name=title]").fill("Broken page");
-    await page.locator("[name=blocks]").fill("{ not valid json");
+    await page.locator("textarea[name=blocks]").fill("{ not valid json");
     await page.getByRole("button", { name: "Save" }).click();
 
-    await expect(page).toHaveURL(/error=json/);
     await expect(page.getByText(/Invalid JSON/)).toBeVisible();
+    await expect(page).toHaveURL(/\/en\/studio\/pages-avancees$/);
+    await expect(page.locator("textarea[name=blocks]")).toHaveValue("{ not valid json");
   } finally {
     role = "member";
     advancedPage = undefined;
@@ -556,5 +606,34 @@ test("publish a partner and review the admin journal", async ({ page }) => {
   } finally {
     role = "member";
     partner = undefined;
+  }
+});
+
+test("French mobile editor previews local images and links", async ({ page }) => {
+  role = "admin";
+  try {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto("/en/connexion");
+    await page.getByLabel("Email address").fill(user.email);
+    await page.getByLabel("Password").fill("fictional-test-password");
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await expect(page.getByText(user.email)).toBeVisible();
+    await page.goto("/studio/pages-avancees");
+    const click = async (name: string) => page.getByRole("button", { name, exact: true }).click();
+    await click("Ajouter une image");
+    await page.getByLabel(/Chemin de/).fill("/brand/cctc.png");
+    await click("Modifier le JSON");
+    await click("Éditeur visuel");
+    await page.getByLabel("Texte alternatif").fill("Logo du Centre");
+    await expect(page.getByAltText("Logo du Centre")).toBeVisible();
+    await click("Ajouter une grille de liens");
+    await page.getByLabel("Titre du lien").fill("Nos programmes");
+    await page.getByLabel("Destination").fill("/services");
+    await expect(page.getByText("Nos programmes", { exact: true })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      360,
+    );
+  } finally {
+    role = "member";
   }
 });

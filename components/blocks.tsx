@@ -7,17 +7,17 @@ const callout = {
   warning: { border: "border-ember-600", Icon: AlertTriangle, color: "text-ember-700" },
 } as const;
 
-export function Blocks({ blocks }: { blocks: Block[] }) {
+export function Blocks({ blocks, preview = false }: { blocks: Block[]; preview?: boolean }) {
   return (
     <div className="space-y-10">
       {blocks.map((block, index) => (
-        <BlockView key={`${block.type}-${index}`} block={block} />
+        <BlockView preview={preview} key={`${block.type}-${index}`} block={block} />
       ))}
     </div>
   );
 }
 
-function BlockView({ block }: { block: Block }) {
+function BlockView({ block, preview }: { block: Block; preview: boolean }) {
   switch (block.type) {
     case "prose":
       return <p className="whitespace-pre-wrap text-lg text-ink-900">{block.text}</p>;
@@ -48,7 +48,7 @@ function BlockView({ block }: { block: Block }) {
             return (
               <li key={`${item.href}-${index}`}>
                 <a
-                  href={item.href}
+                  href={preview ? undefined : item.href}
                   className="group flex h-full items-start justify-between gap-4 rounded-xl border border-paper-200 bg-paper-50 p-5 hover:border-ember-600"
                   {...(external ? { rel: "noreferrer", target: "_blank" } : {})}
                 >
