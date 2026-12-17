@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 
 import { usePathname } from "@/lib/i18n/navigation";
 import { Globe, Mail, Menu, Phone, X } from "lucide-react";
@@ -29,7 +30,7 @@ export function Header() {
   const navigation = (
     <nav
       aria-label={english ? "Main" : "Principale"}
-      className="flex flex-col gap-1 text-sm font-medium xl:flex-row xl:items-center xl:gap-4"
+      className="flex flex-col gap-1 text-sm font-medium xl:flex-row xl:items-center xl:gap-5"
     >
       {links.map(([path, label]) => (
         <a
@@ -39,7 +40,7 @@ export function Header() {
           onClick={(event) => event.currentTarget.closest("details")?.removeAttribute("open")}
           className={
             path === "/devenir-membre"
-              ? "rounded-full bg-ink-950 px-5 py-3 text-center text-paper-50 hover:bg-ember-700 aria-[current=page]:underline"
+              ? "rounded-full bg-ink-950 px-4 py-3 text-center text-paper-50 hover:bg-ember-700 aria-[current=page]:underline"
               : "py-3 underline-offset-8 hover:underline aria-[current=page]:underline"
           }
         >
@@ -51,10 +52,18 @@ export function Header() {
 
   return (
     <header className="relative border-b border-paper-200">
-      <div className="mx-auto flex max-w-xl flex-wrap items-center justify-between gap-x-2 gap-y-2 sm:gap-x-5 px-5 py-4 md:px-10 md:py-6">
-        <a href={prefix || "/"} className="flex items-center gap-4 text-ink-950">
-          <span className="font-display text-4xl font-bold tracking-tight">CCTC</span>
-          <span className="sr-only max-w-48 border-l border-fog-500 text-sm leading-tight sm:not-sr-only sm:pl-4">
+      <div className="mx-auto flex max-w-xl flex-wrap items-center justify-between gap-x-2 gap-y-2 sm:gap-x-5 px-5 py-3 md:px-10 md:py-4">
+        <a href={prefix || "/"} className="flex items-center gap-2 text-ink-950 md:gap-3">
+          <Image
+            width={56}
+            height={56}
+            priority
+            alt=""
+            className="size-11 sm:size-14"
+            src="/brand/cctc.png"
+          />
+          <span className="font-display text-2xl font-semibold tracking-tight sm:hidden">CCTC</span>
+          <span className="sr-only max-w-44 text-sm font-semibold leading-tight sm:not-sr-only">
             {t("meta.siteName")}
           </span>
         </a>

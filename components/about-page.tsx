@@ -4,6 +4,7 @@ import fr from "@/messages/about-fr.json";
 import { ArrowUpRight, Mail } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Community } from "./community";
 
 const paths = {
   overview: "/qui-sommes-nous",
@@ -49,8 +50,17 @@ export async function AboutPage({ params, topic }: AboutProps & { topic: Topic }
           </a>
         ))}
       </nav>
-      <h1 className="text-balance text-4xl text-ink-950 sm:text-6xl lg:text-7xl">{page.title}</h1>
-      <p className="mt-7 max-w-[55ch] text-xl text-muted md:text-2xl">{page.lead}</p>
+      <div
+        className={topic === "overview" ? "grid items-center gap-10 md:grid-cols-[1fr_18rem]" : ""}
+      >
+        <div>
+          <h1 className="text-balance text-4xl text-ink-950 sm:text-6xl lg:text-7xl">
+            {page.title}
+          </h1>
+          <p className="mt-7 max-w-[55ch] text-xl text-muted md:text-2xl">{page.lead}</p>
+        </div>
+        {topic === "overview" && <Community />}
+      </div>
       <div className="my-12 grid gap-10 md:grid-cols-2 md:gap-14">
         {page.sections.map(({ title, body }) => (
           <section key={title} className="border-t-2 border-saffron-500 pt-6">

@@ -1,9 +1,14 @@
 import { ActionLink } from "@/components/action-link";
-import { Community } from "@/components/community";
+import { LatestNews } from "@/components/latest-news";
+import { Partners } from "@/components/partners";
+import { Performance } from "@/components/performance";
 import { ServiceIndex } from "@/components/service-index";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { UpcomingEvents } from "@/components/upcoming-events";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Suspense } from "react";
 
+export const dynamic = "force-dynamic";
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -18,22 +23,33 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           "@context": "https://schema.org",
           "@type": "Organization",
           name: "Centre Communautaire Tchadien du Canada",
+          logo: new URL(
+            "/brand/cctc.png",
+            process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+          ).href,
           alternateName: "CCTC",
           url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
           email: t.raw("footer.email"),
           telephone: "+15145725566",
         }).replaceAll("<", "\\u003c")}
       </script>
-      <article className="mx-auto grid max-w-xl items-center gap-12 px-5 py-14 md:px-10 lg:grid-cols-[1.25fr_1fr] lg:py-20">
+      <article className="mx-auto grid max-w-xl items-center gap-12 px-5 py-10 md:px-10 lg:grid-cols-[1.08fr_1fr] lg:gap-16 lg:py-20">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-widest text-ember-700">
+          <div aria-hidden="true" className="mb-6 flex h-2 w-28">
+            <span className="flex-1 bg-ink-950" />
+            <span className="flex-1 bg-saffron-500" />
+            <span className="flex-1 bg-ember-600" />
+          </div>
+          <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.12em] text-ember-700 before:h-0.5 before:w-8 before:shrink-0 before:bg-ember-600">
             {t("home.heroEyebrow")}
           </p>
-          <h1 className="mt-6 text-balance text-4xl text-ink-950 sm:text-6xl lg:text-[clamp(3.2rem,5vw,4.5rem)]">
+          <h1 className="mt-5 text-balance text-[clamp(2.4rem,8vw,3.8rem)] leading-[1.04] text-ink-950 lg:text-[clamp(3rem,4.65vw,4.2rem)]">
             {t("home.heroTitle")}
           </h1>
-          <p className="mt-6 max-w-[46ch] text-lg text-muted md:text-xl">{t("home.heroLead")}</p>
-          <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3">
+          <p className="mt-6 max-w-[46ch] text-base leading-relaxed text-muted md:text-lg">
+            {t("home.heroLead")}
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2">
             <ActionLink href={href}>
               {t("home.heroServices")}
               <ArrowUpRight aria-hidden="true" size={20} />
@@ -43,13 +59,16 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               className="inline-flex items-center gap-2 py-3 font-medium underline-offset-4 hover:underline"
             >
               {t("directory.contact")}
-              <ArrowDown size={18} aria-hidden="true" />
+              <ArrowRight size={18} aria-hidden="true" />
             </a>
           </div>
         </div>
-        <Community />
+        <Performance english={english} />
       </article>
       <ServiceIndex href={href} />
+      <Suspense fallback={null}>
+        <UpcomingEvents locale={locale} />
+      </Suspense>
       <section
         aria-labelledby="membership-title"
         className="mx-auto grid max-w-xl items-center gap-8 px-5 py-14 md:grid-cols-[1.3fr_1fr] md:px-10 lg:py-20"
@@ -91,6 +110,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           ))}
         </div>
       </section>
+      <Suspense fallback={null}>
+        <LatestNews locale={locale} />
+      </Suspense>
+      <Suspense fallback={null}>
+        <Partners locale={locale} />
+      </Suspense>
     </>
   );
 }

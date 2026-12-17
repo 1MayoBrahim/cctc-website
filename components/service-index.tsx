@@ -29,23 +29,26 @@ export const services = [
 export async function ServiceIndex({ href }: { href: string }) {
   const t = await getTranslations("directory");
   return (
-    <section className="bg-paper-50" aria-labelledby="services-title">
+    <section
+      className="bg-ink-950 text-paper-50 [--color-ring:var(--color-saffron-500)]"
+      aria-labelledby="services-title"
+    >
       <div className="mx-auto max-w-xl px-5 py-14 md:px-10 lg:py-20">
         <div className="grid items-center gap-6 lg:grid-cols-2 lg:gap-14">
-          <h2 id="services-title" className="text-4xl text-ink-950 sm:text-5xl">
+          <h2 id="services-title" className="text-4xl text-paper-50 sm:text-5xl">
             {t("title")}
           </h2>
-          <p className="max-w-[54ch] text-lg text-muted">{t("lead")}</p>
+          <p className="max-w-[54ch] text-lg text-paper-200">{t("lead")}</p>
         </div>
         <ul className="mt-10 grid gap-x-14 md:grid-cols-2">
           {services.map(({ key, Icon }) => (
-            <li key={key} className="border-t border-paper-200">
+            <li key={key} className="border-t border-white/25">
               <a
                 href={`${href}#${key}`}
-                className="group flex h-full items-center gap-4 py-5 font-medium text-ink-950 hover:text-ember-700 sm:text-lg"
+                className="group flex h-full items-center gap-4 py-5 font-medium text-paper-50 hover:text-saffron-500 sm:text-lg"
               >
                 <Icon
-                  className="shrink-0 text-ember-700"
+                  className="shrink-0 text-saffron-500"
                   aria-hidden="true"
                   size={22}
                   strokeWidth={1.7}
@@ -54,7 +57,7 @@ export async function ServiceIndex({ href }: { href: string }) {
                   {t(`${key}.title`)}
                 </span>
                 <ArrowUpRight
-                  className="ml-auto shrink-0 text-muted transition-transform motion-safe:group-hover:translate-x-1"
+                  className="ml-auto shrink-0 text-paper-200 transition-transform motion-safe:group-hover:translate-x-1"
                   aria-hidden="true"
                   size={20}
                 />
