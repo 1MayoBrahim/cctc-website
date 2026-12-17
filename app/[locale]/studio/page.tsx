@@ -1,37 +1,47 @@
-import { canEnterStudio } from "@/lib/auth/access";
+import { reviewer } from "@/components/studio-access";
+import { StudioDecision } from "@/components/studio-decision";
 import { membership } from "@/lib/auth/membership";
 import { decision, periods, skills, volunteerCopy } from "@/lib/auth/reviews";
-import { createClient } from "@/lib/supabase/server";
+import { ArrowUpRight, Inbox, ShieldCheck } from "lucide-react";
 import { notFound, redirect } from "next/navigation";
-export const dynamic = "force-dynamic";
-export const metadata = {
-  title: "Studio",
-  robots: { index: false, follow: false },
-  alternates: null,
-};
+import { z } from "zod";
 
-async function reviewer() {
-  const client = await createClient();
-  const {
-    data: { user },
-  } = await client.auth.getUser();
-  if (!user) notFound();
-  const { data } = await client.from("profiles").select("role").eq("id", user.id).maybeSingle();
-  if (!canEnterStudio(data?.role)) notFound();
-  return { client, user, admin: data?.role === "admin" || data?.role === "super_admin" };
+export const dynamic = "force-dynamic";
+export const metadata = { title: "Studio" };
+
+const pageSize = 25;
+const page = z.coerce.number().int().min(1).max(99999).catch(1);
+const state = z.object({
+  members: page,
+  volunteers: page,
+  contact_requests: page,
+  closed: z.literal("1").optional(),
+});
+type State = z.infer<typeof state>;
+type Queue = "members" | "volunteers" | "contact_requests";
+
+function dashboard(locale: string, view: State, notice?: string) {
+  const params = new URLSearchParams();
+  for (const kind of ["members", "volunteers", "contact_requests"] as const) {
+    if (view[kind] > 1) params.set(kind, String(view[kind]));
+  }
+  if (view.closed) params.set("closed", "1");
+  if (notice) params.set("result", notice);
+  return `${membership(locale).prefix}/studio${params.size ? `?${params}` : ""}`;
 }
 
-async function review(locale: string, kindValue: string, idValue: string, decisionValue: string) {
+async function review(
+  locale: string,
+  view: State,
+  kindValue: Queue,
+  idValue: string,
+  form: FormData,
+) {
   "use server";
   const { client, user, admin } = await reviewer();
-  const path = `${membership(locale).prefix}/studio`;
-  const fail = `${path}?error=1`;
-  const input = decision.safeParse({
-    kind: kindValue,
-    id: idValue,
-    action: decisionValue,
-  });
-  if (!input.success) redirect(fail);
+  const current = state.safeParse(view);
+  const input = decision.safeParse({ kind: kindValue, id: idValue, action: form.get("decision") });
+  if (!input.success || !current.success) notFound();
   const { kind, id, action } = input.data;
   if (kind === "contact_requests" && !admin) notFound();
   const { error } =
@@ -57,100 +67,228 @@ async function review(locale: string, kindValue: string, idValue: string, decisi
             .eq("status", action === "close" ? "new" : "closed")
             .select("id")
             .single();
-  redirect(error ? fail : action === "reopen" ? `${path}?closed=1&saved=1` : `${path}?saved=1`);
+
+  redirect(dashboard(locale, current.data, error ? "error" : action));
 }
 
 type Props = {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ error?: string; closed?: string; saved?: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 export default async function Studio({ params, searchParams }: Props) {
   const { locale } = await params;
   const en = locale === "en";
-  const { error, closed, saved } = await searchParams;
+  const raw = await searchParams;
+  const parsed = state.safeParse(raw);
+  if (!parsed.success) notFound();
+  const view = parsed.data;
+  const closed = view.closed === "1";
   const { client, user, admin } = await reviewer();
   const m = membership(locale);
   const v = volunteerCopy(locale);
-  const { data: members, error: membersError } = await client
-    .from("members")
-    .select("id,created_at,membership_year,profiles(email,full_name)")
-    .eq("status", "pending")
-    .neq("profile_id", user.id)
-    .order("created_at")
-    .limit(25);
-  const { data: volunteers, error: volunteersError } = await client
-    .from("volunteers")
-    .select("id,created_at,skills,availability,profiles(email,full_name)")
-    .eq("status", "pending")
-    .neq("profile_id", user.id)
-    .order("created_at")
-    .limit(25);
-  const inbox = admin
-    ? await client
-        .from("contact_requests")
-        .select("id,created_at,kind,full_name,email,message")
-        .eq("status", closed ? "closed" : "new")
-        .order("created_at", { ascending: !closed })
-        .limit(25)
-    : null;
-  const empty = en ? "No requests." : "Aucune demande.";
-  const controls = (kind: string, id: string) => (
-    <div className="mt-5 flex flex-wrap gap-4">
-      <form
-        action={review.bind(
-          null,
-          locale,
-          kind,
-          id,
-          kind === "contact_requests" ? (closed ? "reopen" : "close") : "approve",
-        )}
-      >
-        <button className="rounded-full bg-ink-950 px-5 py-3 text-paper-50" type="submit">
-          {kind === "contact_requests"
-            ? closed
-              ? en
-                ? "Reopen"
-                : "Rouvrir"
-              : en
-                ? "Close request"
-                : "Clore la demande"
-            : en
-              ? "Approve"
-              : "Accepter"}
-        </button>
-      </form>
-      {kind !== "contact_requests" && (
-        <form action={review.bind(null, locale, kind, id, "reject")}>
-          <button type="submit" className="px-4 py-3 text-ember-700 underline">
-            {en ? "Decline" : "Refuser"}
-          </button>
-        </form>
-      )}
+  const range = (kind: Queue): [number, number] => [
+    (view[kind] - 1) * pageSize,
+    view[kind] * pageSize,
+  ];
+  const [
+    { data: members, error: membersError },
+    { data: volunteers, error: volunteersError },
+    inbox,
+    pendingMembersCount,
+    pendingVolunteersCount,
+    openRequestsCount,
+  ] = await Promise.all([
+    client
+      .from("members")
+      .select("id,created_at,membership_year,profiles(email,full_name)")
+      .eq("status", "pending")
+      .neq("profile_id", user.id)
+      .order("created_at")
+      .order("id")
+      .range(...range("members")),
+    client
+      .from("volunteers")
+      .select("id,created_at,skills,availability,profiles(email,full_name)")
+      .eq("status", "pending")
+      .neq("profile_id", user.id)
+      .order("created_at")
+      .order("id")
+      .range(...range("volunteers")),
+    admin
+      ? client
+          .from("contact_requests")
+          .select("id,created_at,kind,full_name,email,message")
+          .eq("status", closed ? "closed" : "new")
+          .order("created_at", { ascending: !closed })
+          .order("id")
+          .range(...range("contact_requests"))
+      : null,
+    client
+      .from("members")
+      .select("id", { count: "exact", head: true })
+      .eq("status", "pending")
+      .neq("profile_id", user.id),
+    client
+      .from("volunteers")
+      .select("id", { count: "exact", head: true })
+      .eq("status", "pending")
+      .neq("profile_id", user.id),
+    admin
+      ? client
+          .from("contact_requests")
+          .select("id", { count: "exact", head: true })
+          .eq("status", "new")
+      : Promise.resolve({ count: null as number | null }),
+  ]);
+  const kpi = {
+    members: pendingMembersCount.count ?? 0,
+    volunteers: pendingVolunteersCount.count ?? 0,
+    requests: openRequestsCount.count ?? 0,
+  };
+  const empty = (
+    <div className="flex items-start gap-3 rounded-xl border border-dashed border-fog-500 p-6 text-muted">
+      <Inbox size={18} aria-hidden="true" className="mt-1 shrink-0 text-ember-700" />
+      <p>{en ? "No requests in this queue." : "Aucune demande dans cette file."}</p>
     </div>
   );
+  const controls = (kind: Queue, id: string) => (
+    <form
+      action={review.bind(null, locale, view, kind, id)}
+      className="mt-5 flex flex-wrap gap-3 border-t border-paper-200 pt-4"
+    >
+      {kind === "contact_requests" ? (
+        closed ? (
+          <StudioDecision value="reopen" label={en ? "Reopen" : "Rouvrir"} />
+        ) : (
+          <StudioDecision value="close" label={en ? "Close request" : "Clore la demande"} />
+        )
+      ) : (
+        <>
+          <StudioDecision value="approve" label={en ? "Approve" : "Accepter"} />
+          <StudioDecision value="reject" label={en ? "Decline" : "Refuser"} />
+        </>
+      )}
+    </form>
+  );
+  const pagination = (kind: Queue, length: number) => {
+    const number = view[kind];
+    const href = (n: number) => `${dashboard(locale, { ...view, [kind]: n })}#${kind}`;
+    if (number === 1 && length <= pageSize) return null;
+    return (
+      <div className="mt-5 flex flex-wrap items-center gap-5 text-sm">
+        {number > 1 && (
+          <a className="py-3 underline" href={href(number - 1)}>
+            {en ? "Previous page" : "Page précédente"}
+          </a>
+        )}
+        <span>Page {number}</span>
+        {length > pageSize && (
+          <a className="py-3 underline" href={href(number + 1)}>
+            {en ? "Next page" : "Page suivante"}
+          </a>
+        )}
+      </div>
+    );
+  };
+  const feedback = {
+    approve: en ? "Application approved." : "Demande acceptée.",
+    reject: en ? "Application declined." : "Demande refusée.",
+    close: en ? "Request closed." : "Demande close.",
+    reopen: en ? "Request reopened." : "Demande rouverte.",
+  };
+  const result = z.enum(["approve", "reject", "close", "reopen"]).safeParse(raw.result);
   const date = (value: string) =>
-    new Date(value).toLocaleDateString(en ? "en-CA" : "fr-CA", { timeZone: "America/Toronto" });
+    new Date(value).toLocaleDateString(en ? "en-CA" : "fr-CA", {
+      timeZone: "America/Toronto",
+      dateStyle: "long",
+    });
   return (
-    <article className="mx-auto max-w-xl [overflow-wrap:anywhere] space-y-10 px-5 py-12 md:px-10">
-      <h1 className="text-5xl">Studio</h1>
-      <nav className="flex flex-wrap gap-6 underline">
-        <a href={`${m.prefix}/studio/suivi`}>
-          {en ? "Requests and registrations" : "Demandes et inscriptions"}
-        </a>
-        <a href={`${m.prefix}/studio/contenu`}>
-          {en ? "News and events" : "Nouvelles et activit\u00e9s"}
-        </a>
-        <a href={`${m.prefix}/studio/services`}>
-          {en ? "Services and pages" : "Services et pages"}
-        </a>
-      </nav>
-      <p>
-        {en
-          ? "Up to 25 requests per list. Pending requests are shown oldest first."
-          : "Chaque liste affiche jusqu’à 25 demandes. Les demandes en attente sont présentées de la plus ancienne à la plus récente."}
-      </p>
-      {error && <p role="alert">{m.failed}</p>}
-      {saved && <p aria-live="polite">{en ? "Status updated." : "Statut mis à jour."}</p>}
+    <article className="mx-auto max-w-xl space-y-10 px-5 py-12 md:px-10">
+      <header className="space-y-6">
+        <div aria-hidden="true" className="flex h-2 w-28">
+          <span className="flex-1 bg-ink-950" />
+          <span className="flex-1 bg-saffron-500" />
+          <span className="flex-1 bg-ember-600" />
+        </div>
+        <div className="flex flex-wrap items-start justify-between gap-5">
+          <div>
+            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.12em] text-ember-700 before:h-0.5 before:w-8 before:shrink-0 before:bg-ember-600">
+              {en ? "Administration" : "Administration"}
+            </p>
+            <h1 className="mt-3 text-5xl text-ink-950">Studio</h1>
+            <p className="mt-3 max-w-[56ch] text-muted">
+              {en
+                ? "Pending requests appear oldest first, up to 25 per page."
+                : "Les demandes en attente sont classées de la plus ancienne à la plus récente, à raison de 25 par page."}
+            </p>
+          </div>
+          <span className="inline-flex items-center gap-2 rounded-full border border-paper-200 bg-paper-50 px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-ember-700">
+            <ShieldCheck size={14} aria-hidden="true" />
+            {admin ? (en ? "Administrator" : "Administration") : en ? "Staff" : "Équipe"}
+          </span>
+        </div>
+        <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <a
+            href={`${dashboard(locale, view)}#members`}
+            className="group flex items-end justify-between gap-4 rounded-xl border border-paper-200 bg-paper-50 p-5 hover:border-ember-600"
+          >
+            <div>
+              <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-ember-700">
+                {en ? "Membership pending" : "Adhésions en attente"}
+              </dt>
+              <dd className="mt-2 font-display text-3xl text-ink-950">{kpi.members}</dd>
+            </div>
+            <ArrowUpRight
+              aria-hidden="true"
+              className="text-ember-700 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 transition-transform"
+            />
+          </a>
+          <a
+            href={`${dashboard(locale, view)}#volunteers`}
+            className="group flex items-end justify-between gap-4 rounded-xl border border-paper-200 bg-paper-50 p-5 hover:border-ember-600"
+          >
+            <div>
+              <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-ember-700">
+                {en ? "Volunteers pending" : "Bénévoles en attente"}
+              </dt>
+              <dd className="mt-2 font-display text-3xl text-ink-950">{kpi.volunteers}</dd>
+            </div>
+            <ArrowUpRight
+              aria-hidden="true"
+              className="text-ember-700 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 transition-transform"
+            />
+          </a>
+          {admin && (
+            <a
+              href={`${dashboard(locale, { ...view, closed: undefined })}#contact_requests`}
+              className="group flex items-end justify-between gap-4 rounded-xl border border-paper-200 bg-paper-50 p-5 hover:border-ember-600"
+            >
+              <div>
+                <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-ember-700">
+                  {en ? "Open contact requests" : "Demandes ouvertes"}
+                </dt>
+                <dd className="mt-2 font-display text-3xl text-ink-950">{kpi.requests}</dd>
+              </div>
+              <ArrowUpRight
+                aria-hidden="true"
+                className="text-ember-700 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 transition-transform"
+              />
+            </a>
+          )}
+        </dl>
+      </header>
+      {raw.result === "error" && (
+        <p role="alert" className="border-l-4 border-ember-700 bg-paper-50 p-5">
+          {en
+            ? "The status could not be changed. Refresh the list to check whether someone else reviewed this request."
+            : "Le statut n’a pas pu être modifié. Actualisez la liste pour vérifier si cette demande a déjà été traitée."}
+        </p>
+      )}
+      {result.success && (
+        <div aria-live="polite" className="border-l-4 border-saffron-500 bg-paper-50 p-5">
+          <strong>{en ? "Status updated." : "Statut mis à jour."}</strong> {feedback[result.data]}
+        </div>
+      )}
       <div className="grid gap-10 md:grid-cols-2">
         {(
           [
@@ -158,20 +296,19 @@ export default async function Studio({ params, searchParams }: Props) {
             ["volunteers", en ? "Volunteering" : "Bénévolat", volunteers, volunteersError],
           ] as const
         ).map(([kind, title, rows, failed]) => (
-          <section key={kind}>
+          <section key={kind} id={kind} className="scroll-mt-6">
             <h2 className="mb-5 text-3xl">{title}</h2>
             {failed ? (
               <p role="alert">{m.failed}</p>
             ) : !rows?.length ? (
-              <p>{empty}</p>
+              empty
             ) : (
-              rows.map((row) => {
+              rows.slice(0, pageSize).map((row) => {
                 const profile = Array.isArray(row.profiles) ? row.profiles[0] : row.profiles;
                 return (
                   <div key={row.id} className="mb-4 rounded-xl bg-paper-50 p-6">
-                    <p className="font-semibold">
-                      {profile?.full_name} {profile?.email}
-                    </p>
+                    <p className="font-semibold">{profile?.full_name}</p>
+                    <p>{profile?.email}</p>
                     <p className="text-muted">{date(row.created_at)}</p>
                     {"skills" in row ? (
                       <p>
@@ -194,11 +331,12 @@ export default async function Studio({ params, searchParams }: Props) {
                 );
               })
             )}
+            {!failed && pagination(kind, rows?.length ?? 0)}
           </section>
         ))}
       </div>
       {inbox && (
-        <section>
+        <section id="contact_requests" className="scroll-mt-6 border-t border-paper-200 pt-8">
           <h2 className="mb-4 text-3xl">
             {closed
               ? en
@@ -208,7 +346,10 @@ export default async function Studio({ params, searchParams }: Props) {
                 ? "Inbox"
                 : "Boîte de réception"}
           </h2>
-          <a className="underline" href={`${m.prefix}/studio${closed ? "" : "?closed=1"}`}>
+          <a
+            className="underline"
+            href={`${dashboard(locale, { ...view, closed: closed ? undefined : "1", contact_requests: 1 })}#contact_requests`}
+          >
             {closed
               ? en
                 ? "View inbox"
@@ -220,9 +361,9 @@ export default async function Studio({ params, searchParams }: Props) {
           {inbox.error ? (
             <p role="alert">{m.failed}</p>
           ) : !inbox.data?.length ? (
-            <p>{empty}</p>
+            empty
           ) : (
-            inbox.data.map((row) => (
+            inbox.data.slice(0, pageSize).map((row) => (
               <details key={row.id} className="mt-5 rounded-xl bg-paper-50 p-6">
                 <summary className="cursor-pointer">
                   {date(row.created_at)} · {row.kind === "assistance" ? "Assistance" : "Contact"} ·{" "}
@@ -234,6 +375,7 @@ export default async function Studio({ params, searchParams }: Props) {
               </details>
             ))
           )}
+          {!inbox.error && pagination("contact_requests", inbox.data?.length ?? 0)}
         </section>
       )}
     </article>

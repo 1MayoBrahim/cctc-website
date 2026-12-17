@@ -18,15 +18,43 @@ const session = {
   token_type: "bearer",
   user,
 };
+let partner: Record<string, unknown> | undefined;
 let published = false;
 let role = "member";
 let closed = false;
 let reviewedVolunteer = false;
 let reviewedMember = false;
 let volunteered = false;
+let advancedPage: Record<string, unknown> | undefined;
 const auth = createServer(async (req, res) => {
   res.setHeader("Content-Type", "application/json");
 
+  if (req.url === "/rest/v1/partners" && req.method === "POST" && role === "staff") {
+    let body = "";
+    for await (const chunk of req) body += chunk;
+    partner = JSON.parse(body);
+    res.writeHead(201).end();
+    return;
+  }
+  if (req.url?.startsWith("/rest/v1/partners?")) {
+    res.end(JSON.stringify(partner?.status === "published" ? [{ ...partner, id: user.id }] : []));
+    return;
+  }
+  if (req.url?.startsWith("/rest/v1/audit_log?") && role === "admin" && !req.url.includes("diff")) {
+    res.end(
+      JSON.stringify([
+        {
+          id: 1,
+          at: user.email_confirmed_at,
+          actor_id: user.id,
+          entity_type: "partners",
+          entity_id: user.id,
+          action: "insert",
+        },
+      ]),
+    );
+    return;
+  }
   if (role === "staff" && req.url === "/rest/v1/posts" && req.method === "POST") {
     let body = "";
     for await (const part of req) body += part;
@@ -63,8 +91,21 @@ const auth = createServer(async (req, res) => {
     );
     return;
   }
+  if (req.url?.startsWith("/rest/v1/pages") && req.method === "POST" && role === "admin") {
+    let body = "";
+    for await (const chunk of req) body += chunk;
+    const payload = JSON.parse(body);
+    const row = Array.isArray(payload) ? payload[0] : payload;
+    advancedPage = {
+      ...row,
+      id: "00000000-0000-4000-8000-000000000033",
+      updated_at: "2026-12-17T00:00:00Z",
+    };
+    res.writeHead(201, { "Content-Type": "application/json" }).end(JSON.stringify([advancedPage]));
+    return;
+  }
   if (req.url?.startsWith("/rest/v1/pages?")) {
-    res.end("[]");
+    res.end(JSON.stringify(advancedPage ? [advancedPage] : []));
     return;
   }
   if (
@@ -306,6 +347,9 @@ test("public assistance form", async ({ page }) => {
   await expect(page.getByText(/Your request has been received/)).toBeVisible();
 });
 test("news and event publication filters and article rendering", async ({ page }) => {
+  await page.goto("/en");
+  await expect(page.getByRole("link", { name: /Reading workshop/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Community update/ })).toBeVisible();
   for (const [path, title] of [
     ["/en/blog", "Community update"],
     ["/en/evenements", "Reading workshop"],
@@ -407,4 +451,110 @@ test("staff publish an article through Studio", async ({ page }) => {
   await expect.poll(() => published).toBe(true);
   await expect(page).toHaveURL(/saved=1/);
   role = "member";
+});
+
+test("admin publishes a rich page through the block editor", async ({ page }) => {
+  role = "admin";
+  try {
+    await page.goto("/en/connexion");
+    await page.getByLabel("Email address").fill(user.email);
+    await page.getByLabel("Password").fill("fictional-test-password");
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await expect(page.getByText(user.email)).toBeVisible();
+
+    await page.goto("/en/studio/pages-avancees");
+    await expect(page.getByRole("heading", { name: "Advanced pages" })).toBeVisible();
+    await page.locator("[name=slug]").fill("resources-advanced");
+    await page.locator("[name=locale]").selectOption("en");
+    await page.locator("[name=title]").fill("Advanced resource page");
+    await page.locator("[name=status]").selectOption("published");
+    const blocks = JSON.stringify(
+      [
+        { type: "heading", level: 2, text: "Welcome" },
+        { type: "media", src: "/brand/cctc.png", alt: "Resource illustration" },
+        { type: "prose", text: "This page is composed of validated blocks." },
+        {
+          type: "callout",
+          tone: "info",
+          title: "Need help?",
+          body: "Write to info@example.test for support.",
+        },
+      ],
+      null,
+      2,
+    );
+    await page.locator("[name=blocks]").fill(blocks);
+    await page.getByRole("button", { name: "Save" }).click();
+
+    await expect(page).toHaveURL(/saved=1/);
+    await expect(page.getByText("Saved.")).toBeVisible();
+    const preview = page
+      .locator("section")
+      .filter({ has: page.getByRole("heading", { level: 2, name: "Live preview" }) });
+    await expect(preview).toBeVisible();
+    await expect(preview.getByRole("heading", { level: 2, name: "Welcome" })).toBeVisible();
+    await expect(preview.getByText("This page is composed of validated blocks.")).toBeVisible();
+    await expect(preview.getByText("Need help?")).toBeVisible();
+    await page.goto("/en/pages/resources-advanced");
+    await expect(page.getByAltText("Resource illustration")).toHaveAttribute(
+      "src",
+      "/brand/cctc.png",
+    );
+    await expect(page.getByRole("heading", { name: "Welcome", exact: true })).toBeVisible();
+    await expect(page.getByText("Need help?")).toBeVisible();
+  } finally {
+    role = "member";
+    advancedPage = undefined;
+  }
+});
+
+test("block editor rejects invalid JSON with a bilingual error", async ({ page }) => {
+  role = "admin";
+  try {
+    await page.goto("/en/connexion");
+    await page.getByLabel("Email address").fill(user.email);
+    await page.getByLabel("Password").fill("fictional-test-password");
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await expect(page.getByText(user.email)).toBeVisible();
+
+    await page.goto("/en/studio/pages-avancees");
+    await expect(page.locator("[name=blocks]")).toHaveValue("");
+    await page.locator("[name=slug]").fill("bad-json");
+    await page.locator("[name=title]").fill("Broken page");
+    await page.locator("[name=blocks]").fill("{ not valid json");
+    await page.getByRole("button", { name: "Save" }).click();
+
+    await expect(page).toHaveURL(/error=json/);
+    await expect(page.getByText(/Invalid JSON/)).toBeVisible();
+  } finally {
+    role = "member";
+    advancedPage = undefined;
+  }
+});
+
+test("publish a partner and review the admin journal", async ({ page }) => {
+  role = "staff";
+  try {
+    await page.goto("/en/connexion");
+    await page.getByLabel("Email address").fill(user.email);
+    await page.getByLabel("Password").fill("fictional-test-password");
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await expect(page.getByText(user.email)).toBeVisible();
+
+    await page.goto("/en/studio/partenaires");
+    await expect(page.locator('a[href="/en/studio/journal"]')).toHaveCount(0);
+    await page.locator("[name=name]").fill("Test partner");
+    await page.locator("[name=url]").fill("https://example.test");
+    await page.locator("[name=status]").selectOption("published");
+    await page.getByRole("button", { name: "Save" }).click();
+    await expect(page.getByText("Saved.")).toBeVisible();
+    await page.goto("/en");
+    await expect(page.getByRole("link", { name: "Test partner" })).toBeVisible();
+    role = "admin";
+    await page.goto("/en/studio/journal");
+    await expect(page.getByText(/Created/)).toBeVisible();
+  } finally {
+    role = "member";
+    partner = undefined;
+  }
 });

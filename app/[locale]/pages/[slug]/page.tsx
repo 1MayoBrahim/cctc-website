@@ -1,3 +1,4 @@
+import { Blocks } from "@/components/blocks";
 import { pageBlocks, slug } from "@/lib/catalog";
 import { createClient } from "@/lib/supabase/server";
 import { notFound } from "next/navigation";
@@ -18,14 +19,15 @@ const read = cache(async (locale: string, id: string) => {
   if (error) throw new Error("Unable to load resource");
   const parsed = pageBlocks.safeParse(data?.blocks);
   if (!data || !parsed.success) notFound();
-  return { title: data.title, text: parsed.data[0]?.text };
+  const firstProse = parsed.data.find((b) => b.type === "prose");
+  return { title: data.title, blocks: parsed.data, description: firstProse?.text ?? null };
 });
 export async function generateMetadata({ params }: Props) {
   const { locale, slug } = await params;
   const page = await read(locale, slug);
   return {
     title: page.title,
-    description: page.text?.slice(0, 160),
+    description: page.description?.slice(0, 160),
     alternates: { canonical: `${locale === "en" ? "/en" : ""}/pages/${slug}` },
   };
 }
@@ -38,7 +40,7 @@ export default async function Page({ params }: Props) {
         {locale === "en" ? "Resources" : "Ressources"}
       </a>
       <h1 className="text-5xl">{page.title}</h1>
-      <p className="whitespace-pre-wrap text-lg">{page.text}</p>
+      <Blocks blocks={page.blocks} />
     </article>
   );
 }

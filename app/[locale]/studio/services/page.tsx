@@ -1,5 +1,5 @@
 import { Submit } from "@/components/account-panel";
-import { catalogFields, catalogInput, pageBlocks } from "@/lib/catalog";
+import { catalogFields, catalogInput, simplePageBlocks } from "@/lib/catalog";
 import { version } from "@/lib/cms";
 import { editor } from "@/lib/cms-server";
 import { redirect } from "next/navigation";
@@ -30,7 +30,7 @@ async function save(en: boolean, form: FormData) {
         .eq("id", id)
         .eq("updated_at", updated_at)
         .maybeSingle();
-      if (!pageBlocks.safeParse(existing.data?.blocks).success) redirect(`${path}&error=1`);
+      if (!simplePageBlocks.safeParse(existing.data?.blocks).success) redirect(`${path}&error=1`);
     }
     const result = await table
       .update(fields)
@@ -71,7 +71,7 @@ export default async function Catalog({ params, searchParams }: Props) {
         .select("id,slug,status,title_fr,title_en,body_fr,body_en,updated_at")
         .order("title_fr");
   const row = data?.find((r) => r.id === query.edit);
-  const block = row && "blocks" in row ? pageBlocks.safeParse(row.blocks) : null;
+  const block = row && "blocks" in row ? simplePageBlocks.safeParse(row.blocks) : null;
   const canEdit = !query.edit || (row && (!block || block.success));
   return (
     <article className="mx-auto max-w-xl px-5 py-12">

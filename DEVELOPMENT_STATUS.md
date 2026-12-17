@@ -1,4 +1,4 @@
-# CCTC development status · 2026-12-16
+# CCTC development status · 2026-12-17
 
 ## Handoff evidence
 
@@ -17,7 +17,7 @@ Only three Supabase dependencies were installed. Lint, typecheck, unit, E2E, axe
 
 ## Local validation
 
-Biome lint and check, TypeScript, 30 Vitest cases, production build and 39 Chromium tests passed. Fifteen public routes in both locales were checked for language, canonical URL, keyboard skip navigation, browser exceptions, horizontal overflow and axe WCAG A/AA rules at 360, 768 and 1280 px. Use localhost for the local Next server. A test bound to 127.0.0.1 redirected repeatedly during locale rewrites. Verify host handling in preview.
+Biome lint and check, TypeScript, 48 Vitest cases, production build and 42 Chromium tests passed. Fifteen public routes in both locales were checked for language, canonical URL, keyboard skip navigation, browser exceptions, horizontal overflow and axe WCAG A/AA rules at 360, 768 and 1280 px. Use localhost for the local Next server. A test bound to 127.0.0.1 redirected repeatedly during locale rewrites. Verify host handling in preview.
 
 ## Database and release risks
 
@@ -30,7 +30,7 @@ Both migrations and supabase/tests/access.sql passed on isolated PostgreSQL 15 w
 - Local secrets are in ignored .env.local. The example contains blank key fields. Existing users can sign in with a password, see their authenticated email and sign out on this device. Magic links, Google login, staff MFA and member data remain open. No production settings changed.
 - Playwright builds with loopback test settings. A simulated Auth server verified invalid login, successful login, reload, logout and guest redirects. Rebuild with npm run build before using npm start outside tests. Do not deploy test output.
 - 0003 requires RLS and empty private buckets. Receipt reads require a unique path tied to the donor. Intake paths use the intake UUID followed by a slash and filename. Owners and assigned staff may read. Browser writes are closed. Server uploads, signed URL workflow and file validation remain open. All three migrations and both rollback suites passed with tests/postgres.sql simulating Auth and Storage tables. CI repeats these checks on disposable PostgreSQL. Never run that bootstrap against an existing project.
-- Phase 3 started with design-system.html, shared action links, service navigation, account controls and ten bilingual deep links. Fonts still use system fallbacks. Brand and content sign-off are pending.
+- Phase 3 started with design-system.html, shared action links, service navigation, account controls and ten bilingual deep links. Inter and Fraunces are now served locally. See [asset sources](docs/brand-assets.md). Brand and content sign-off are pending.
 
 ## Membership and public pages
 
@@ -43,7 +43,7 @@ Both migrations and supabase/tests/access.sql passed on isolated PostgreSQL 15 w
 
 - /contact accepts general and assistance requests. Consent is required in the server action. Only administrators can read or close these requests in /studio. Do not collect documents or medical or legal details. Set a retention period, privacy disclosures and escalation procedures before collecting real information. The server uses SUPABASE_SERVICE_ROLE_KEY only for the form workflows. The database limits contact submissions to three per normalized email per 15 minutes. Additional abuse protection remains a launch task.
 - /infolettre uses RESEND_API_KEY, RESEND_FROM_NAME, RESEND_FROM_EMAIL and the configured NEXT_PUBLIC_SITE_URL. Verify the sender and public origin before testing delivery. The email carries separate random confirmation and unsubscribe codes. Only digests are stored. Confirmation expires in 24 hours. Requests have a five-minute cooldown and a rolling limit of 30 distinct addresses per 15 minutes. Delivery failure requires retry after cooldown. Opted-out addresses cannot automatically rejoin. Bulk campaigns and handling lost opt-out codes are outstanding. Tests simulated mail delivery.
-- /devenir-benevole collects availability and skills after sign-in. A verified account and consent are required. Keep the volunteer-v1 audit version in sync with lib/auth/reviews.ts. Studio permits staff to review other applicants and administrators to manage inbox status. Each queue shows up to 25 entries. Add pagination, notifications, and broader CMS pages in a later pass. Approving an application updates the relevant record and does not grant staff privileges.
+- /devenir-benevole collects availability and skills after sign-in. A verified account and consent are required. Keep the volunteer-v1 audit version in sync with lib/auth/reviews.ts. Studio permits staff to review other applicants and administrators to manage inbox status. Each queue has independent pagination with 25 entries per page. Add notifications, and broader CMS pages in a later pass. Approving an application updates the relevant record and does not grant staff privileges.
 - /blog and /evenements read published Supabase records, with twelve per page. French is the fallback for untranslated events. News is locale-specific. Switching languages on an article opens the other news index because translations have no shared key. Bodies render as plain text. Real imports, media and rich text remain open.
 - Migrations 0005 through 0008 add outreach records, review auditing, publication date checks and volunteer consent. Test all eight together on staging before launch. The isolated PostgreSQL suite ran against mock Auth and Storage schemas. Browser integrations used HTTP fixtures. No hosted DB, emails or production deployments were used.
 
@@ -53,7 +53,13 @@ Both migrations and supabase/tests/access.sql passed on isolated PostgreSQL 15 w
 - /inscription-evenement and /demande-service require verified email and consent. Registration locks each event for the seat check and rejects started events. Intake records a service and email follow-up preference. No file collection. /studio/suivi lists registrations and lets authorized staff advance service requests. Administrators see unassigned requests. Staff assignment controls and notifications are pending.
 - /faire-un-don uses a separate test ledger for verified account holders. Only one-time whole CAD amounts from 1 to 10000 are supported. Stripe integration tests use simulated HTTP responses. No live checkout, monthly donations, official receipts or donor portal. See [staging](docs/staging.md).
 - Added a bilingual privacy draft, home organization data, dynamic sitemap, crawler controls and partial CSP. Indexing is off by default. Privacy officer details, retention schedule, provider disclosures, review by CCTC and manual accessibility checks are pending. CSP does not yet lock down script sources.
-- All 12 local migrations and 10 rollback suites passed on a disposable PostgreSQL instance. The offline staging checker accepted synthetic isolated settings and rejected indexing. No preview environment or external account was provisioned.
+- All 15 local migrations and 13 rollback suites passed on a disposable PostgreSQL instance. The offline staging checker accepted synthetic isolated settings and rejected indexing. No preview environment or external account was provisioned.
+
+## December 17 integration
+
+- The homepage shows up to three upcoming or ongoing events and three recent posts. Published partners and sponsors are grouped separately. Empty sections stay hidden. Studio includes partner editing and an administrator audit view that excludes raw change details.
+- The simple editor handles one prose block. Administrators can use /studio/pages-avancees to save JSON arrays of headings, prose, callouts, links and local images. The preview shows the stored version. New pages start blank. Use a local path such as /brand/cctc.png for images. External HTTP(S) links are supported. Verify any imported media paths before migration because invalid blocks prevent public rendering.
+- Apply 0013 through 0015 in sequence after 0012 on an isolated staging database. Migration 0015 restricts updates to both old and new page structures so staff cannot replace an advanced page through the API. Review legacy empty arrays as an administrator. The local SQL checks use simulated Auth and Storage.
 
 ## Priorities
 
@@ -61,4 +67,4 @@ Both migrations and supabase/tests/access.sql passed on isolated PostgreSQL 15 w
 2. Validate the canonical domain (brief and plan differ), contact details, logo, licensed photos, typography and content. Complete design-system review, manual keyboard and screen reader checks, Lighthouse and cross-browser testing. Build reported 103 kB first-load JS. No measured LCP or CLS yet.
 3. Validate mission, vision and values. Complete history, governance details and verified board, service details, original events, six original posts and FAQ. Validate standalone programs/projects scope. Many legacy redirects still target absent pages or differ from planned language and retirement rules. Expand structured data, verify redirects and add feeds.
 4. Verify the test checkout on an isolated Stripe account, implement recurring gifts and refund reconciliation, and validate receipt rules before real payments. Add volunteer scheduling and transactional notifications.
-5. Expand Studio with structured marketing blocks and media management, role-specific dashboards, partner and sponsor management and content migration. Confirm hosting and launch approvals before any deployment or DNS changes.
+5. Expand Studio with a visual block editor, media management, role-specific dashboards and content migration. Confirm hosting and launch approvals before any deployment or DNS changes.
