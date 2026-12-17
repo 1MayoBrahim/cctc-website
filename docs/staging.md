@@ -10,7 +10,7 @@ No deployment or database synchronization is part of this checklist. The linked 
 6. Keep STRIPE_TEST_MODE=false unless using isolated Stripe test credentials. A checkout test requires a verified account, the exact HTTPS preview origin without a trailing slash, a test secret key and a matching test webhook secret. Use only test cards. The endpoint /api/stripe/webhook expects checkout.session.completed. Confirm a repeated event creates one test payment. Check that other accounts cannot see the payment. Do not issue a tax receipt or copy a test payment into the donation ledger.
 7. Authorize hosting, any external test emails and provider configuration separately. No launch until review of the official domain, organizational assets, content, payment and receipt handling, privacy obligations, real integrations, backups and recovery.
 
-## Disposable authentication test
+## Disposable integration tests
 
 Run from the repository root in PowerShell with Docker running on a private development machine. Reserve ports 58420 through 58429 and 3188. Use a fresh workspace and an unused project ID. Check that the local configuration uses Mailpit with external SMTP disabled. Copy only configuration, templates and migrations so the linked project stays separate.
 
@@ -28,6 +28,8 @@ node_modules/.bin/playwright.cmd test -c integration/playwright.config.ts
 ```
 
 The member test reads confirmation and recovery codes from local Mailpit, submits a synthetic application and checks invalid codes, password replacement, session persistence and sign-out. The Studio test uses the local service key to create synthetic accounts and inspect the approval audit record. It exercises permissions with separate user sessions. Start with an empty stack so all applications fit on the first review page.
+
+The booking tests use the service key to publish synthetic records and count stored submissions. Two authenticated members compete for one event seat. The test checks consent, retries, concurrent service submissions, account visibility and privacy. The volunteer test uses member and staff sessions to check approval, adjacent and overlapping shifts, attendance limits and private hour totals.
 
 Keep CLI output private. After testing, confirm the copied project ID is cctc-auth-review before discarding its synthetic records. Rebuild to restore normal local settings.
 
