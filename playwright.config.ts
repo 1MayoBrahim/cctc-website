@@ -5,10 +5,11 @@ export default defineConfig({
   testDir: "./tests",
   use: { baseURL },
   webServer: {
-    command: "npm run start -- --hostname localhost --port 3178",
+    timeout: 180000,
+    command: "npm run build && npm run start -- --hostname localhost --port 3178",
     url: baseURL,
     env: {
-      NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:54321",
+      NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:3179",
       NEXT_PUBLIC_SUPABASE_ANON_KEY: "local-test-only",
     },
   },

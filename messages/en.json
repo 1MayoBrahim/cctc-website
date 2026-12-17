@@ -93,5 +93,12 @@
     "loading": "Loading…",
     "error": "Something went wrong",
     "retry": "Try again"
+  },
+  "auth": {
+    "intro": "Use your existing CCTC account to sign in.",
+    "email": "Email address",
+    "password": "Password",
+    "invalid": "Unable to sign in. Check your details or try again later.",
+    "logoutError": "Unable to sign out. Please try again."
   }
 }

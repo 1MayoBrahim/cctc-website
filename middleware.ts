@@ -11,7 +11,10 @@ export async function middleware(request: NextRequest) {
   const { supabaseResponse, user, supabase } = await updateSession(request);
   let response: NextResponse;
   if (access !== "public" && !user) {
-    response = new NextResponse(null, { status: 401 });
+    const url = request.nextUrl.clone();
+    url.pathname = url.pathname.startsWith("/en/") ? "/en/connexion" : "/connexion";
+    url.search = "";
+    response = NextResponse.redirect(url, 303);
   } else if (access === "staff" && user) {
     const { data } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();
     response = canEnterStudio(data?.role)

@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-for (const path of ["/", "/en", "/services", "/en/services"]) {
+for (const path of ["/", "/en", "/services", "/en/services", "/connexion", "/en/connexion"]) {
   test(`@a11y ${path}`, async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
@@ -12,9 +12,12 @@ for (const path of ["/", "/en", "/services", "/en/services"]) {
       path.startsWith("/en") ? "en-CA" : "fr-CA",
     );
     await expect(page.locator("h1")).toHaveCount(1);
-    expect(
-      new URL((await page.locator("link[rel=canonical]").getAttribute("href")) ?? "").pathname,
-    ).toBe(path);
+    if (path.endsWith("/connexion")) {
+      await expect(page.locator("meta[name=robots]")).toHaveAttribute("content", /noindex/);
+    } else
+      expect(
+        new URL((await page.locator("link[rel=canonical]").getAttribute("href")) ?? "").pathname,
+      ).toBe(path);
     await page.keyboard.press("Tab");
     await expect(page.locator('a[href="#main"]')).toBeFocused();
     const skipScan = await new AxeBuilder({ page }).withRules(["target-size"]).analyze();
