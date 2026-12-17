@@ -132,16 +132,41 @@ export async function Editorial({
         {entry?.title ?? section.title}
       </h1>
       {!slug && <p className="mt-6 max-w-[50ch] text-xl text-muted">{section.lead}</p>}
+      {!slug && (
+        <a
+          className="inline-flex py-3 font-medium text-ember-700 underline underline-offset-4"
+          href={base + (collection === "blog" ? "/feed.xml" : "/feed.ics")}
+        >
+          {collection === "blog"
+            ? locale === "en"
+              ? "News feed (Atom)"
+              : "Fil d’actualités (Atom)"
+            : locale === "en"
+              ? "Download event calendar"
+              : "Télécharger le calendrier"}
+        </a>
+      )}
       {entry ? (
         <div className="mt-9 max-w-prose border-t border-saffron-500 pt-6">
           <Dateline entry={entry} locale={locale} />
-          {entry.end && Date.parse(entry.date) > Date.now() && (
-            <a
-              className="mt-6 inline-block rounded-full bg-ember-700 px-6 py-3 text-paper-50"
-              href={`${locale === "en" ? "/en" : ""}/inscription-evenement?slug=${encodeURIComponent(entry.slug)}`}
-            >
-              {locale === "en" ? "Register for this event" : "Inscription"}
-            </a>
+          {entry.end && Date.parse(entry.end) > Date.now() && (
+            <div className="mt-6 flex flex-wrap gap-3">
+              {Date.parse(entry.date) > Date.now() && (
+                <a
+                  className="inline-block rounded-full bg-ember-700 px-6 py-3 text-paper-50"
+                  href={`${locale === "en" ? "/en" : ""}/inscription-evenement?slug=${encodeURIComponent(entry.slug)}`}
+                >
+                  {locale === "en" ? "Register for this event" : "Inscription"}
+                </a>
+              )}
+              <a
+                className="inline-block rounded-full border border-ink-950 px-6 py-3 font-medium text-ink-950"
+                href={`${locale === "en" ? "/en" : ""}/evenements/${encodeURIComponent(entry.slug)}/ics`}
+                download={`${entry.slug}.ics`}
+              >
+                {locale === "en" ? "Add to calendar" : "Ajouter au calendrier"}
+              </a>
+            </div>
           )}
           {entry.summary && (
             <p lang={entry.summaryLang} className="mt-8 whitespace-pre-line text-xl">
