@@ -19,7 +19,7 @@ begin
   raise exception 'Zero capacity accepted';
  exception when check_violation then null; end;
 end $$;
-insert into public.pages(slug,title) values ('test-page','Test');
+insert into public.pages(slug,title,blocks) values ('test-page','Test','[{"type":"prose","text":"Test"}]');
 insert into public.services(slug,title_fr) values ('test-service','Test');
 update public.posts set status='published',published_at=now() where slug='test-news';
 set local request.jwt.claim.sub='00000000-0000-4000-8000-000000000041';
