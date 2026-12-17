@@ -17,7 +17,7 @@ Only three Supabase dependencies were installed. Lint, typecheck, unit, E2E, axe
 
 ## Local validation
 
-Biome lint and check, TypeScript, 74 Vitest cases, five offline staging checks, production build and 54 Chromium tests passed. Fifteen public routes in both locales were checked for language, canonical URL, keyboard skip navigation, browser exceptions, horizontal overflow and axe WCAG A/AA rules at 360, 768 and 1280 px. Use localhost for the local Next server. A test bound to 127.0.0.1 redirected repeatedly during locale rewrites. Verify host handling in preview.
+Biome lint and check, TypeScript, 74 Vitest cases, five offline staging checks, production build and 56 Chromium tests passed. See the [launch review](docs/launch-review.md) for unresolved redirects, performance and release gates. Fifteen public routes in both locales were checked for language, canonical URL, keyboard skip navigation, browser exceptions, horizontal overflow and axe WCAG A/AA rules at 360, 768 and 1280 px. Use localhost for the local Next server. A test bound to 127.0.0.1 redirected repeatedly during locale rewrites. Verify host handling in preview.
 
 ## Database and release risks
 

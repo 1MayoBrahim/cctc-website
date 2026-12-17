@@ -3,6 +3,7 @@ import { createServer } from "node:http";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { serveEditorial } from "./editorial-fixtures";
+import { launchChecks } from "./launch";
 
 const user = {
   id: "00000000-0000-4000-8000-000000000001",
@@ -585,6 +586,7 @@ const auth = createServer(async (req, res) => {
   }
   res.writeHead(400).end(JSON.stringify({ message: "Invalid login credentials" }));
 });
+launchChecks();
 test.beforeAll(async () => {
   await new Promise<void>((resolve, reject) =>
     auth.once("error", reject).listen(3179, "127.0.0.1", resolve),
