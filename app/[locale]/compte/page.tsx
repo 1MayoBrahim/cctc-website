@@ -1,4 +1,5 @@
 import { AccountPanel, Submit } from "@/components/account-panel";
+import { canEnterStudio } from "@/lib/auth/access";
 import { membership, membershipStatus } from "@/lib/auth/membership";
 import { createClient } from "@/lib/supabase/server";
 import { getTranslations } from "next-intl/server";
@@ -26,6 +27,11 @@ export default async function Account({ params, searchParams }: Props) {
     .select("status")
     .eq("profile_id", user.id)
     .maybeSingle();
+  const { data: profile } = await client
+    .from("profiles")
+    .select("role")
+    .eq("id", user.id)
+    .maybeSingle();
   const t = await getTranslations({ locale });
   return (
     <AccountPanel title={t("nav.account")}>
@@ -42,6 +48,10 @@ export default async function Account({ params, searchParams }: Props) {
             {copy.apply}
           </a>
         )}
+      </div>
+      <div className="mb-8 flex flex-wrap gap-6 underline">
+        <a href={`${copy.prefix}/devenir-benevole`}>{t("nav.volunteer")}</a>
+        {canEnterStudio(profile?.role) && <a href={`${copy.prefix}/studio`}>Studio</a>}
       </div>
       <form action={signOut.bind(null, locale)}>
         <Submit>{t("nav.signOut")}</Submit>

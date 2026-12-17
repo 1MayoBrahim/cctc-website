@@ -32,7 +32,7 @@ begin
     raise exception 'Unauthorized role RPC';
   exception when insufficient_privilege then null;
   end;
-  insert into public.volunteers (profile_id) values (auth.uid());
+  if has_any_column_privilege('public.volunteers','INSERT') then raise exception 'Direct volunteer insert'; end if;
   insert into public.service_intakes (profile_id, service_id)
     values (auth.uid(), '00000000-0000-4000-8000-000000000003');
   if has_column_privilege('public.volunteers', 'background_check_at', 'UPDATE')
