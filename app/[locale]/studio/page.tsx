@@ -133,6 +133,17 @@ export default async function Studio({ params, searchParams }: Props) {
   return (
     <article className="mx-auto max-w-xl [overflow-wrap:anywhere] space-y-10 px-5 py-12 md:px-10">
       <h1 className="text-5xl">Studio</h1>
+      <nav className="flex flex-wrap gap-6 underline">
+        <a href={`${m.prefix}/studio/suivi`}>
+          {en ? "Requests and registrations" : "Demandes et inscriptions"}
+        </a>
+        <a href={`${m.prefix}/studio/contenu`}>
+          {en ? "News and events" : "Nouvelles et activit\u00e9s"}
+        </a>
+        <a href={`${m.prefix}/studio/services`}>
+          {en ? "Services and pages" : "Services et pages"}
+        </a>
+      </nav>
       <p>
         {en
           ? "Up to 25 requests per list. Pending requests are shown oldest first."
