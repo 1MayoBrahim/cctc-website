@@ -23,14 +23,18 @@ $cli = 'node_modules/.bin/supabase.cmd'
 & $cli --workdir scratchpad/auth-review start -x studio,postgres-meta,edge-runtime,realtime,vector,logflare,imgproxy,storage-api
 if ($LASTEXITCODE -ne 0) { throw 'Local stack failed to start' }
 $env:CCTC_LOCAL_ANON_KEY = ((& $cli --workdir scratchpad/auth-review status -o env | Select-String '^ANON_KEY=').Line -split '"')[1]
+$env:CCTC_LOCAL_SERVICE_KEY = ((& $cli --workdir scratchpad/auth-review status -o env | Select-String '^SERVICE_ROLE_KEY=').Line -split '"')[1]
 node_modules/.bin/playwright.cmd test -c integration/playwright.config.ts
 ```
 
-The test reads confirmation and recovery codes from local Mailpit, submits a synthetic application and checks invalid codes, password replacement, session persistence and sign-out. Keep CLI output private. After testing, confirm the copied project ID is cctc-auth-review before discarding its synthetic records. Rebuild to restore normal local settings.
+The member test reads confirmation and recovery codes from local Mailpit, submits a synthetic application and checks invalid codes, password replacement, session persistence and sign-out. The Studio test uses the local service key to create synthetic accounts and inspect the approval audit record. It exercises permissions with separate user sessions. Start with an empty stack so all applications fit on the first review page.
+
+Keep CLI output private. After testing, confirm the copied project ID is cctc-auth-review before discarding its synthetic records. Rebuild to restore normal local settings.
 
 ```powershell
 node_modules/.bin/supabase.cmd --workdir scratchpad/auth-review stop --no-backup
 Remove-Item Env:CCTC_LOCAL_ANON_KEY
+Remove-Item Env:CCTC_LOCAL_SERVICE_KEY
 npm.cmd run build
 ```
 
