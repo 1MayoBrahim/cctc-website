@@ -1,6 +1,9 @@
 import Image from "next/image";
 
-export function Performance({ english }: { english: boolean }) {
+export function Performance({
+  english,
+  image,
+}: { english: boolean; image?: { id: string; alt: string } }) {
   return (
     <div className="relative isolate mx-auto w-full max-w-[34rem]">
       <div
@@ -9,14 +12,17 @@ export function Performance({ english }: { english: boolean }) {
       />
       <div className="relative aspect-[1.3] overflow-hidden rounded-tr-[38%] rounded-bl-[26%] bg-ink-950 lg:aspect-[0.96]">
         <Image
-          src="/brand/performance.jpg"
+          src={image ? `/api/media/${image.id}.webp` : "/brand/performance.jpg"}
+          unoptimized={Boolean(image)}
           priority
           fill
           sizes="(min-width: 1024px) 520px, (min-width: 620px) 544px, 92vw"
           alt={
-            english
-              ? "Musicians in blue, yellow and red perform outdoors with a balafon."
-              : "Des musiciens vêtus de bleu, de jaune et de rouge jouent en plein air avec un balafon."
+            image
+              ? image.alt
+              : english
+                ? "Musicians in blue, yellow and red perform outdoors with a balafon."
+                : "Des musiciens vêtus de bleu, de jaune et de rouge jouent en plein air avec un balafon."
           }
           className="object-cover object-[63%_center]"
         />

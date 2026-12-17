@@ -4,6 +4,7 @@ import { Partners } from "@/components/partners";
 import { Performance } from "@/components/performance";
 import { ServiceIndex } from "@/components/service-index";
 import { UpcomingEvents } from "@/components/upcoming-events";
+import { liveHome } from "@/lib/homepage-server";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
@@ -13,6 +14,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations();
+  const home = await liveHome(locale);
   const english = locale === "en";
   const prefix = english ? "/en" : "";
   const href = `${prefix}/services`;
@@ -33,7 +35,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           telephone: "+15145725566",
         }).replaceAll("<", "\\u003c")}
       </script>
-      <article className="mx-auto grid max-w-xl items-center gap-12 px-5 py-10 md:px-10 lg:grid-cols-[1.08fr_1fr] lg:gap-16 lg:py-20">
+      {home?.announcement && (
+        <aside className="bg-ink-950 px-5 py-4 text-center font-medium text-paper-50 [overflow-wrap:anywhere]">
+          {home.announcement}
+        </aside>
+      )}
+      <article className="mx-auto grid [overflow-wrap:anywhere] max-w-xl items-center gap-12 px-5 py-10 md:px-10 lg:grid-cols-[1.08fr_1fr] lg:gap-16 lg:py-20">
         <div>
           <div aria-hidden="true" className="mb-6 flex h-2 w-28">
             <span className="flex-1 bg-ink-950" />
@@ -44,10 +51,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             {t("home.heroEyebrow")}
           </p>
           <h1 className="mt-5 text-balance text-[clamp(2.4rem,8vw,3.8rem)] leading-[1.04] text-ink-950 lg:text-[clamp(3rem,4.65vw,4.2rem)]">
-            {t("home.heroTitle")}
+            {home?.title || t("home.heroTitle")}
           </h1>
           <p className="mt-6 max-w-[46ch] text-base leading-relaxed text-muted md:text-lg">
-            {t("home.heroLead")}
+            {home?.lead || t("home.heroLead")}
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2">
             <ActionLink href={href}>
@@ -62,8 +69,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <ArrowRight size={18} aria-hidden="true" />
             </a>
           </div>
+          {home?.featured_path && (
+            <a
+              href={home.featured_path}
+              className="mt-4 inline-flex items-center gap-2 py-3 font-semibold text-ember-700 underline underline-offset-4"
+            >
+              {home.featured_title}
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </a>
+          )}
         </div>
-        <Performance english={english} />
+        <Performance english={english} image={home?.image} />
       </article>
       <ServiceIndex href={href} />
       <Suspense fallback={null}>

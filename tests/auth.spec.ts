@@ -29,10 +29,45 @@ let volunteered = false;
 let advancedPage: Record<string, unknown> | undefined;
 let media: Record<string, unknown> | undefined;
 const images = new Map<string, Buffer>();
+const homepages = new Map<string, Record<string, unknown>>();
 const auth = createServer(async (req, res) => {
   res.setHeader("Content-Type", "application/json");
 
-  const path = new URL(req.url ?? "/", "http://localhost").pathname;
+  const { pathname: path, searchParams } = new URL(req.url ?? "/", "http://localhost");
+  if (path === "/rest/v1/homepage") {
+    const locale = searchParams.get("locale")?.replace(/^eq\./, "");
+    const current = locale ? homepages.get(locale) : undefined;
+    if (req.method === "GET") {
+      res.end(JSON.stringify(locale ? (current ? [current] : []) : [...homepages.values()]));
+      return;
+    }
+    if (role === "admin" && (req.method === "POST" || req.method === "PATCH")) {
+      let body = "";
+      for await (const chunk of req) body += chunk;
+      const payload = JSON.parse(body);
+      const fields = Array.isArray(payload) ? payload[0] : payload;
+      if (
+        req.method === "PATCH" &&
+        (!current ||
+          (searchParams.has("updated_at") &&
+            searchParams.get("updated_at") !== `eq.${current.updated_at}`))
+      ) {
+        res.end("[]");
+        return;
+      }
+      const row = {
+        ...current,
+        ...fields,
+        locale: locale ?? fields.locale,
+        updated_at: new Date().toISOString(),
+      };
+      homepages.set(row.locale, row);
+      res.writeHead(req.method === "POST" ? 201 : 200).end(JSON.stringify([row]));
+      return;
+    }
+    res.writeHead(403).end();
+    return;
+  }
   const object = path.match(
     /^\/storage\/v1\/object\/(?:authenticated\/)?studio-media\/([a-f0-9-]+)\.webp$/i,
   );
@@ -563,6 +598,69 @@ test("admin publishes a rich page through the block editor", async ({ page }) =>
   }
 });
 
+test("admin previews, publishes and restores the English homepage independently", async ({
+  page,
+}) => {
+  role = "admin";
+  try {
+    const hero = page.getByRole("heading", { level: 1 });
+    await page.goto("/");
+    const frenchTitle = await hero.innerText();
+    await page.goto("/en");
+    const englishTitle = await hero.innerText();
+    await page.goto("/en/connexion");
+    await page.getByLabel("Email address").fill(user.email);
+    await page.getByLabel("Password").fill("fictional-test-password");
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await expect(page.getByText(user.email)).toBeVisible();
+    await page.goto("/en/studio/accueil");
+    const title = "A place to connect";
+    const welcome = "Discover our community in Canada.";
+    const announcement = "Explore the latest community resources.";
+    const featured = "Browse community support";
+    const fields = [
+      ["Title", title],
+      ["Welcome message", welcome],
+      ["Announcement", announcement],
+      ["Featured title", featured],
+      ["Featured path", "/en/services"],
+    ] as const;
+    for (const [label, value] of fields) {
+      await page.getByLabel(label, { exact: true }).fill(value);
+    }
+    await expect(page.getByRole("heading", { level: 2, name: "Live preview" })).toBeVisible();
+    await expect(page.getByText(title, { exact: true })).toBeVisible();
+    const publish = page.getByRole("button", { name: "Publish homepage" });
+    await publish.click();
+    await expect(page).toHaveURL(/saved=1/);
+    await page.goto("/en");
+    await expect(hero).toHaveText(title);
+    await expect(page.getByText(welcome)).toBeVisible();
+    await expect(page.getByText(announcement)).toBeVisible();
+    await expect(page.getByRole("link", { name: featured })).toHaveAttribute(
+      "href",
+      "/en/services",
+    );
+    await page.goto("/");
+    await expect(hero).toHaveText(frenchTitle);
+    await expect(page.getByText(announcement)).toHaveCount(0);
+    await page.goto("/en/studio/accueil");
+    await page.getByRole("button", { name: "Restore defaults" }).click();
+    for (const [label] of fields) {
+      await expect(page.getByLabel(label, { exact: true })).toHaveValue("");
+    }
+    await publish.click();
+    await expect(page).toHaveURL(/saved=1/);
+    await page.goto("/en");
+    await expect(hero).toHaveText(englishTitle);
+    await expect(page.getByText(announcement)).toHaveCount(0);
+    await expect(page.getByRole("link", { name: featured })).toHaveCount(0);
+  } finally {
+    role = "member";
+    homepages.clear();
+  }
+});
+
 test("admin uploads a verified image and chooses it in the visual editor", async ({ page }) => {
   role = "admin";
   try {
@@ -629,12 +727,22 @@ test("admin uploads a verified image and chooses it in the visual editor", async
     await page.goto("/en/pages/photo-page");
     await expect(page.getByAltText(alt)).toBeVisible();
     await expect(page.getByText("Image caption")).toBeVisible();
+    await page.goto("/en/studio/accueil");
+    await page.getByRole("button", { name: "Choose from library" }).click();
+    await page.getByRole("button", { name: new RegExp(title) }).click();
+    await page.getByRole("button", { name: "Publish homepage" }).click();
+    await expect(page).toHaveURL(/saved=1/);
+    await page.goto("/en");
+    await expect(page.getByAltText(alt)).toHaveAttribute("src", src);
     await page.goto("/en/studio/medias");
     await page.locator("summary").filter({ hasText: "Edit details" }).click();
     await page.getByRole("checkbox", { name: /Publish this image/ }).uncheck();
     await page.getByRole("button", { name: "Save changes" }).click();
     await expect(page).toHaveURL(/saved=1/);
     await expect(page.getByText("Private", { exact: true })).toBeVisible();
+    await page.goto("/en");
+    await expect(page.getByAltText(alt)).toHaveCount(0);
+    await expect(page.locator('main img[src*="performance"]')).toBeVisible();
     role = "staff";
     expect((await upload(Buffer.from("blocked"))).status()).toBe(403);
     expect((await page.request.get(src)).status()).toBe(404);
@@ -644,6 +752,7 @@ test("admin uploads a verified image and chooses it in the visual editor", async
     await expect(page.getByText("Image caption")).toHaveCount(0);
   } finally {
     role = "member";
+    homepages.clear();
     advancedPage = undefined;
     media = undefined;
     images.clear();
