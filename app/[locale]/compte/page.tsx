@@ -8,6 +8,7 @@ import { signOut } from "../connexion/actions";
 
 import { MemberEvents } from "@/components/member-events";
 import { MemberProfile } from "@/components/member-profile";
+import { MemberShifts } from "@/components/member-shifts";
 import { periods, skills, volunteerCopy } from "@/lib/auth/reviews";
 import { HandHeart, IdCard } from "lucide-react";
 import { saveProfile } from "./profile";
@@ -15,7 +16,7 @@ export const dynamic = "force-dynamic";
 
 type Props = {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ error?: string; saved?: string; events?: string }>;
+  searchParams: Promise<{ error?: string; saved?: string; events?: string; shifts?: string }>;
 };
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
@@ -193,6 +194,11 @@ export default async function Account({ params, searchParams }: Props) {
           )}
         </section>
       </div>
+      <MemberShifts
+        locale={locale}
+        userId={user.id}
+        page={query.shifts && /^[1-9]\d{0,4}$/.test(query.shifts) ? Number(query.shifts) : 1}
+      />
       <MemberEvents
         locale={locale}
         userId={user.id}

@@ -26,6 +26,9 @@ let closed = false;
 let reviewedVolunteer = false;
 let reviewedMember = false;
 let volunteered = false;
+const volunteerId = "00000000-0000-4000-8000-000000000081";
+const shiftId = "00000000-0000-4000-8000-000000000082";
+let shift: Record<string, unknown> | undefined;
 const initialProfile = {
   full_name: "Sample Member",
   phone: "",
@@ -320,6 +323,74 @@ const auth = createServer(async (req, res) => {
       return;
     }
     const own = searchParams.get("profile_id") === `eq.${user.id}`;
+    if (path === "/rest/v1/rpc/my_volunteer_minutes") {
+      res.end("135");
+      return;
+    }
+    if (
+      path === "/rest/v1/volunteers" &&
+      searchParams.get("status") === "eq.approved" &&
+      searchParams.get("select") === "profile_id,profiles(full_name,email)" &&
+      role === "staff"
+    ) {
+      res.end(JSON.stringify([{ profile_id: volunteerId, profiles: row.profiles }]));
+      return;
+    }
+    if (path === "/rest/v1/volunteer_shifts") {
+      if (req.method === "GET" && own) {
+        res.end(
+          JSON.stringify([
+            {
+              id: row.id,
+              title: "Welcome desk",
+              location: "Community hall",
+              starts_at: "2025-03-03T14:00:00Z",
+              ends_at: "2025-03-03T17:00:00Z",
+              status: "attended",
+              minutes: 135,
+              updated_at: "2025-03-04T14:00:00Z",
+            },
+          ]),
+        );
+        return;
+      }
+      if (role !== "staff") {
+        res.writeHead(403).end();
+        return;
+      }
+      if (req.method === "GET") {
+        res.end(JSON.stringify(shift ? [{ ...shift, profiles: row.profiles }] : []));
+        return;
+      }
+      let body = "";
+      for await (const part of req) body += part;
+      const payload = JSON.parse(body);
+      const fields = Array.isArray(payload) ? payload[0] : payload;
+      if (req.method === "POST" && fields.profile_id === volunteerId) {
+        shift = {
+          status: "scheduled",
+          minutes: 0,
+          ...fields,
+          id: shiftId,
+          updated_at: new Date().toISOString(),
+        };
+        res.writeHead(201).end(JSON.stringify([{ id: shiftId }]));
+        return;
+      }
+      if (
+        req.method === "PATCH" &&
+        shift &&
+        searchParams.get("id") === `eq.${shiftId}` &&
+        fields.status === "attended" &&
+        fields.minutes === 135
+      ) {
+        shift = { ...shift, ...fields, updated_at: new Date().toISOString() };
+        res.end(JSON.stringify([{ id: shiftId }]));
+        return;
+      }
+      res.writeHead(400).end();
+      return;
+    }
     if (path === "/rest/v1/event_registrations" && own) {
       res.end(
         JSON.stringify([
@@ -504,6 +575,9 @@ test("member reviews registrations and updates their profile", async ({ page }) 
     await expect(page.getByRole("heading", { name: "My event registrations" })).toBeVisible();
     await expect(page.getByText("Reading workshop")).toBeVisible();
     await expect(page.getByRole("heading", { name: "Volunteering" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "My volunteer shifts" })).toBeVisible();
+    await expect(page.getByText("Welcome desk")).toBeVisible();
+    await expect(page.getByText("2 h 15 min").first()).toBeVisible();
     await page.getByText("Application history").click();
     await expect(page.getByText(/Application submitted/)).toBeVisible();
     await page.getByRole("button", { name: "Edit profile" }).click();
@@ -589,6 +663,41 @@ test("news and event publication filters and article rendering", async ({ page }
     await expect(page.getByText(/temporarily unavailable/)).toBeVisible();
   }
 });
+test("staff schedules an approved volunteer and records attendance", async ({ page }) => {
+  role = "staff";
+  try {
+    await page.goto("/en/connexion");
+    await page.getByLabel("Email address").fill(user.email);
+    await page.getByLabel("Password").fill("fictional-test-password");
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await expect(page).toHaveURL(/\/en\/compte$/);
+    await page.goto("/en/studio/benevolat");
+    await page.locator("[name=profile_id]").selectOption(volunteerId);
+    await page.locator("[name=title]").fill("Reading support");
+    await page.locator("[name=location]").fill("Library");
+    await page.locator("[name=starts_at]").fill("2025-03-03T09:00");
+    await page.locator("[name=ends_at]").fill("2025-03-03T12:00");
+    await page.getByRole("button", { name: "Schedule shift" }).click();
+    await expect(page).toHaveURL(/saved=1/);
+    await expect(page.getByText("Reading support")).toBeVisible();
+    expect(shift).toMatchObject({
+      profile_id: volunteerId,
+      title: "Reading support",
+      location: "Library",
+    });
+    await page.locator("[name=status]").selectOption("attended");
+    await page.locator("[name=minutes]").fill("135");
+    await page.getByRole("button", { name: "Save attendance" }).click();
+    await expect.poll(() => shift).toMatchObject({ status: "attended", minutes: 135 });
+    await page.reload();
+    await expect(page.locator("[name=status]")).toHaveValue("attended");
+    await expect(page.locator("[name=minutes]")).toHaveValue("135");
+  } finally {
+    role = "member";
+    shift = undefined;
+  }
+});
+
 test("volunteer status and role-dependent Studio inbox", async ({ page }) => {
   await page.goto("/en/connexion");
   await page.getByLabel("Email address").fill(user.email);

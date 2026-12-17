@@ -3,6 +3,7 @@
 import { usePathname } from "@/lib/i18n/navigation";
 import {
   Blocks as BlocksIcon,
+  CalendarDays,
   ClipboardList,
   Files,
   Handshake,
@@ -25,6 +26,7 @@ export function StudioNavigation({ admin }: { admin: boolean }) {
       ClipboardList,
       false,
     ],
+    ["/benevolat", en ? "Volunteer shifts" : "Quarts de bénévolat", CalendarDays, false],
     ["/contenu", en ? "News and events" : "Nouvelles et activités", Newspaper, false],
     ["/services", en ? "Services and pages" : "Services et pages", Files, false],
     ["/pages-avancees", en ? "Advanced pages" : "Pages avancées", BlocksIcon, true],
