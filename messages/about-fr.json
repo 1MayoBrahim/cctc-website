@@ -2,7 +2,7 @@
   "navigation": "À propos du CCTC",
   "overview": {
     "title": "Qui sommes-nous ?",
-    "lead": "Le Centre Communautaire Tchadien du Canada (CCTC) est un organisme de bienfaisance enregistré établi à Laval, au Québec.",
+    "lead": "Le Centre Communautaire Tchadien du Canada (CCTC) est un organisme de bienfaisance enregistré au service de la communauté tchadienne au Canada.",
     "sections": [
       {
         "title": "Un point de repère à l’arrivée",
@@ -30,7 +30,7 @@
   },
   "board": {
     "title": "Conseil d’administration",
-    "lead": "Vous avez une question sur le conseil d’administration du CCTC ou souhaitez lui transmettre une proposition ?",
+    "lead": "Pour poser une question sur la gouvernance ou proposer une initiative communautaire, écrivez au conseil par l’intermédiaire du Centre.",
     "sections": [
       {
         "title": "Composition du conseil",
@@ -39,9 +39,31 @@
       {
         "title": "Écrire au conseil",
         "body": "Indiquez « À l’attention du conseil d’administration » dans l’objet du courriel. Résumez votre question ou votre proposition et précisez comment vous joindre."
+      },
+      {
+        "title": "Proposer une initiative",
+        "body": "Précisez à qui s’adresse votre projet, ce que vous souhaitez organiser et le soutien recherché. Évitez de nommer les participants ou de fournir des renseignements personnels."
+      },
+      {
+        "title": "Besoin d’aide pour vous-même ?",
+        "body": "Pour une demande personnelle, choisissez l’option d’aide dans le formulaire de contact. Le Centre pourra ainsi distinguer votre demande d’une proposition destinée au conseil."
       }
     ]
   },
   "write": "Écrire au Centre",
-  "subject": "À l’attention du conseil d’administration"
+  "subject": "À l’attention du conseil d’administration",
+  "history": {
+    "title": "Notre histoire",
+    "lead": "Le Centre est né de conversations entre Tchadiennes et Tchadiens établis au Canada. À qui demander de l’aide et comment partager son expérience avec les autres ?",
+    "sections": [
+      {
+        "title": "Trouver ses repères",
+        "body": "Les nouveaux arrivants cherchaient des conseils pour s’installer. Les jeunes, les entrepreneurs et les professionnels souhaitaient aussi rencontrer des personnes qui comprenaient leur situation. De ces échanges est née l’idée d’un lieu où chacun pourrait poser ses questions et nouer des liens."
+      },
+      {
+        "title": "Transmettre nos savoirs",
+        "body": "Une autre question revenait dans les discussions. Comment faire découvrir les traditions tchadiennes aux jeunes qui grandissent au Canada ? La volonté de réunir les générations, de partager les savoir-faire et de faire vivre la culture tchadienne a contribué à la création du Centre."
+      }
+    ]
+  }
 }

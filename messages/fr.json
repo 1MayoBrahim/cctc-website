@@ -7,43 +7,43 @@
     "limits": "Nous offrons de l’information générale et de l’orientation. Pour un avis juridique, un diagnostic ou des soins, consultez un professionnel autorisé.",
     "law": {
       "title": "Information juridique",
-      "description": "Mieux comprendre vos droits et trouver une clinique juridique ou un professionnel du droit."
+      "description": "Indiquez votre ville et le sujet de votre question, par exemple le logement ou le travail. Nous pouvons vous orienter vers une clinique juridique. Ne joignez ni dossier ni numéro d’identification."
     },
     "arrival": {
       "title": "Immigration et installation",
-      "description": "Repérer les services d’accueil, les cours de français et les ressources pour vos démarches d’installation."
+      "description": "Vous venez d’arriver ? Dites-nous quelle démarche vous occupe. Nous pouvons vous aider à trouver un organisme d’accueil, un cours de français ou des renseignements sur l’inscription scolaire."
     },
     "family": {
       "title": "Accueil et entraide familiale",
-      "description": "Trouver de l’aide pour les besoins du quotidien et créer des liens avec d’autres familles."
+      "description": "Renseignez-vous sur les groupes de parents, les activités familiales et l’aide au quotidien. Votre quartier et la tranche d’âge de vos enfants nous aideront à cibler les ressources."
     },
     "work": {
       "title": "Emploi et insertion professionnelle",
-      "description": "Identifier les ressources pour préparer votre candidature, faire reconnaître vos compétences ou trouver une formation."
+      "description": "Précisez le métier ou le secteur qui vous intéresse. Nous pouvons vous orienter vers des ateliers de rédaction de CV, des formations ou des ressources pour faire reconnaître vos compétences."
     },
     "wellness": {
       "title": "Santé mentale et soutien psychosocial",
-      "description": "Trouver un espace d’écoute ou un service de soutien adapté en période de stress ou d’isolement."
+      "description": "Si vous vous sentez seul ou dépassé, demandez où trouver un service d’écoute ou un groupe de soutien. Vous pouvez préciser la langue souhaitée sans raconter votre histoire médicale."
     },
     "youth": {
       "title": "Jeunesse et éducation",
-      "description": "Explorer les possibilités d’aide aux devoirs, de mentorat et de soutien à la réussite scolaire."
+      "description": "Vous cherchez de l’aide aux devoirs ou du mentorat ? Indiquez le niveau scolaire et la matière. Le nom de l’élève et ses bulletins ne sont pas nécessaires pour un premier contact."
     },
     "women": {
       "title": "Autonomie des femmes et des familles",
-      "description": "Découvrir des réseaux d’entraide et des ressources pour gagner en autonomie financière et sociale."
+      "description": "Renseignez-vous sur les groupes d’entraide entre femmes, les ressources en emploi ou les ateliers d’éducation financière. Quel objectif souhaitez-vous poursuivre en premier ?"
     },
     "seniors": {
       "title": "Aînés et inclusion sociale",
-      "description": "Trouver des activités de proximité et des occasions d’échanger entre générations."
+      "description": "Découvrez des activités près de chez vous ou des occasions de transmettre votre savoir aux jeunes. Précisez vos besoins d’accessibilité lorsque vous vous renseignez sur un lieu."
     },
     "dialogue": {
       "title": "Médiation communautaire",
-      "description": "Chercher des ressources pour rétablir le dialogue et résoudre un différend dans le respect de chacun."
+      "description": "Vous cherchez un service de médiation de proximité ? Décrivez brièvement le différend sans donner le nom ni les coordonnées des autres personnes concernées."
     },
     "culture": {
       "title": "Culture et vie communautaire",
-      "description": "Découvrir des activités pour partager les traditions tchadiennes et rencontrer des membres de la communauté."
+      "description": "Découvrez les rencontres, les musiques et les traditions du Tchad. Consultez le calendrier ou écrivez-nous pour transmettre un savoir-faire ou proposer une activité."
     }
   },
   "meta": {
@@ -84,7 +84,7 @@
   "footer": {
     "rights": "Tous droits réservés",
     "charityNumber": "Numéro d'enregistrement CRA : {num}",
-    "address": "111 Rue François-Souillard, Unité 25, Laval, QC H7N 5J7",
+    "address": "Adresse pour les visites : 6360, rue Jean-Talon Est, bureau 227, Montréal (QC) H1S 1M8",
     "email": "info@cctc-td.ca",
     "phone": "(514) 572-5566",
     "newsletter": "Restons connectés",

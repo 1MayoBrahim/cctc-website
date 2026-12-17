@@ -20,13 +20,13 @@ Migration 0005 limits contact and newsletter requests. The application also coun
 
 ## Content and accessibility
 
-The board page directs readers to request the current list. Confirm whether to publish authorized names and roles. Keep the current logo. Confirm publication rights and credit for the temporary performance photo or replace it before launch. See [asset notes](brand-assets.md). Verify the real newsletter confirmation and unsubscribe flow with a controlled mailbox.
+The [published CCTC history](https://cctc-td.ca/notre-histoire/) informed both history pages. No founding date has been assumed. The confirmed [visitor location](https://cctc-td.ca/contact-us/) is 6360 Rue Jean-Talon Est, Suite 227, Montréal. Laval is the registered address in the original project notes. Keep the existing photograph and board contact until replacements are approved. Keep the current logo. Confirm publication rights and credit for the temporary performance photo or replace it before launch. See [asset notes](brand-assets.md). Verify the real newsletter confirmation and unsubscribe flow with a controlled mailbox.
 
-The existing 54 Chromium tests passed. Automated accessibility checks include 15 public paths in each language at 360, 768 and 1280 px. Complete keyboard-only, zoom, VoiceOver and TalkBack checks on physical devices. Prioritize booking errors, live status messages, sign-in, language switching and Studio navigation.
+All 60 Chromium tests passed. Automated accessibility checks include 17 public paths in each language at 360, 768 and 1280 px. Complete keyboard-only, zoom, VoiceOver and TalkBack checks on physical devices. Prioritize booking errors, live status messages, sign-in, language switching and Studio navigation.
 
 ## Search and performance
 
-The sitemap check requires at least 28 same-origin entries and excludes selected private paths. app/sitemap.ts stops reading a collection on database error, so a successful response can omit published records. Compare all published slugs against the hosted sitemap. Confirm article and event structured data and social previews. Keep preview indexing disabled. Verify production robots directives separately before opening indexing.
+The sitemap check requires at least 32 same-origin entries and excludes selected private paths. app/sitemap.ts stops reading a collection on database error, so a successful response can omit published records. Compare all published slugs against the hosted sitemap. Confirm article and event structured data and social previews. Keep preview indexing disabled. Verify production robots directives separately before opening indexing.
 
 ### Legacy redirect inventory
 
@@ -34,8 +34,7 @@ The original audit found ten patterns ending at a 404. The local redirect invent
 
 | Incoming URL | Temporary destination |
 | --- | --- |
-| /our-team, /notre-histoire, /team/:slug | Organization overview pending approved team and history pages |
-| /faqs | Contact page pending a dedicated FAQ |
+| /our-team, /team/:slug | Organization overview pending an approved team page |
 | /donations/:slug | Donation page pending individual campaign mappings |
 | /donation-history-2 | Account page pending a dedicated donation history |
 | /soutien-aux-familles | Family section of the services directory |
@@ -44,7 +43,7 @@ The original audit found ten patterns ending at a 404. The local redirect invent
 | /accompagnement-a-lintegration-culturelle | Arrival section |
 | /amelioration-des-conditions-de-vie | Wellness section |
 
-The English about, contact and volunteer shortcuts now open English pages. Confirm the final disposition of demo event, team and project links before launch. Check actual campaign and post URLs against an approved export before making fallback redirects permanent.
+The old /notre-histoire and /faqs links now lead directly to the history and FAQ pages. The English about, contact and volunteer shortcuts now open English pages. Confirm the final disposition of demo event, team and project links before launch. Check actual campaign and post URLs against an approved export before making fallback redirects permanent.
 
 ### Performance and repeatability
 

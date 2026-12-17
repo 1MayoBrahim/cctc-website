@@ -16,6 +16,8 @@ for (const path of ["", "/en"].flatMap((prefix) =>
     "/mot-de-passe",
     "/devenir-membre",
     "/qui-sommes-nous",
+    "/faq",
+    "/qui-sommes-nous/histoire",
     "/qui-sommes-nous/mission",
     "/qui-sommes-nous/conseil-administration",
   ].map((page) => prefix + page || "/"),

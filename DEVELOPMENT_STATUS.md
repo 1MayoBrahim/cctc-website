@@ -17,7 +17,7 @@ Only three Supabase dependencies were installed. Lint, typecheck, unit, E2E, axe
 
 ## Local validation
 
-Biome lint and check, TypeScript, 80 Vitest cases, five offline staging checks, production build and 56 Chromium tests passed. See the [launch review](docs/launch-review.md) for redirect mappings, performance and release gates. Fifteen public routes in both locales were checked for language, canonical URL, keyboard skip navigation, browser exceptions, horizontal overflow and axe WCAG A/AA rules at 360, 768 and 1280 px. Use localhost for the local Next server. A test bound to 127.0.0.1 redirected repeatedly during locale rewrites. Verify host handling in preview.
+Biome lint and check, TypeScript, 80 Vitest cases, five offline staging checks, production build and 60 Chromium tests passed. See the [launch review](docs/launch-review.md) for redirect mappings, performance and release gates. Seventeen public routes in both locales were checked for language, canonical URL, keyboard skip navigation, browser exceptions, horizontal overflow and axe WCAG A/AA rules at 360, 768 and 1280 px. Use localhost for the local Next server. A test bound to 127.0.0.1 redirected repeatedly during locale rewrites. Verify host handling in preview.
 
 ## Database and release risks
 
@@ -83,6 +83,6 @@ The bilingual Chromium tour covers 25 routes with synthetic data. Set CCTC_CAPTU
 
 1. Finish Phase 2 in a disposable Supabase stack. Test actual Auth, session expiry, assigned and unrelated staff, privacy boundaries and all policies in CI. Verify private buckets in staging and add signed access, audit coverage, consent records and retention procedures. Review Law 25 and Canadian privacy obligations with counsel. Configure CSP, monitoring and rate limits. No compliance sign-off yet.
 2. Validate the canonical domain (brief and plan differ), contact details, logo, licensed photos, typography and content. Complete design-system review, manual keyboard and screen reader checks, Lighthouse and cross-browser testing. Build reported 103 kB first-load JS. No measured LCP or CLS yet.
-3. Validate mission, vision and values. Complete history, governance details and verified board, service details, original events, six original posts and FAQ. Validate standalone programs/projects scope. Confirm temporary legacy destinations and demo retirement rules against the original URL inventory. Expand structured data and verify redirects and feed URLs.
+3. Validate mission, vision and values. Review bilingual history, service descriptions and FAQ with CCTC. Keep the board contact and existing photograph. Verify original events and recover the six original posts. Validate standalone programs/projects scope. Confirm temporary legacy destinations and demo retirement rules against the original URL inventory. Expand structured data and verify redirects and feed URLs.
 4. Verify the test checkout on an isolated Stripe account, implement recurring gifts and refund reconciliation, and validate receipt rules before real payments. Review opt-in and delivery requirements before enabling external notifications.
 5. Complete Studio content migration. Confirm hosting and launch approvals before any deployment or DNS changes.

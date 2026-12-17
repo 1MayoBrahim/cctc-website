@@ -43,7 +43,7 @@ const nextConfig: NextConfig = {
       { source: "/contact-us", destination: "/en/contact", permanent: true },
       { source: "/become-a-volunteer", destination: "/en/devenir-benevole", permanent: true },
       { source: "/our-team", destination: "/qui-sommes-nous", permanent: false },
-      { source: "/notre-histoire", destination: "/qui-sommes-nous", permanent: false },
+      { source: "/notre-histoire", destination: "/qui-sommes-nous/histoire", permanent: true },
       { source: "/notre-mission", destination: "/qui-sommes-nous/mission", permanent: true },
       {
         source: "/le-conseil-dadministration",
@@ -51,7 +51,7 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: "/formulaire-dadhesion", destination: "/devenir-membre/adhesion", permanent: true },
-      { source: "/faqs", destination: "/contact", permanent: false },
+      { source: "/faqs", destination: "/faq", permanent: true },
       { source: "/donations", destination: "/faire-un-don", permanent: true },
       { source: "/donations/:slug", destination: "/faire-un-don", permanent: false },
       {

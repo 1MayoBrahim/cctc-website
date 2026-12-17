@@ -7,43 +7,43 @@
     "limits": "We provide general information and referrals. For legal advice, diagnosis or treatment, consult a licensed professional.",
     "law": {
       "title": "Legal information",
-      "description": "Learn about your rights and find a legal clinic or a qualified legal professional."
+      "description": "Tell us the general topic, such as housing or work, and your city. We can help you look for a legal clinic. Please leave case files and identification numbers out of your message."
     },
     "arrival": {
       "title": "Immigration and settlement",
-      "description": "Find newcomer services, French classes and practical resources for settling in Canada."
+      "description": "If you have just arrived, tell us which step you are working on. We can help you look for a settlement agency, a French class or local information about enrolling a child in school."
     },
     "family": {
       "title": "Family support",
-      "description": "Find help with everyday needs and connect with other families."
+      "description": "Ask about parent groups, family activities or help with everyday needs. Mention your neighbourhood and the age range of your children so we can suggest relevant resources."
     },
     "work": {
       "title": "Employment and training",
-      "description": "Find resources to prepare job applications, get your qualifications recognized or explore training options."
+      "description": "Tell us what kind of work you are looking for. Ask about résumé workshops, training programs or where to start getting your qualifications recognized."
     },
     "wellness": {
       "title": "Mental health and psychosocial support",
-      "description": "Find someone to listen or a support service that suits your needs when you feel stressed or isolated."
+      "description": "If you feel isolated or overwhelmed, ask about listening services or local support groups. You can mention your preferred language without sharing your medical history."
     },
     "youth": {
       "title": "Youth and education",
-      "description": "Explore homework help, mentoring and other ways to support success at school."
+      "description": "Looking for homework help or a mentor? Tell us the school level and subject. Leave the student’s name and school records out of your first message."
     },
     "women": {
       "title": "Women and family empowerment",
-      "description": "Connect with peer networks and resources for greater financial and social independence."
+      "description": "Ask about women’s peer groups, employment support or financial education workshops. Tell us which goal you would like to work on first."
     },
     "seniors": {
       "title": "Seniors and social inclusion",
-      "description": "Find local activities and opportunities to connect across generations."
+      "description": "Find activities near home or opportunities to share skills with younger generations. Mention any accessibility needs when asking about a venue."
     },
     "dialogue": {
       "title": "Community mediation",
-      "description": "Find resources to reopen communication and resolve disagreements respectfully."
+      "description": "Ask where to find a local mediation service. A general description of the disagreement is enough. Please leave out other people’s names and contact details."
     },
     "culture": {
       "title": "Culture and community life",
-      "description": "Discover activities where you can share Chadian traditions and meet other community members."
+      "description": "Explore gatherings, music and traditions from Chad. Check the events calendar or contact us if you would like to share a skill or suggest an activity."
     }
   },
   "meta": {
@@ -84,7 +84,7 @@
   "footer": {
     "rights": "All rights reserved",
     "charityNumber": "CRA charity registration no.: {num}",
-    "address": "111 Rue François-Souillard, Unit 25, Laval, QC H7N 5J7",
+    "address": "Visitor address: 6360 Rue Jean-Talon Est, Suite 227, Montréal, QC H1S 1M8",
     "email": "info@cctc-td.ca",
     "phone": "(514) 572-5566",
     "newsletter": "Stay connected",

@@ -2,7 +2,7 @@
   "navigation": "About CCTC",
   "overview": {
     "title": "About us",
-    "lead": "The Centre Communautaire Tchadien du Canada (CCTC) is a registered charity based in Laval, Quebec.",
+    "lead": "The Centre Communautaire Tchadien du Canada (CCTC) is a registered charity serving the Chadian community in Canada.",
     "sections": [
       {
         "title": "A place to start",
@@ -30,7 +30,7 @@
   },
   "board": {
     "title": "Board of directors",
-    "lead": "Do you have a question for the CCTC board of directors or a proposal you would like to share?",
+    "lead": "You can write to the board through the Centre to ask about governance or propose a community initiative.",
     "sections": [
       {
         "title": "Board members",
@@ -39,9 +39,31 @@
       {
         "title": "Writing to the board",
         "body": "Include “For the attention of the board of directors” in your email subject. Briefly describe your question or proposal and say how you would like to be contacted."
+      },
+      {
+        "title": "Proposing an initiative",
+        "body": "Describe the people you hope to reach, what you would like to organize and what support you need. Leave out participants’ names and private details."
+      },
+      {
+        "title": "Looking for individual support?",
+        "body": "Use the contact form and choose assistance for a personal request. This helps the Centre distinguish your request from a proposal for the board."
       }
     ]
   },
   "write": "Email the Centre",
-  "subject": "For the attention of the board of directors"
+  "subject": "For the attention of the board of directors",
+  "history": {
+    "title": "Our history",
+    "lead": "The Centre began with conversations among Chadians in Canada about where to turn for help and how to share what they knew.",
+    "sections": [
+      {
+        "title": "Finding a way in",
+        "body": "Newcomers needed guidance as they settled in. Young people, entrepreneurs and professionals were also looking for people who understood their circumstances. Community members saw a need for a place where they could ask questions and find one another."
+      },
+      {
+        "title": "Passing on what we know",
+        "body": "Those conversations also raised a question about the next generation. How could young people growing up in Canada get to know Chadian traditions? The Centre grew out of a desire to bring generations together and give community members a place to share their skills and culture."
+      }
+    ]
+  }
 }

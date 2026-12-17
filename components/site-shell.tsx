@@ -80,6 +80,7 @@ export async function Footer() {
         >
           {[
             ["/contact", t("nav.contact")],
+            ["/faq", "FAQ"],
             ["/pages", prefix ? "Resources" : "Ressources"],
             ["/confidentialite", t("footer.privacy")],
             ["/faire-un-don", t("nav.donate")],

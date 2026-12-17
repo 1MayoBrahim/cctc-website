@@ -12,7 +12,7 @@ export function launchChecks() {
       (await map.text()).matchAll(/<loc>(.*?)<\/loc>/g),
       (m) => new URL(m[1] ?? ""),
     );
-    expect(urls.length).toBeGreaterThanOrEqual(28);
+    expect(urls.length).toBeGreaterThanOrEqual(32);
     for (const url of urls) {
       expect(url.origin).toBe(baseURL);
       expect(url.pathname).not.toMatch(
@@ -49,6 +49,8 @@ export function launchChecks() {
     }
     expect(broken).toEqual([]);
     for (const [source, target] of [
+      ["/notre-histoire", "/qui-sommes-nous/histoire"],
+      ["/faqs", "/faq"],
       ["/about-us", "/en/qui-sommes-nous"],
       ["/contact-us", "/en/contact"],
       ["/become-a-volunteer", "/en/devenir-benevole"],

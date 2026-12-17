@@ -22,6 +22,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/devenir-membre",
     "/devenir-benevole",
     "/qui-sommes-nous",
+    "/faq",
+    "/qui-sommes-nous/histoire",
     "/qui-sommes-nous/mission",
     "/qui-sommes-nous/conseil-administration",
     "/faire-un-don",

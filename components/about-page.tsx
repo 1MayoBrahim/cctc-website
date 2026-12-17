@@ -8,6 +8,7 @@ import { Community } from "./community";
 
 const paths = {
   overview: "/qui-sommes-nous",
+  history: "/qui-sommes-nous/histoire",
   mission: "/qui-sommes-nous/mission",
   board: "/qui-sommes-nous/conseil-administration",
 };
