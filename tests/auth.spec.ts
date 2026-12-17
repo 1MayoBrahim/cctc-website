@@ -26,6 +26,13 @@ let closed = false;
 let reviewedVolunteer = false;
 let reviewedMember = false;
 let volunteered = false;
+const initialProfile = {
+  full_name: "Sample Member",
+  phone: "",
+  locale: "fr",
+  updated_at: "2026-01-01T00:00:00Z",
+};
+let profile = initialProfile;
 let advancedPage: Record<string, unknown> | undefined;
 let media: Record<string, unknown> | undefined;
 const images = new Map<string, Buffer>();
@@ -308,6 +315,47 @@ const auth = createServer(async (req, res) => {
       );
       return;
     }
+    if (path === "/rest/v1/rpc/my_volunteer_history") {
+      res.end("[]");
+      return;
+    }
+    const own = searchParams.get("profile_id") === `eq.${user.id}`;
+    if (path === "/rest/v1/event_registrations" && own) {
+      res.end(
+        JSON.stringify([
+          {
+            id: row.id,
+            created_at: row.created_at,
+            status: "confirmed",
+            events: {
+              slug: "atelier",
+              title_fr: "Atelier de lecture",
+              title_en: "Reading workshop",
+              starts_at: "2099-01-06T14:00:00Z",
+              ends_at: "2099-01-06T16:00:00Z",
+            },
+          },
+        ]),
+      );
+      return;
+    }
+    if (
+      path === "/rest/v1/volunteers" &&
+      own &&
+      searchParams.get("select") === "status,created_at,skills,availability"
+    ) {
+      res.end(
+        JSON.stringify([
+          {
+            status: "pending",
+            created_at: row.created_at,
+            skills: ["tutoring"],
+            availability: { period: "weekend" },
+          },
+        ]),
+      );
+      return;
+    }
     if (req.url.startsWith("/rest/v1/event_registrations?")) {
       res.end(
         JSON.stringify([{ ...row, events: { title_en: "Workshop", starts_at: row.created_at } }]),
@@ -315,6 +363,28 @@ const auth = createServer(async (req, res) => {
       return;
     }
     if (req.url.startsWith("/rest/v1/profiles?")) {
+      const ownProfile = searchParams.get("id") === `eq.${user.id}`;
+      if (req.method === "PATCH") {
+        let body = "";
+        for await (const part of req) body += part;
+        const payload = JSON.parse(body);
+        if (
+          !ownProfile ||
+          searchParams.get("updated_at") !== `eq.${profile.updated_at}` ||
+          searchParams.get("select") !== "id" ||
+          Object.keys(payload).sort().join(",") !== "full_name,locale,phone"
+        ) {
+          res.writeHead(400).end();
+          return;
+        }
+        profile = { ...payload, updated_at: new Date().toISOString() };
+        res.end(JSON.stringify([{ id: user.id }]));
+        return;
+      }
+      if (ownProfile && searchParams.get("select") === "role,full_name,phone,locale,updated_at") {
+        res.end(JSON.stringify([{ ...profile, role }]));
+        return;
+      }
       res.end(JSON.stringify([{ role }]));
       return;
     }
@@ -422,6 +492,42 @@ test("existing account session and local sign-out", async ({ page }) => {
   await expect(page).toHaveURL(/\/en\/connexion$/);
   await page.goto("/compte");
   await expect(page).toHaveURL(/\/connexion$/);
+});
+
+test("member reviews registrations and updates their profile", async ({ page }) => {
+  try {
+    await page.goto("/en/connexion");
+    await page.getByLabel("Email address").fill(user.email);
+    await page.getByLabel("Password").fill("fictional-test-password");
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await expect(page).toHaveURL(/\/en\/compte$/);
+    await expect(page.getByRole("heading", { name: "My event registrations" })).toBeVisible();
+    await expect(page.getByText("Reading workshop")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Volunteering" })).toBeVisible();
+    await page.getByText("Application history").click();
+    await expect(page.getByText(/Application submitted/)).toBeVisible();
+    await page.getByRole("button", { name: "Edit profile" }).click();
+    await page.getByLabel("Full name").fill("Updated Member");
+    await page.getByLabel("Phone (optional)").fill("5145550123");
+    await page.getByLabel("Preferred language").selectOption("en");
+    await page.getByRole("button", { name: "Save profile" }).click();
+    await expect(page.getByText("Profile updated.")).toBeVisible();
+    expect(profile).toMatchObject({
+      full_name: "Updated Member",
+      phone: "5145550123",
+      locale: "en",
+    });
+    await page.reload();
+    await expect(page.getByText("Updated Member").first()).toBeVisible();
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto("/compte");
+    await expect(page.getByText("Updated Member").first()).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      360,
+    );
+  } finally {
+    profile = initialProfile;
+  }
 });
 
 test("verified application stays pending", async ({ page }) => {

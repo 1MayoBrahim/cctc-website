@@ -17,7 +17,7 @@ Only three Supabase dependencies were installed. Lint, typecheck, unit, E2E, axe
 
 ## Local validation
 
-Biome lint and check, TypeScript, 55 Vitest cases, production build and 46 Chromium tests passed. Fifteen public routes in both locales were checked for language, canonical URL, keyboard skip navigation, browser exceptions, horizontal overflow and axe WCAG A/AA rules at 360, 768 and 1280 px. Use localhost for the local Next server. A test bound to 127.0.0.1 redirected repeatedly during locale rewrites. Verify host handling in preview.
+Biome lint and check, TypeScript, 57 Vitest cases, production build and 47 Chromium tests passed. Fifteen public routes in both locales were checked for language, canonical URL, keyboard skip navigation, browser exceptions, horizontal overflow and axe WCAG A/AA rules at 360, 768 and 1280 px. Use localhost for the local Next server. A test bound to 127.0.0.1 redirected repeatedly during locale rewrites. Verify host handling in preview.
 
 ## Database and release risks
 
@@ -53,7 +53,7 @@ Both migrations and supabase/tests/access.sql passed on isolated PostgreSQL 15 w
 - /inscription-evenement and /demande-service require verified email and consent. Registration locks each event for the seat check and rejects started events. Intake records a service and email follow-up preference. No file collection. /studio/suivi lists registrations and lets authorized staff advance service requests. Administrators see unassigned requests. Staff assignment controls and notifications are pending.
 - /faire-un-don uses a separate test ledger for verified account holders. Only one-time whole CAD amounts from 1 to 10000 are supported. Stripe integration tests use simulated HTTP responses. No live checkout, monthly donations, official receipts or donor portal. See [staging](docs/staging.md).
 - Added a bilingual privacy draft, home organization data, dynamic sitemap, crawler controls and partial CSP. Indexing is off by default. Privacy officer details, retention schedule, provider disclosures, review by CCTC and manual accessibility checks are pending. CSP does not yet lock down script sources.
-- All 18 local migrations and 16 rollback suites passed on a disposable PostgreSQL instance. The offline staging checker accepted synthetic isolated settings and rejected indexing. No preview environment or external account was provisioned.
+- All 19 local migrations and 18 rollback suites passed on a disposable PostgreSQL instance. The offline staging checker accepted synthetic isolated settings and rejected indexing. No preview environment or external account was provisioned.
 
 ## December 17 integration
 
@@ -67,6 +67,8 @@ Both migrations and supabase/tests/access.sql passed on isolated PostgreSQL 15 w
 - Migration 0017 provides one live homepage record per language. Administrators use /studio/accueil or /en/studio/accueil to preview and publish a title, welcome message, announcement, library image and featured internal link. Empty values use the original defaults. Restore defaults requires publication. Changes stay in the browser until publication and are lost on navigation. Concurrent edits use updated_at to reject stale writes. Withdrawing the selected image restores the original photo on the public site. The logo stays fixed.
 
 - The Studio overview pairs pending reviews with the next three published events. Administrators also see open contact requests, four recent audit actions and separate lifetime CAD totals for successful donations and test payments. Migration 0018 returns counts and sums only, without donor identity or transaction data. It does not enable checkout. Missing counts display as unavailable when the current page cannot establish an exact total.
+
+- The member portal at /compte and /en/compte shows membership status and year, volunteer application details and six event registrations per page. Migration 0019 returns up to 20 review changes for the current volunteer without reviewer details. Shift and hour tracking remain outside the current data model. Profile edits use the signed-in user ID and a version check. Members can save a name, phone and preferred language. This preference leaves the current URL language unchanged. Staging verification should include two independent accounts and concurrent edits.
 
 ## Priorities
 
