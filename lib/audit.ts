@@ -30,6 +30,7 @@ const entities = new Map<string, [string, string]>([
   ["services", ["Service", "Service"]],
   ["partners", ["Partenaires", "Partners"]],
   ["studio_media", ["Médiathèque", "Media library"]],
+  ["homepage", ["Accueil", "Homepage"]],
   ["pages", ["Page", "Page"]],
 ]);
 export function auditLabel(field: "action" | "entity", value: string, english: boolean) {
