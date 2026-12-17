@@ -21,6 +21,7 @@ const entities = new Map<string, [string, string]>([
   ["profile", ["Profil", "Profile"]],
   ["member", ["Adhésion", "Membership"]],
   ["members", ["Adhésion", "Membership"]],
+  ["volunteer_shifts", ["Quart de bénévolat", "Volunteer shift"]],
   ["volunteers", ["Bénévolat", "Volunteering"]],
   ["contact_requests", ["Contact", "Contact"]],
   ["event_registrations", ["Inscription", "Registration"]],
