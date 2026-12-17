@@ -7,16 +7,24 @@ import { redirect } from "next/navigation";
 import { signOut } from "../connexion/actions";
 
 import { MemberEvents } from "@/components/member-events";
+import { MemberNotifications } from "@/components/member-notifications";
 import { MemberProfile } from "@/components/member-profile";
 import { MemberShifts } from "@/components/member-shifts";
 import { periods, skills, volunteerCopy } from "@/lib/auth/reviews";
+import { notificationPage } from "@/lib/notifications";
 import { HandHeart, IdCard } from "lucide-react";
 import { saveProfile } from "./profile";
 export const dynamic = "force-dynamic";
 
 type Props = {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ error?: string; saved?: string; events?: string; shifts?: string }>;
+  searchParams: Promise<{
+    error?: string;
+    saved?: string;
+    events?: string;
+    shifts?: string;
+    notifications?: string;
+  }>;
 };
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
@@ -194,6 +202,12 @@ export default async function Account({ params, searchParams }: Props) {
           )}
         </section>
       </div>
+      <MemberNotifications
+        locale={locale}
+        userId={user.id}
+        page={notificationPage(query.notifications)}
+        readFailed={query.error === "notification"}
+      />
       <MemberShifts
         locale={locale}
         userId={user.id}

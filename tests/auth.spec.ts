@@ -29,6 +29,9 @@ let volunteered = false;
 const volunteerId = "00000000-0000-4000-8000-000000000081";
 const shiftId = "00000000-0000-4000-8000-000000000082";
 let shift: Record<string, unknown> | undefined;
+const notificationId = "00000000-0000-4000-8000-000000000083";
+let failRead = false;
+let notificationReadAt: string | null = null;
 const initialProfile = {
   full_name: "Sample Member",
   phone: "",
@@ -323,6 +326,49 @@ const auth = createServer(async (req, res) => {
       return;
     }
     const own = searchParams.get("profile_id") === `eq.${user.id}`;
+    if (path === "/rest/v1/member_notifications" && req.method === "GET" && own) {
+      const notification = {
+        id: notificationId,
+        kind: "shift_assigned",
+        created_at: row.created_at,
+        starts_at: "2099-01-06T14:00:00Z",
+        read_at: notificationReadAt,
+      };
+      res.end(
+        JSON.stringify(
+          notificationReadAt && searchParams.get("read_at") === "is.null" ? [] : [notification],
+        ),
+      );
+      return;
+    }
+    if (path === "/rest/v1/rpc/read_notification" && req.method === "POST") {
+      let body = "";
+      for await (const part of req) body += part;
+      if (JSON.parse(body).notification_id !== notificationId) {
+        res.writeHead(400).end();
+        return;
+      }
+      if (failRead) {
+        res.writeHead(400).end(JSON.stringify({ message: "Rejected" }));
+        return;
+      }
+      notificationReadAt = new Date().toISOString();
+      res.writeHead(204).end();
+      return;
+    }
+    if (path === "/rest/v1/rpc/my_upcoming_reminders") {
+      res.end(
+        JSON.stringify([
+          {
+            kind: "event",
+            title_fr: "Atelier local",
+            title_en: "Local workshop",
+            starts_at: new Date(Date.now() + 3600000).toISOString(),
+          },
+        ]),
+      );
+      return;
+    }
     if (path === "/rest/v1/rpc/my_volunteer_minutes") {
       res.end("135");
       return;
@@ -565,6 +611,41 @@ test("existing account session and local sign-out", async ({ page }) => {
   await expect(page).toHaveURL(/\/connexion$/);
 });
 
+test("member marks notifications as read and sees localized upcoming reminders", async ({
+  page,
+}) => {
+  try {
+    await page.goto("/en/connexion");
+    await page.getByLabel("Email address").fill(user.email);
+    await page.getByLabel("Password").fill("fictional-test-password");
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await expect(page).toHaveURL(/\/en\/compte$/);
+    await expect(page.getByRole("heading", { name: "Notifications" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Next 24 hours" })).toBeVisible();
+    await expect(page.getByText("Local workshop")).toBeVisible();
+    const mark = page.getByRole("button", { name: "Mark as read" });
+    failRead = true;
+    await mark.click();
+    await expect(page.getByText(/Could not mark this notification/)).toBeVisible();
+    failRead = false;
+    await mark.click();
+    await expect.poll(() => notificationReadAt).not.toBeNull();
+    await expect(mark).toHaveCount(0);
+    await page.reload();
+    await expect(page.getByRole("heading", { name: "Notifications" })).toBeVisible();
+    await expect(mark).toHaveCount(0);
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto("/compte");
+    await expect(page.getByText("Atelier local")).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      360,
+    );
+  } finally {
+    failRead = false;
+    notificationReadAt = null;
+  }
+});
+
 test("member reviews registrations and updates their profile", async ({ page }) => {
   try {
     await page.goto("/en/connexion");
@@ -777,6 +858,50 @@ test("verified event and service booking with sign-in return", async ({ page }) 
   await page.getByRole("button", { name: "Request an email reply" }).click();
   await expect(page.getByText(/Your request is on file/)).toBeVisible();
 });
+test("blog Atom feed lists published posts for the active locale", async ({ request }) => {
+  const response = await request.get("/en/blog/feed.xml");
+  expect(response.status()).toBe(200);
+  expect(response.headers()["content-type"]).toMatch(/application\/atom\+xml/);
+  const body = await response.text();
+  expect(body).toMatch(/^<\?xml version="1\.0" encoding="utf-8"\?>/);
+  expect(body).toContain('xmlns="http://www.w3.org/2005/Atom"');
+  expect(body).toContain('xml:lang="en"');
+  expect(body).toContain("<title>News — CCTC</title>");
+  expect(body).toMatch(/<title[^>]*>Community update<\/title>/);
+  expect(body).toContain("/en/blog/bulletin</id>");
+  expect(body.trim().endsWith("</feed>")).toBe(true);
+});
+
+test("events iCalendar feed lists upcoming published events", async ({ request }) => {
+  const response = await request.get("/evenements/feed.ics");
+  expect(response.status()).toBe(200);
+  expect(response.headers()["content-type"]).toMatch(/text\/calendar/);
+  expect(response.headers()["content-disposition"]).toMatch(/filename="cctc-events\.ics"/);
+  const body = await response.text();
+  expect(body).toMatch(/^BEGIN:VCALENDAR\r\n/);
+  expect(body).toContain("BEGIN:VEVENT");
+  expect(body).toContain("UID:atelier@cctc-td.ca");
+  expect(body).toContain("DTSTART:20990106T140000Z");
+  expect(body).toContain("SUMMARY:Atelier de lecture");
+  expect(body).toMatch(/\r\nEND:VCALENDAR\r\n$/);
+});
+
+test("event ICS download serves a VCALENDAR body for a published event", async ({ request }) => {
+  expect((await request.get("/en/evenements/offline/ics")).status()).toBe(503);
+  const response = await request.get("/en/evenements/atelier/ics");
+  expect(response.status()).toBe(200);
+  expect(response.headers()["content-type"]).toMatch(/text\/calendar/);
+  expect(response.headers()["content-disposition"]).toMatch(/filename="atelier\.ics"/);
+  const body = await response.text();
+  expect(body).toMatch(/^BEGIN:VCALENDAR\r\n/);
+  expect(body).toContain("BEGIN:VEVENT");
+  expect(body).toContain("DTSTART:20990106T140000Z");
+  expect(body).toContain("DTEND:20990106T150000Z");
+  expect(body).toContain("SUMMARY:Reading workshop");
+  expect(body).toContain("LOCATION:Bibliothèque\\, Laval");
+  expect(body).toMatch(/\r\nEND:VCALENDAR\r\n$/);
+});
+
 test("staging indexing and disabled payment endpoint", async ({ request }) => {
   expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /");
   const map = await (await request.get("/sitemap.xml")).text();
