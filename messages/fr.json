@@ -71,7 +71,15 @@
     "heroTitle": "Pour une intégration réussie et une communauté épanouie",
     "heroLead": "Nous accompagnons les familles tchadiennes au Canada à chaque étape de leur parcours : intégration, éducation, culture et entraide.",
     "heroDonate": "Soutenir la communauté",
-    "heroServices": "Découvrir nos services"
+    "heroServices": "Découvrir nos services",
+    "eventsEyebrow": "À l'agenda",
+    "eventsTitle": "Prochains événements",
+    "eventsLead": "Rencontres, ateliers et célébrations ouverts à toute la communauté.",
+    "eventsAll": "Voir tous les événements",
+    "newsEyebrow": "Actualités",
+    "newsTitle": "Dernières nouvelles",
+    "newsLead": "Suivez nos annonces, nos portraits et les retours sur nos activités.",
+    "newsAll": "Voir toutes les actualités"
   },
   "footer": {
     "rights": "Tous droits réservés",

@@ -71,7 +71,15 @@
     "heroTitle": "For successful integration and a thriving community",
     "heroLead": "We stand with Chadian families in Canada at every step of their journey: integration, education, culture, and mutual support.",
     "heroDonate": "Support the community",
-    "heroServices": "Explore our services"
+    "heroServices": "Explore our services",
+    "eventsEyebrow": "What's on",
+    "eventsTitle": "Upcoming events",
+    "eventsLead": "Meetups, workshops and gatherings open to the whole community.",
+    "eventsAll": "See all events",
+    "newsEyebrow": "News",
+    "newsTitle": "Latest stories",
+    "newsLead": "Announcements, portraits and highlights from our work.",
+    "newsAll": "See all news"
   },
   "footer": {
     "rights": "All rights reserved",
