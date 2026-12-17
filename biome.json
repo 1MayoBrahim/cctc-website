@@ -3,7 +3,15 @@
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
   "files": {
     "ignoreUnknown": true,
-    "ignore": [".next", "node_modules", "supabase/.temp", "lib/supabase/database.types.ts", "coverage", "playwright-report"]
+    "ignore": [
+      ".next",
+      "node_modules",
+      "supabase/.temp",
+      "lib/supabase/database.types.ts",
+      "package-lock.json",
+      "coverage",
+      "playwright-report"
+    ]
   },
   "formatter": {
     "enabled": true,

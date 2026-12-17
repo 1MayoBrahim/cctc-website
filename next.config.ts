@@ -8,11 +8,16 @@ const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(self \"https://js.stripe.com\" \"https://checkout.stripe.com\")" },
+  {
+    key: "Permissions-Policy",
+    value:
+      'camera=(), microphone=(), geolocation=(), payment=(self "https://js.stripe.com" "https://checkout.stripe.com")',
+  },
   { key: "X-DNS-Prefetch-Control", value: "on" },
 ];
 
 const nextConfig: NextConfig = {
+  outputFileTracingRoot: process.cwd(),
   reactStrictMode: true,
   poweredByHeader: false,
   images: {
@@ -32,16 +37,40 @@ const nextConfig: NextConfig = {
       { source: "/our-team", destination: "/qui-sommes-nous/equipe", permanent: true },
       { source: "/notre-histoire", destination: "/qui-sommes-nous/histoire", permanent: true },
       { source: "/notre-mission", destination: "/qui-sommes-nous/mission", permanent: true },
-      { source: "/le-conseil-dadministration", destination: "/qui-sommes-nous/conseil-administration", permanent: true },
+      {
+        source: "/le-conseil-dadministration",
+        destination: "/qui-sommes-nous/conseil-administration",
+        permanent: true,
+      },
       { source: "/formulaire-dadhesion", destination: "/devenir-membre/adhesion", permanent: true },
       { source: "/faqs", destination: "/faq", permanent: true },
       { source: "/donations", destination: "/faire-un-don", permanent: true },
       { source: "/donations/:slug", destination: "/faire-un-don/:slug", permanent: true },
-      { source: "/soutien-aux-familles", destination: "/services/soutien-aux-familles", permanent: true },
-      { source: "/programmes-educatifs", destination: "/services/programmes-educatifs", permanent: true },
-      { source: "/initiatives-sociales-et-culturelles", destination: "/services/initiatives-sociales-et-culturelles", permanent: true },
-      { source: "/accompagnement-a-lintegration-culturelle", destination: "/services/accompagnement-a-lintegration", permanent: true },
-      { source: "/amelioration-des-conditions-de-vie", destination: "/services/amelioration-des-conditions-de-vie", permanent: true },
+      {
+        source: "/soutien-aux-familles",
+        destination: "/services/soutien-aux-familles",
+        permanent: true,
+      },
+      {
+        source: "/programmes-educatifs",
+        destination: "/services/programmes-educatifs",
+        permanent: true,
+      },
+      {
+        source: "/initiatives-sociales-et-culturelles",
+        destination: "/services/initiatives-sociales-et-culturelles",
+        permanent: true,
+      },
+      {
+        source: "/accompagnement-a-lintegration-culturelle",
+        destination: "/services/accompagnement-a-lintegration",
+        permanent: true,
+      },
+      {
+        source: "/amelioration-des-conditions-de-vie",
+        destination: "/services/amelioration-des-conditions-de-vie",
+        permanent: true,
+      },
       { source: "/event/:slug", destination: "/evenements", permanent: true },
       { source: "/team/:slug", destination: "/qui-sommes-nous/equipe", permanent: true },
       { source: "/project/:slug", destination: "/", permanent: true },

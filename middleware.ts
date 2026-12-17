@@ -1,35 +1,30 @@
-import createIntlMiddleware from "next-intl/middleware";
-import { NextResponse, type NextRequest } from "next/server";
+import { accessFor, canEnterStudio } from "@/lib/auth/access";
 import { routing } from "@/lib/i18n/routing";
 import { updateSession } from "@/lib/supabase/middleware";
+import createIntlMiddleware from "next-intl/middleware";
+import { type NextRequest, NextResponse } from "next/server";
 
 const intlMiddleware = createIntlMiddleware(routing);
 
-const PROTECTED_PREFIXES = ["/studio", "/compte", "/en/studio", "/en/account"];
-
-function isProtected(pathname: string) {
-  return PROTECTED_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
-}
-
 export async function middleware(request: NextRequest) {
-  const { pathname } = request.nextUrl;
-
-  // 1. Refresh Supabase session on every request (server components need current cookies).
-  const { supabaseResponse, user } = await updateSession(request);
-
-  // 2. Gate protected routes before locale rewriting runs.
-  if (isProtected(pathname) && !user) {
-    const signInUrl = new URL("/connexion", request.url);
-    signInUrl.searchParams.set("redirect", pathname);
-    return NextResponse.redirect(signInUrl);
+  const access = accessFor(request.nextUrl.pathname);
+  const { supabaseResponse, user, supabase } = await updateSession(request);
+  let response: NextResponse;
+  if (access !== "public" && !user) {
+    response = new NextResponse(null, { status: 401 });
+  } else if (access === "staff" && user) {
+    const { data } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();
+    response = canEnterStudio(data?.role)
+      ? intlMiddleware(request)
+      : new NextResponse(null, { status: 403 });
+  } else {
+    response = intlMiddleware(request);
   }
-
-  // 3. Hand off to next-intl for locale routing; preserve cookies we just set.
-  const intlResponse = intlMiddleware(request);
-  for (const cookie of supabaseResponse.cookies.getAll()) {
-    intlResponse.cookies.set(cookie);
-  }
-  return intlResponse;
+  const cookies = supabaseResponse.cookies.getAll();
+  for (const cookie of cookies) response.cookies.set(cookie);
+  if (access !== "public" || cookies.length)
+    response.headers.set("Cache-Control", "private, no-store");
+  return response;
 }
 
 export const config = {
