@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "siteName": "Chadian Community Centre of Canada",
+    "siteShortName": "CCTC",
+    "defaultDescription": "Registered Canadian charity supporting the integration, solidarity, and flourishing of the Chadian community in Canada."
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About us",
+    "services": "Services",
+    "events": "Events",
+    "blog": "Blog",
+    "donate": "Donate",
+    "contact": "Contact",
+    "volunteer": "Volunteer",
+    "member": "Become a member",
+    "account": "My account",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "skipToContent": "Skip to main content"
+  },
+  "home": {
+    "heroEyebrow": "United by our roots, committed to our future",
+    "heroTitle": "For successful integration and a thriving community",
+    "heroLead": "We stand with Chadian families in Canada at every step of their journey: integration, education, culture, and mutual support.",
+    "heroDonate": "Support the community",
+    "heroServices": "Explore our services"
+  },
+  "footer": {
+    "rights": "All rights reserved",
+    "charityNumber": "CRA charity registration no.: {num}",
+    "address": "111 Rue François-Souillard, Unit 25, Laval, QC H7N 5J7",
+    "email": "info@cctc-td.ca",
+    "phone": "(514) 572-5566",
+    "newsletter": "Stay connected",
+    "newsletterLead": "Get our news, events, and initiatives.",
+    "newsletterPlaceholder": "Your email address",
+    "newsletterSubmit": "Subscribe",
+    "privacy": "Privacy",
+    "cookies": "Cookies",
+    "terms": "Terms of use"
+  },
+  "common": {
+    "readMore": "Read more",
+    "learnMore": "Learn more",
+    "loading": "Loading…",
+    "error": "Something went wrong",
+    "retry": "Try again"
+  }
+}

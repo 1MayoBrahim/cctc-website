@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "siteName": "Centre Communautaire Tchadien du Canada",
+    "siteShortName": "CCTC",
+    "defaultDescription": "Organisme de bienfaisance engagé pour l'intégration, la solidarité et l'épanouissement de la communauté tchadienne au Canada."
+  },
+  "nav": {
+    "home": "Accueil",
+    "about": "Qui sommes-nous",
+    "services": "Services",
+    "events": "Événements",
+    "blog": "Blog",
+    "donate": "Faire un don",
+    "contact": "Contact",
+    "volunteer": "Devenir bénévole",
+    "member": "Devenir membre",
+    "account": "Mon compte",
+    "signIn": "Connexion",
+    "signOut": "Déconnexion",
+    "skipToContent": "Aller au contenu principal"
+  },
+  "home": {
+    "heroEyebrow": "Unis par nos racines, engagés pour notre avenir",
+    "heroTitle": "Pour une intégration réussie et une communauté épanouie",
+    "heroLead": "Nous accompagnons les familles tchadiennes au Canada à chaque étape de leur parcours : intégration, éducation, culture et entraide.",
+    "heroDonate": "Soutenir la communauté",
+    "heroServices": "Découvrir nos services"
+  },
+  "footer": {
+    "rights": "Tous droits réservés",
+    "charityNumber": "Numéro d'enregistrement CRA : {num}",
+    "address": "111 Rue François-Souillard, Unité 25, Laval, QC H7N 5J7",
+    "email": "info@cctc-td.ca",
+    "phone": "(514) 572-5566",
+    "newsletter": "Restons connectés",
+    "newsletterLead": "Recevez nos actualités, événements et initiatives.",
+    "newsletterPlaceholder": "Votre adresse courriel",
+    "newsletterSubmit": "S'abonner",
+    "privacy": "Confidentialité",
+    "cookies": "Cookies",
+    "terms": "Conditions d'utilisation"
+  },
+  "common": {
+    "readMore": "Lire plus",
+    "learnMore": "En savoir plus",
+    "loading": "Chargement…",
+    "error": "Une erreur est survenue",
+    "retry": "Réessayer"
+  }
+}
