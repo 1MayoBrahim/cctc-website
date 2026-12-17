@@ -10,6 +10,8 @@ export default defineConfig({
     url: baseURL,
     env: {
       NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:3179",
+      SUPABASE_SERVICE_ROLE_KEY: "fixture-service",
+      RESEND_API_KEY: "",
       NEXT_PUBLIC_SUPABASE_ANON_KEY: "local-test-only",
     },
   },

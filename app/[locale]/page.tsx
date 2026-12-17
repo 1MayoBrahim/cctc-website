@@ -28,7 +28,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <ArrowUpRight aria-hidden="true" size={20} />
             </ActionLink>
             <a
-              href="#contact"
+              href={locale === "en" ? "/en/contact" : "/contact"}
               className="inline-flex items-center gap-2 py-3 font-medium underline-offset-4 hover:underline"
             >
               {t("directory.contact")}
@@ -62,6 +62,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           {[
             ["/qui-sommes-nous", t("nav.about")],
             ["/devenir-membre", t("nav.member")],
+            ["/devenir-benevole", t("nav.volunteer")],
             ["/compte", t("nav.account")],
           ].map(([path, label]) => (
             <a

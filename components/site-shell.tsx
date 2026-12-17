@@ -10,19 +10,22 @@ export function Header() {
   const pathname = usePathname();
   const english = locale === "en";
   const prefix = english ? "/en" : "";
+  const alternatePath = pathname.startsWith("/blog/") ? "/blog" : pathname;
   const alternate = english ? "fr" : "en";
 
   const links = [
     ["/qui-sommes-nous", t("nav.about")],
     ["/services", t("nav.services")],
-    ["#contact", t("nav.contact")],
+    ["/evenements", t("nav.events")],
+    ["/blog", english ? "News" : "Actualit\u00e9s"],
+    ["/contact", t("nav.contact")],
     ["/compte", t("nav.account")],
     ["/devenir-membre", t("nav.member")],
   ] as const;
   const navigation = (
     <nav
       aria-label={english ? "Main" : "Principale"}
-      className="flex flex-col gap-1 text-sm font-medium lg:flex-row lg:items-center lg:gap-5 xl:gap-8"
+      className="flex flex-col gap-1 text-sm font-medium xl:flex-row xl:items-center xl:gap-4"
     >
       {links.map(([path, label]) => (
         <a
@@ -51,18 +54,18 @@ export function Header() {
             {t("meta.siteName")}
           </span>
         </a>
-        <div className="ml-auto hidden lg:block">{navigation}</div>
+        <div className="ml-auto hidden xl:block">{navigation}</div>
         <a
-          href={(english ? "" : "/en") + (pathname === "/" && !english ? "" : pathname)}
+          href={(english ? "" : "/en") + (pathname === "/" && !english ? "" : alternatePath)}
           lang={alternate}
           hrefLang={alternate}
-          className="ml-auto flex min-h-11 items-center gap-2 rounded-full border border-fog-500 px-3 py-2 lg:ml-0 text-sm hover:bg-paper-50"
+          className="ml-auto flex min-h-11 items-center gap-2 rounded-full border border-fog-500 px-3 py-2 xl:ml-0 text-sm hover:bg-paper-50"
         >
           <Globe size={16} aria-hidden="true" />
           {english ? "Français" : "English"}
         </a>
         <details
-          className="group lg:hidden"
+          className="group xl:hidden"
           onBlur={(event) => {
             if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
               event.currentTarget.open = false;
@@ -91,6 +94,7 @@ export function Header() {
 
 export function Footer() {
   const t = useTranslations();
+  const prefix = useLocale() === "en" ? "/en" : "";
   const email = t.raw("footer.email") as string;
   return (
     <footer
@@ -119,6 +123,22 @@ export function Footer() {
           </a>
           <p className="mt-2 text-sm">{t("footer.address")}</p>
         </address>
+        <nav
+          aria-label={t("footer.newsletter")}
+          className="flex flex-wrap gap-x-8 gap-y-4 border-t border-fog-500 pt-6 underline underline-offset-4 md:col-span-2"
+        >
+          {[
+            ["/contact", t("nav.contact")],
+            ["/devenir-benevole", t("nav.volunteer")],
+            ["/infolettre", prefix ? "Newsletter" : "Infolettre"],
+            ["/blog", prefix ? "News" : "Actualit\u00e9s"],
+            ["/evenements", t("nav.events")],
+          ].map(([path, label]) => (
+            <a key={path} href={prefix + path}>
+              {label}
+            </a>
+          ))}
+        </nav>
       </div>
     </footer>
   );
