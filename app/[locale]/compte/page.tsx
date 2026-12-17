@@ -1,4 +1,5 @@
 import { AccountPanel, Submit } from "@/components/account-panel";
+import { membership, membershipStatus } from "@/lib/auth/membership";
 import { createClient } from "@/lib/supabase/server";
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
@@ -19,12 +20,29 @@ export default async function Account({ params, searchParams }: Props) {
     data: { user },
   } = await client.auth.getUser();
   if (!user) redirect(locale === "en" ? "/en/connexion" : "/connexion");
+  const copy = membership(locale);
+  const { data, error } = await client
+    .from("members")
+    .select("status")
+    .eq("profile_id", user.id)
+    .maybeSingle();
   const t = await getTranslations({ locale });
   return (
     <AccountPanel title={t("nav.account")}>
       <p className="text-muted">{t("auth.email")}</p>
       <p className="mb-8 break-all text-xl">{user.email}</p>
       {(await searchParams).error === "logout" && <p role="alert">{t("auth.logoutError")}</p>}
+      <div className="mb-8">
+        {error ? (
+          <p role="alert">{copy.failed}</p>
+        ) : data ? (
+          <p>{membershipStatus(locale, data.status)}</p>
+        ) : (
+          <a className="underline" href={`${copy.prefix}/devenir-membre/adhesion`}>
+            {copy.apply}
+          </a>
+        )}
+      </div>
       <form action={signOut.bind(null, locale)}>
         <Submit>{t("nav.signOut")}</Submit>
       </form>
