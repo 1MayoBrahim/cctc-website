@@ -19,6 +19,7 @@ export default defineConfig({
       NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:58421",
       NEXT_PUBLIC_SUPABASE_ANON_KEY: key,
       SUPABASE_SERVICE_ROLE_KEY: process.env.CCTC_LOCAL_SERVICE_KEY ?? "unused",
+      CCTC_SHARED_LIMITS: "false",
       RESEND_API_KEY: "",
       STRIPE_TEST_MODE: "true",
       STRIPE_SECRET_KEY: "sk_test_localonly",

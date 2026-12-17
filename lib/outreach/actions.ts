@@ -3,6 +3,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { publicEnv } from "@/lib/env";
 import { serverEnv } from "@/lib/server-env";
 import { createClient } from "@supabase/supabase-js";
+import { allowed } from "../limits-server";
 import { outreach } from "./copy";
 import { type Result, change, contact, subscription } from "./validation";
 
@@ -18,8 +19,10 @@ function digest(code: string) {
 }
 
 export async function sendRequest(_: Result, form: FormData): Promise<Result> {
+  if (form.get("website")) return "invalid";
   const input = contact.safeParse(Object.fromEntries(form));
   if (!input.success) return "invalid";
+  if (!(await allowed("contact", input.data.email))) return "limit";
   const { full_name, email, message, kind } = input.data;
   try {
     const { error } = await service()
@@ -33,8 +36,10 @@ export async function sendRequest(_: Result, form: FormData): Promise<Result> {
 }
 
 export async function subscribe(locale: string, _: Result, form: FormData): Promise<Result> {
+  if (form.get("website")) return "invalid";
   const input = subscription.safeParse(Object.fromEntries(form));
   if (!input.success) return "invalid";
+  if (!(await allowed("newsletter", input.data.email))) return "requested";
   const key = serverEnv.RESEND_API_KEY;
   if (!key) return "failed";
   const lang = locale === "en" ? "en" : "fr";

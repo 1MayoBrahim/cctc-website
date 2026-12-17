@@ -1,5 +1,6 @@
 "use server";
 import { credentials } from "@/lib/auth/credentials";
+import { allowed } from "@/lib/limits-server";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 
@@ -20,7 +21,7 @@ export async function signIn(locale: string, form: FormData) {
   }
   const retry = `${prefix}/connexion?error=invalid&${query}`;
   const input = credentials.safeParse({ email: form.get("email"), password: form.get("password") });
-  if (!input.success) redirect(retry);
+  if (!input.success || !(await allowed("login", input.data.email))) redirect(retry);
   const client = await createClient();
   const { error } = await client.auth.signInWithPassword(input.data);
   if (error) redirect(retry);

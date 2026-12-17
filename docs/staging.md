@@ -44,6 +44,14 @@ Remove-Item Env:CCTC_LOCAL_SERVICE_KEY
 npm.cmd run build
 ```
 
+## Form protection
+
+The app counts validated attempts in five-minute windows. Each action has a separate counter keyed by normalized email, or by verified user ID for checkout. Initial thresholds are three for contact, newsletter signup, account signup and password reset requests, six for each code verification flow, twenty for sign-in and ten for checkout. Existing database and Auth limits still apply. Contact and newsletter forms reject a filled hidden website field. Newsletter confirmation, unsubscribe and Stripe webhook delivery remain independent of these counters.
+
+Local counters reset on restart and apply to one server instance. They expire after five minutes and refuse new keys at 10,000 active entries. For multiple instances, provision a dedicated preview Redis database after provider approval. Set CCTC_SHARED_LIMITS=true, UPSTASH_REDIS_REST_URL to its HTTPS origin without a trailing slash and UPSTASH_REDIS_REST_TOKEN to its write token. Set CCTC_LIMIT_SECRET to a separate random secret of at least 32 characters shared across instances. Keep these values server-side. The [Upstash REST API](https://upstash.com/docs/redis/features/restapi) receives a keyed digest, a counter command and expiry. Counts expire after 300 seconds. Never copy production values into tests.
+
+Missing or invalid shared settings can prevent startup. A provider failure leaves the per-instance counter in effect. Verify cross-instance limits with synthetic addresses and check expiry, failure handling and alerting on the isolated host. Monitor unexpected lockouts and tune limits before launch. Add hosting-level controls for traffic spread across addresses and verify Supabase Auth limits separately. The offline staging checker does not validate Redis or provider connectivity.
+
 ## Media library
 
 Use the preview origin for NEXT_PUBLIC_SITE_URL. Apply 0016 after 0015 in the disposable environment. Confirm the server-only service key can access the private studio-media bucket. Verify host request limits support 5 MiB plus multipart overhead. Test with a synthetic image and confirm the original filename and location metadata are absent. Check private visibility as a guest and staff member, publish, select the image in each language, then withdraw it and check both public pages again. Review access logs and orphaned objects after failed writes. Withdrawal cannot recall downloaded copies. Keep the existing logo and homepage photo independent of the media workflow.

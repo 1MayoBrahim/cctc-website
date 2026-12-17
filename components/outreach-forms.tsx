@@ -7,6 +7,9 @@ import { useActionState, useState } from "react";
 const input = "block mt-2 w-full rounded-md border border-fog-700 bg-white px-3 py-3";
 const checkbox = "mt-1 size-5 shrink-0 accent-ember-700";
 type Copy = ReturnType<typeof outreach>;
+function SpamTrap() {
+  return <input hidden tabIndex={-1} autoComplete="off" name="website" />;
+}
 function Feedback({ t, result }: { t: Copy; result: Result }) {
   if (result === "ready") return null;
   return ["failed", "invalid", "limit"].includes(result) ? (
@@ -42,6 +45,7 @@ export function ContactForm({ locale }: { locale: string }) {
     <Feedback t={t} result={result} />
   ) : (
     <form action={submit} className="space-y-5">
+      <SpamTrap />
       <label className="block">
         {t.kind}
         <select
@@ -121,6 +125,7 @@ export function NewsletterForms({ locale }: { locale: string }) {
         <Feedback t={t} result={result} />
       ) : (
         <form action={submit} className="space-y-5">
+          <SpamTrap />
           <label className="block">
             {t.email}
             <input

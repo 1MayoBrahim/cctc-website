@@ -25,6 +25,10 @@ export default async function Privacy({ params }: Props) {
           "Supabase handles accounts and database records. Resend delivers newsletter confirmation codes. Use the unsubscribe code from your email on the newsletter page or contact us for help.",
         ],
         [
+          "Spam prevention",
+          "To limit repeated requests, we count attempts for five minutes using a coded version of your email address or account ID. These counters may be processed by Upstash. They do not contain your message, password or verification code.",
+        ],
+        [
           "Cookies",
           "Signing in stores session cookies in this browser. Signing out ends the session on this device. This version does not load advertising or analytics trackers.",
         ],
@@ -41,6 +45,10 @@ export default async function Privacy({ params }: Props) {
         [
           "Courriel et stockage",
           "Supabase gère les comptes et les données. Resend transmet les codes de confirmation de l’infolettre. Utilisez le code de désabonnement reçu par courriel sur la page de l’infolettre ou demandez notre aide.",
+        ],
+        [
+          "Prévention des pourriels",
+          "Pour limiter les demandes répétées, nous comptons les tentatives pendant cinq minutes à l’aide d’une version codée de votre adresse courriel ou de votre identifiant de compte. Upstash peut traiter ces compteurs. Ils ne contiennent ni votre message, ni votre mot de passe, ni votre code de vérification.",
         ],
         [
           "Témoins",

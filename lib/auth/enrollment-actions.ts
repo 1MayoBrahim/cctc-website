@@ -1,5 +1,6 @@
 "use server";
 import { publicEnv } from "@/lib/env";
+import { allowed } from "@/lib/limits-server";
 import { createClient } from "@/lib/supabase/server";
 import { createClient as isolatedClient } from "@supabase/supabase-js";
 import { redirect } from "next/navigation";
@@ -26,12 +27,14 @@ export async function enroll(
     if (confirm) {
       const input = verification.safeParse(values);
       if (!input.success) redirect(fail);
+      if (!(await allowed("signupCode", input.data.email))) redirect(fail);
       const { data, error } = await client.auth.verifyOtp({ ...input.data, type: "signup" });
       if (error || !data.session) redirect(fail);
       redirect(`${prefix}/devenir-membre/adhesion`);
     }
     const input = registration.safeParse(values);
     if (!input.success) redirect(fail);
+    if (!(await allowed("signup", input.data.email))) redirect(`${path}?step=code`);
     const { data, error } = await client.auth.signUp(input.data);
     if (error && error.code !== "user_already_exists") redirect(fail);
     if (data.session) redirect(`${prefix}/devenir-membre/adhesion`);
@@ -46,6 +49,7 @@ export async function enroll(
       const input = recovery.safeParse(values);
       if (!input.success) redirect(fail);
       const { email, token, password } = input.data;
+      if (!(await allowed("recoveryCode", email))) redirect(fail);
       const { error, data } = await client.auth.verifyOtp({ email, token, type: "recovery" });
       if (error || !data.session) redirect(fail);
       const result = await client.auth.updateUser({ password });
@@ -55,7 +59,7 @@ export async function enroll(
     }
     const input = registration.shape.email.safeParse(values.email);
     if (!input.success) redirect(fail);
-    await client.auth.resetPasswordForEmail(input.data);
+    if (await allowed("recovery", input.data)) await client.auth.resetPasswordForEmail(input.data);
   }
   redirect(`${path}?step=code`);
 }

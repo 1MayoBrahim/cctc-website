@@ -12,6 +12,7 @@ export default defineConfig({
       NEXT_PUBLIC_SITE_URL: baseURL,
       NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:3179",
       SUPABASE_SERVICE_ROLE_KEY: "fixture-service",
+      CCTC_SHARED_LIMITS: "false",
       RESEND_API_KEY: "",
       STRIPE_TEST_MODE: "false",
       CCTC_INDEXING: "false",

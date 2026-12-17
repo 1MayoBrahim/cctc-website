@@ -12,12 +12,12 @@ Only three Supabase dependencies were installed. Lint, typecheck, unit, E2E, axe
 
 - Restored the npm lock and aligned CI to npm and Node 24. Read-only Biome checks, strict types, unit tests, production build and Chromium with axe now have explicit steps. No new application dependencies.
 - Explicit French default and /en routes, deterministic language switch, localized titles and alternate URLs. Replaced the scaffold with navigation, original decorative SVG, contact links and a ten-area services directory. Existing hero copy retained. Donations CTA deferred until checkout exists. Service descriptions are editorial drafts for CCTC review. Referrals do not replace legal or health professionals.
-- Split private environment parsing from browser imports. Public Supabase URL and anonymous key required, site origin defaults to localhost. Locale is fixed by routing. Resend is used for newsletter confirmation. Stripe is test-only. Sentry and Upstash remain pending. No production credentials needed for UI checks.
+- Split private environment parsing from browser imports. Public Supabase URL and anonymous key required, site origin defaults to localhost. Locale is fixed by routing. Resend is used for newsletter confirmation. Stripe is test-only. Sentry and hosted verification of optional shared Upstash counters remain pending. No production credentials needed for UI checks.
 - Session middleware preserves cookies, denies anonymous account access and checks Studio roles. Account access also checks the authenticated user server-side. Future Studio pages must repeat the role check. Unauthenticated requests now redirect to the localized sign-in page. Studio denies authenticated non-staff with 403.
 
 ## Local validation
 
-Biome lint and check, TypeScript, 74 Vitest cases, five offline staging checks, production build and 56 Chromium tests passed. See the [launch review](docs/launch-review.md) for redirect mappings, performance and release gates. Fifteen public routes in both locales were checked for language, canonical URL, keyboard skip navigation, browser exceptions, horizontal overflow and axe WCAG A/AA rules at 360, 768 and 1280 px. Use localhost for the local Next server. A test bound to 127.0.0.1 redirected repeatedly during locale rewrites. Verify host handling in preview.
+Biome lint and check, TypeScript, 80 Vitest cases, five offline staging checks, production build and 56 Chromium tests passed. See the [launch review](docs/launch-review.md) for redirect mappings, performance and release gates. Fifteen public routes in both locales were checked for language, canonical URL, keyboard skip navigation, browser exceptions, horizontal overflow and axe WCAG A/AA rules at 360, 768 and 1280 px. Use localhost for the local Next server. A test bound to 127.0.0.1 redirected repeatedly during locale rewrites. Verify host handling in preview.
 
 ## Database and release risks
 

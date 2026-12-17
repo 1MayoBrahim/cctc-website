@@ -3,6 +3,7 @@ import { serverEnv } from "@/lib/server-env";
 import { boundedBody, checkoutBody, checkoutInput } from "@/lib/stripe";
 import { stripeTestEnabled } from "@/lib/stripe-config";
 import { createClient } from "@/lib/supabase/server";
+import { allowed } from "../../../../lib/limits-server";
 export async function POST(request: Request) {
   if (!stripeTestEnabled()) return new Response(null, { status: 404 });
   const origin = new URL(publicEnv.NEXT_PUBLIC_SITE_URL).origin;
@@ -21,6 +22,11 @@ export async function POST(request: Request) {
     data: { user },
   } = await client.auth.getUser();
   if (!user?.email_confirmed_at) return Response.redirect(`${origin}${prefix}/connexion`, 303);
+  if (!(await allowed("checkout", user.id)))
+    return new Response(null, {
+      status: 429,
+      headers: { "Retry-After": "300", "Cache-Control": "no-store" },
+    });
   try {
     const response = await fetch("https://api.stripe.com/v1/checkout/sessions", {
       method: "POST",

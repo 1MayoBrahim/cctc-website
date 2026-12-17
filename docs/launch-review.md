@@ -16,7 +16,7 @@
 
 The preview checks cover robots.txt, noindex, frame restrictions, MIME sniffing protection, and anonymous redirects with no-store for /compte and /en/studio. These checks do not establish private hosting. The CSP in next.config.ts restricts frames, forms, objects and base URLs. Script sources are unrestricted by this policy. Test a stricter policy in report-only mode before enforcing it.
 
-Migration 0005 limits contact and newsletter requests. Verify the planned shared rate limits at the hosting layer. The checked-in CI workflow runs isolated SQL and browser tests. Include the full disposable Supabase suite in release verification. Prior local runs covered authentication, membership, booking races, scheduling, media withdrawal, notification isolation and simulated payments. Production configuration, dependency vulnerability status and legal compliance remain unverified.
+Migration 0005 limits contact and newsletter requests. The application also counts attempts per action and identifier. Verify [shared limits](staging.md#form-protection) across preview instances and configure hosting-level traffic controls. The checked-in CI workflow runs isolated SQL and browser tests. Include the full disposable Supabase suite in release verification. Prior local runs covered authentication, membership, booking races, scheduling, media withdrawal, notification isolation and simulated payments. Production configuration, dependency vulnerability status and legal compliance remain unverified.
 
 ## Content and accessibility
 

@@ -715,15 +715,23 @@ test("password recovery requires a valid code", async ({ page }) => {
   await expect(page.getByText(/Password updated/)).toBeVisible();
 });
 
-test("public assistance form", async ({ page }) => {
-  await page.goto("/en/contact");
-  await page.getByLabel("Reason for contacting us").selectOption("assistance");
-  await page.getByLabel("Full name").fill("Test Applicant");
-  await page.getByLabel("Email address").fill(user.email);
-  await page.locator("textarea").fill("Language classes");
-  await page.getByRole("checkbox").check();
-  await page.getByRole("button", { name: "Send request" }).click();
-  await expect(page.getByText(/Your request has been received/)).toBeVisible();
+test("public assistance form limits repeated requests and preserves the draft", async ({
+  page,
+}) => {
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    await page.goto("/en/contact");
+    await page.getByLabel("Reason for contacting us").selectOption("assistance");
+    await page.getByLabel("Full name").fill("Test Applicant");
+    await page.getByLabel("Email address").fill(user.email);
+    await page.locator("textarea").fill("Language classes");
+    await page.getByRole("checkbox").check();
+    await page.getByRole("button", { name: "Send request" }).click();
+    if (attempt < 4) await expect(page.getByText(/Your request has been received/)).toBeVisible();
+    else {
+      await expect(page.getByRole("alert").filter({ hasText: "Too many requests" })).toBeVisible();
+      await expect(page.locator("textarea")).toHaveValue("Language classes");
+    }
+  }
 });
 test("news and event publication filters and article rendering", async ({ page }) => {
   await page.goto("/en");

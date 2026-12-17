@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { afterEach, expect, it, vi } from "vitest";
-import { manage, subscribe } from "./actions";
+import { manage, sendRequest, subscribe } from "./actions";
 const rpc = vi.hoisted(() => vi.fn());
 vi.mock("@supabase/supabase-js", () => ({ createClient: () => ({ rpc }) }));
 vi.mock("@/lib/env", () => ({ publicEnv: { NEXT_PUBLIC_SITE_URL: "https://example.test" } }));
@@ -15,6 +15,29 @@ vi.mock("@/lib/server-env", () => ({
 afterEach(() => {
   vi.unstubAllGlobals();
   rpc.mockReset();
+});
+it("rejects filled spam fields before processing either form", async () => {
+  const form = new FormData();
+  for (const [key, value] of Object.entries({
+    website: "filled",
+    kind: "contact",
+    full_name: "Test User",
+    email: "trap@example.test",
+    message: "Hello",
+    consent: "on",
+  }))
+    form.set(key, value);
+  expect(await sendRequest("ready", form)).toBe("invalid");
+  expect(await subscribe("fr", "ready", form)).toBe("invalid");
+  expect(rpc).not.toHaveBeenCalled();
+});
+it("returns the same newsletter result when repeated submissions are limited", async () => {
+  const form = new FormData();
+  form.set("email", "repeat@example.test");
+  form.set("consent", "on");
+  rpc.mockResolvedValue({ data: false, error: null });
+  for (let i = 0; i < 4; i++) expect(await subscribe("en", "ready", form)).toBe("requested");
+  expect(rpc).toHaveBeenCalledTimes(3);
 });
 it("emails separate confirmation and opt-out codes and submits only their digests", async () => {
   const send = vi.fn().mockResolvedValue({ ok: true });
