@@ -47,9 +47,31 @@ export function launchChecks() {
       if (!response.ok())
         broken.push(`${path} -> ${new URL(response.url()).pathname} ${response.status()}`);
     }
-    process.stdout.write(`Legacy issues: ${JSON.stringify(broken)}\n`);
+    expect(broken).toEqual([]);
+    for (const [source, target] of [
+      ["/about-us", "/en/qui-sommes-nous"],
+      ["/contact-us", "/en/contact"],
+      ["/become-a-volunteer", "/en/devenir-benevole"],
+      ["/soutien-aux-familles", "/services#family"],
+      ["/programmes-educatifs", "/services#youth"],
+      ["/initiatives-sociales-et-culturelles", "/services#culture"],
+      ["/accompagnement-a-lintegration-culturelle", "/services#arrival"],
+      ["/amelioration-des-conditions-de-vie", "/services#wellness"],
+    ] as const) {
+      await page.goto(source);
+      await expect(page).toHaveURL(new URL(target, baseURL).href);
+      const hash = new URL(page.url()).hash;
+      if (hash) await expect(page.locator(hash)).toBeVisible();
+    }
     for (const path of ["/", "/en"]) {
       await page.goto(path);
+      for (const selector of ["header img", "main img[src*='performance']"]) {
+        const image = page.locator(selector).first();
+        await expect(image).toBeVisible();
+        await expect
+          .poll(() => image.evaluate((node: HTMLImageElement) => node.naturalWidth))
+          .toBeGreaterThan(0);
+      }
       const urls = await page
         .locator("script[src]")
         .evaluateAll((nodes) => nodes.map((n) => (n as HTMLScriptElement).src));
@@ -61,6 +83,7 @@ export function launchChecks() {
         bytes += gzipSync(await res.body()).length;
       }
       process.stdout.write(`${path} initial script gzip bytes: ${bytes}\n`);
+      expect.soft(bytes).toBeLessThan(150_000);
     }
   });
 }

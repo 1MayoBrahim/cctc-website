@@ -1,6 +1,5 @@
 "use client";
 
-import { usePathname } from "@/lib/i18n/navigation";
 import {
   Blocks as BlocksIcon,
   CalendarDays,
@@ -14,12 +13,12 @@ import {
   LayoutDashboard,
   Newspaper,
 } from "lucide-react";
-import { useLocale } from "next-intl";
+import { usePathname } from "next/navigation";
+
 import { useRef, useState } from "react";
 
-export function StudioNavigation({ admin }: { admin: boolean }) {
-  const en = useLocale() === "en";
-  const current = usePathname();
+export function StudioNavigation({ admin, en }: { admin: boolean; en: boolean }) {
+  const current = usePathname().replace(/^\/(fr|en)(?=\/)/, "");
   const items = [
     ["", en ? "Overview" : "Vue d’ensemble", LayoutDashboard, false],
     [

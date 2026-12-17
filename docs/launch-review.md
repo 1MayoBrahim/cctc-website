@@ -30,21 +30,26 @@ The sitemap check requires at least 28 same-origin entries and excludes selected
 
 ### Legacy redirect inventory
 
-Ten patterns ended at a 404 in local checks. Each dynamic pattern used a single sample slug. Check the real URL export before changing permanent redirects.
+The original audit found ten patterns ending at a 404. The local redirect inventory now checks each rule and follows one sample slug per dynamic pattern. These temporary routes keep previous links usable while CCTC confirms the original URL inventory.
 
-| Incoming URL | Action |
+| Incoming URL | Temporary destination |
 | --- | --- |
-| /our-team, /notre-histoire, /faqs | Publish approved team, history and FAQ destinations or choose relevant existing pages. |
-| /donations/:slug | Map real campaigns individually and agree on a fallback for retired campaigns. |
-| /team/:slug | The old plan marks demo profiles for retirement. Confirm which records are demos before returning 410. |
-| /soutien-aux-familles, /programmes-educatifs, /initiatives-sociales-et-culturelles, /accompagnement-a-lintegration-culturelle, /amelioration-des-conditions-de-vie | The services directory exists but these five detail pages do not. Map each to an approved service page or a matching directory section. |
+| /our-team, /notre-histoire, /team/:slug | Organization overview pending approved team and history pages |
+| /faqs | Contact page pending a dedicated FAQ |
+| /donations/:slug | Donation page pending individual campaign mappings |
+| /donation-history-2 | Account page pending a dedicated donation history |
+| /soutien-aux-familles | Family section of the services directory |
+| /programmes-educatifs | Youth and education section |
+| /initiatives-sociales-et-culturelles | Culture section |
+| /accompagnement-a-lintegration-culturelle | Arrival section |
+| /amelioration-des-conditions-de-vie | Wellness section |
 
-Also review English source URLs such as /about-us, /contact-us and /become-a-volunteer, which currently redirect to French. Test /donation-history-2 as a signed-in user. Anonymous requests reach sign-in and cannot verify /compte/dons. Check retired demo event and project routes separately. Reaching the homepage does not establish a relevant redirect.
+The English about, contact and volunteer shortcuts now open English pages. Confirm the final disposition of demo event, team and project links before launch. Check actual campaign and post URLs against an approved export before making fallback redirects permanent.
 
 ### Performance and repeatability
 
-Both / and /en measured **175,446 bytes** each for unique external script tags on initial load, about 17% above the 150,000-byte budget. This is a local gzip estimate using the fixture build. It excludes inline data and later navigation. Profile shared client components and defer nonessential interactions, then measure again. The 307 kB source logo is not a measure of transferred image size. Keep the logo and verify the actual optimized response.
+Both / and /en decreased from **175,446 to 149,690 gzip bytes** of unique external scripts in the local fixture build. This leaves 310 bytes below the original budget. The estimate includes script tags for legacy browsers and excludes inline data and later navigation. Translation lookup, footer rendering and header icons now run on the server. The logo and performance artwork are unchanged. Check actual network transfer and rendering on the hosted preview.
 
-Run npm run test:e2e to repeat the review. The launch checks in tests/launch.ts share the synthetic backend in tests/auth.spec.ts. Header and sitemap assertions fail the suite on regression. The legacy and script-size inventory prints findings for review, so a passing suite can still have unresolved launch issues. Restore the normal build with npm run build afterward.
+Run npm run test:e2e to repeat the review. The launch checks in tests/launch.ts share the synthetic backend in tests/auth.spec.ts. Header and sitemap assertions fail the suite on regression. The suite also fails if a sampled redirect ends in an error, a service fragment is missing, a homepage image fails to load or either homepage reaches 150,000 gzip bytes of external scripts. Restore the normal build with npm run build afterward.
 
 On a protected preview, measure mobile Lighthouse performance, accessibility, best practices and SEO against the original targets of 90, 98, 100 and 100. Account for intentional preview noindex when interpreting SEO. Check 4G LCP below 2 seconds and CLS below 0.05. Record device, network, page, locale and median of three cold runs.

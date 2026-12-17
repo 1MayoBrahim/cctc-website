@@ -1,7 +1,7 @@
 import { Footer, Header } from "@/components/site-shell";
 import { isLocale, routing } from "@/lib/i18n/routing";
-import { NextIntlClientProvider } from "next-intl";
-import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
+
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
 export function generateStaticParams() {
@@ -44,7 +44,7 @@ export default async function LocaleLayout({
   if (!isLocale(locale)) notFound();
 
   setRequestLocale(locale);
-  const messages = await getMessages();
+
   const t = await getTranslations("nav");
 
   return (
@@ -53,13 +53,12 @@ export default async function LocaleLayout({
         <a href="#main" className="skip-link">
           {t("skipToContent")}
         </a>
-        <NextIntlClientProvider messages={messages}>
-          <Header />
-          <main id="main" tabIndex={-1}>
-            {children}
-          </main>
-          <Footer />
-        </NextIntlClientProvider>
+
+        <Header />
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   );
