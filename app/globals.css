@@ -78,12 +78,26 @@
   }
 
   body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
     overflow-wrap: anywhere;
     background: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-body);
     font-feature-settings: "ss01", "cv11";
     line-height: 1.6;
+  }
+
+  main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  button:enabled,
+  summary {
+    cursor: pointer;
   }
 
   h1,
@@ -132,8 +146,6 @@
     border-radius: 0 0 var(--radius-md) 0;
   }
   .skip-link:focus {
-    position: relative;
-    display: inline-block;
     left: 0;
   }
 

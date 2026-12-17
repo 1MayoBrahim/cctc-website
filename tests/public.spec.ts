@@ -55,3 +55,29 @@ for (const path of ["", "/en"].flatMap((prefix) =>
     expect(errors).toEqual([]);
   });
 }
+
+test("mobile navigation closes and preserves the selected booking across languages", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 480 });
+  await page.goto("/en/connexion?returnTo=event&slug=atelier&error=invalid");
+  const menu = page.locator("header summary");
+  await menu.focus();
+  await page.keyboard.press("Enter");
+  const nav = page.locator("header details nav");
+  await expect(nav).toBeVisible();
+  await page.keyboard.press("Tab");
+  await expect(nav.locator("a").first()).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeFocused();
+  await expect(nav).toBeHidden();
+  await menu.click();
+  await page.mouse.click(4, 4);
+  await expect(nav).toBeHidden();
+  const language = page.locator("header a[hreflang]");
+  await expect(language).toHaveAttribute("href", "/connexion?returnTo=event&slug=atelier");
+  await language.click();
+  await expect(page.locator('input[name="slug"]')).toHaveValue("atelier");
+  await page.goto("/connexion?returnTo=https://example.test&slug=private&code=123");
+  await expect(language).toHaveAttribute("href", "/en/connexion");
+});

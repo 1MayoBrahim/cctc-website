@@ -96,7 +96,7 @@ export function HomeEditor({ en, initial, initialAlt, defaults, action }: Props)
             ? "Leave the title or welcome message blank to use the default text."
             : "Laissez le titre ou le message d’accueil vide pour utiliser le texte par défaut."}
         </p>
-        {field("title", en ? "Title" : "Titre", 140, 0, defaults.title)}
+        {field("title", en ? "Title" : "Titre", 140, 3, defaults.title)}
         {field("lead", en ? "Welcome message" : "Message d’accueil", 500, 4, defaults.lead)}
         {field("announcement", en ? "Announcement" : "Annonce", 220, 3)}
         <fieldset className="min-w-0 space-y-4 border-t border-paper-200 pt-4">

@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { serveEditorial } from "./editorial-fixtures";
 
@@ -377,7 +378,7 @@ const auth = createServer(async (req, res) => {
       path === "/rest/v1/volunteers" &&
       searchParams.get("status") === "eq.approved" &&
       searchParams.get("select") === "profile_id,profiles(full_name,email)" &&
-      role === "staff"
+      (role === "staff" || role === "admin")
     ) {
       res.end(JSON.stringify([{ profile_id: volunteerId, profiles: row.profiles }]));
       return;
@@ -400,7 +401,7 @@ const auth = createServer(async (req, res) => {
         );
         return;
       }
-      if (role !== "staff") {
+      if (role !== "staff" && role !== "admin") {
         res.writeHead(403).end();
         return;
       }
@@ -1014,7 +1015,7 @@ test("admin previews, publishes and restores the English homepage independently"
       await page.getByLabel(label, { exact: true }).fill(value);
     }
     await expect(page.getByRole("heading", { level: 2, name: "Live preview" })).toBeVisible();
-    await expect(page.getByText(title, { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 3, name: title, exact: true })).toBeVisible();
     const publish = page.getByRole("button", { name: "Publish homepage" });
     await publish.click();
     await expect(page).toHaveURL(/saved=1/);
@@ -1268,6 +1269,92 @@ test("French mobile editor previews local images and links", async ({ page }) =>
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       360,
     );
+  } finally {
+    role = "member";
+  }
+});
+
+test("responsive site review", async ({ page }) => {
+  test.setTimeout(180000);
+  role = "admin";
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  try {
+    await page.goto("/en/connexion");
+    await page.getByLabel("Email address").fill(user.email);
+    await page.getByLabel("Password").fill("fictional-test-password");
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await expect(page.getByText(user.email)).toBeVisible();
+    await page.setViewportSize({ width: 390, height: 780 });
+    await page.goto("/studio");
+    const menu = page.locator('[aria-controls="studio-links"]');
+    await expect(menu).toHaveAttribute("aria-expanded", "false");
+    await menu.click();
+    await expect(page.locator("#studio-links")).toBeVisible();
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Escape");
+    await expect(menu).toBeFocused();
+    await expect(page.locator("#studio-links")).toBeHidden();
+    const routes = [
+      "/",
+      "/services",
+      "/qui-sommes-nous",
+      "/contact",
+      "/connexion",
+      "/faire-un-don",
+      "/devenir-membre",
+      "/devenir-membre/adhesion",
+      "/blog",
+      "/blog/bulletin",
+      "/evenements",
+      "/evenements/atelier",
+      "/compte",
+      "/inscription-evenement",
+      "/demande-service",
+      "/studio",
+      "/studio/accueil",
+      "/studio/benevolat",
+      "/studio/pages-avancees",
+      "/studio/contenu?edit=new",
+      "/studio/services",
+      "/studio/suivi",
+      "/studio/journal",
+      "/studio/partenaires",
+      "/studio/medias",
+    ];
+    for (const path of routes.flatMap((route) => [route, route === "/" ? "/en" : `/en${route}`])) {
+      const res = await page.goto(path);
+      expect.soft(res?.status(), path).toBe(200);
+      await page.evaluate(() => document.fonts.ready);
+      for (const width of [320, 390, 768, 1280]) {
+        await page.setViewportSize({ width, height: 850 });
+        const info = await page.evaluate(() => ({
+          width: document.documentElement.scrollWidth,
+          overflow: [...document.querySelectorAll("body *")]
+            .filter((el) => el.getBoundingClientRect().right > innerWidth + 2)
+            .slice(0, 3)
+            .map((el) => `${el.tagName}.${el.className}`),
+        }));
+        expect
+          .soft(info.width, `${path} ${width}${JSON.stringify(info.overflow)}`)
+          .toBeLessThanOrEqual(width);
+        if (process.env.CCTC_CAPTURE && (width === 390 || width === 1280))
+          await page.screenshot({
+            fullPage: true,
+            path: `scratchpad/review/${path.slice(1).replace(/[^a-z-]/g, "-") || "home"}-${width}.png`,
+          });
+      }
+      const axe = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+        .analyze();
+      expect
+        .soft(
+          axe.violations.map((v) => [v.id, v.nodes.map((n) => n.target)]),
+          path,
+        )
+        .toEqual([]);
+    }
+    expect(errors).toEqual([]);
   } finally {
     role = "member";
   }

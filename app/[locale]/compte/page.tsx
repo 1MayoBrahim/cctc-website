@@ -119,8 +119,27 @@ export default async function Account({ params, searchParams }: Props) {
           <p role="alert">{copy.failed}</p>
         )}
       </section>
+      <nav
+        aria-label={en ? "Account sections" : "Rubriques du compte"}
+        className="mb-6 flex flex-wrap gap-x-6 border-b border-paper-200 pb-3 text-sm font-medium"
+      >
+        {[
+          ["membership", en ? "Membership" : "Adhésion"],
+          ["volunteering", en ? "Volunteering" : "Bénévolat"],
+          ["notifications", "Notifications"],
+          ["events", en ? "Registrations" : "Inscriptions"],
+        ].map(([id, label]) => (
+          <a
+            className="py-3 underline underline-offset-4 hover:text-ember-700"
+            key={id}
+            href={`#${id}`}
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
       <div className="grid gap-6 md:grid-cols-2">
-        <section className={section}>
+        <section id="membership" className={section}>
           <h2 className="flex items-center gap-3 text-3xl">
             <IdCard aria-hidden="true" className="text-ember-700" />
             {en ? "Membership" : "Adhésion"}
@@ -154,7 +173,7 @@ export default async function Account({ params, searchParams }: Props) {
             </>
           )}
         </section>
-        <section className={section}>
+        <section id="volunteering" className={section}>
           <h2 className="flex items-center gap-3 text-3xl">
             <HandHeart aria-hidden="true" className="text-ember-700" />
             {en ? "Volunteering" : "Bénévolat"}

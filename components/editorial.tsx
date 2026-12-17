@@ -88,13 +88,13 @@ function Dateline({ entry, locale }: { entry: Entry; locale: string }) {
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-medium text-ember-700">
       <span>
-        <time dateTime={entry.date}>{formatter.format(new Date(entry.date))}</time>
-        {entry.end && (
+        {entry.end ? (
           <>
-            {" "}
-            – <time dateTime={entry.end}>{formatter.format(new Date(entry.end))}</time> ·{" "}
+            {formatter.formatRange(new Date(entry.date), new Date(entry.end))} ·{" "}
             {locale === "en" ? messages.en.zone : messages.fr.zone}
           </>
+        ) : (
+          <time dateTime={entry.date}>{formatter.format(new Date(entry.date))}</time>
         )}
       </span>
       {entry.place && (

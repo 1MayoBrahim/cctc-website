@@ -17,7 +17,7 @@ Only three Supabase dependencies were installed. Lint, typecheck, unit, E2E, axe
 
 ## Local validation
 
-Biome lint and check, TypeScript, 74 Vitest cases, production build and 52 Chromium tests passed. Fifteen public routes in both locales were checked for language, canonical URL, keyboard skip navigation, browser exceptions, horizontal overflow and axe WCAG A/AA rules at 360, 768 and 1280 px. Use localhost for the local Next server. A test bound to 127.0.0.1 redirected repeatedly during locale rewrites. Verify host handling in preview.
+Biome lint and check, TypeScript, 74 Vitest cases, five offline staging checks, production build and 54 Chromium tests passed. Fifteen public routes in both locales were checked for language, canonical URL, keyboard skip navigation, browser exceptions, horizontal overflow and axe WCAG A/AA rules at 360, 768 and 1280 px. Use localhost for the local Next server. A test bound to 127.0.0.1 redirected repeatedly during locale rewrites. Verify host handling in preview.
 
 ## Database and release risks
 
@@ -74,6 +74,10 @@ Both migrations and supabase/tests/access.sql passed on isolated PostgreSQL 15 w
 
 - Migrations 0021 and 0022 add an owner-only inbox and an account agenda. New membership and volunteer decisions, event registration confirmations and cancellations, and shift changes create notifications. Existing records are not backfilled. The agenda is computed when the account opens for scheduled shifts and confirmed published events starting in the next 24 hours. This feature sends no email, SMS or push messages.
 - News lists link to /blog/feed.xml and /en/blog/feed.xml. Calendar downloads use /evenements/feed.ics and /evenements/{slug}/ics, with the same English prefix. Verify NEXT_PUBLIC_SITE_URL in staging and confirm the calendar UID domain before launch. An upstream read failure returns HTTP 503 so feed readers can retry.
+
+## Responsive review and staging
+
+The bilingual Chromium tour covers 25 routes with synthetic data. Set CCTC_CAPTURE=1 during the browser suite to save 390 and 1280 px screenshots under scratchpad/review. Verify screen reader behavior, real devices and performance on the isolated preview. Staging still needs a preview origin and dedicated Supabase settings. Follow [the staging checklist](docs/staging.md) before deployment.
 
 ## Priorities
 

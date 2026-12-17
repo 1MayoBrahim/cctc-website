@@ -4,6 +4,38 @@ import Image from "next/image";
 import { usePathname } from "@/lib/i18n/navigation";
 import { Globe, Mail, Menu, Phone, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useRef } from "react";
+
+function LanguageLink({ english, href }: { english: boolean; href: string }) {
+  const alternate = english ? "fr" : "en";
+  return (
+    <a
+      href={href}
+      lang={alternate}
+      hrefLang={alternate}
+      className="ml-auto flex min-h-11 items-center gap-2 rounded-full border border-fog-500 px-3 py-2 xl:ml-0 text-sm hover:bg-paper-50"
+    >
+      <Globe size={16} aria-hidden="true" />
+      {english ? "Français" : "English"}
+    </a>
+  );
+}
+
+function BookingLanguageLink({
+  english,
+  href,
+  login,
+}: { english: boolean; href: string; login: boolean }) {
+  const query = useSearchParams();
+  const target = query.get("returnTo");
+  const slug = query.get("slug");
+  const preserved = new URLSearchParams();
+  if (login && (target === "service" || target === "event")) preserved.set("returnTo", target);
+  if ((!login || preserved.has("returnTo")) && slug && /^[\p{L}\p{N}_-]{1,200}$/u.test(slug))
+    preserved.set("slug", slug);
+  return <LanguageLink english={english} href={preserved.size ? `${href}?${preserved}` : href} />;
+}
 
 export function Header() {
   const locale = useLocale();
@@ -16,7 +48,24 @@ export function Header() {
     : pathname.startsWith("/pages/")
       ? "/pages"
       : pathname;
-  const alternate = english ? "fr" : "en";
+  const alternateHref = english
+    ? alternatePath
+    : alternatePath === "/"
+      ? "/en"
+      : `/en${alternatePath}`;
+  const menu = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const closeOutside = (event: PointerEvent) => {
+      if (
+        menu.current?.open &&
+        event.target instanceof Node &&
+        !menu.current.contains(event.target)
+      )
+        menu.current.open = false;
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    return () => document.removeEventListener("pointerdown", closeOutside);
+  }, []);
 
   const links = [
     ["/qui-sommes-nous", t("nav.about")],
@@ -68,16 +117,17 @@ export function Header() {
           </span>
         </a>
         <div className="ml-auto hidden xl:block">{navigation}</div>
-        <a
-          href={(english ? "" : "/en") + (pathname === "/" && !english ? "" : alternatePath)}
-          lang={alternate}
-          hrefLang={alternate}
-          className="ml-auto flex min-h-11 items-center gap-2 rounded-full border border-fog-500 px-3 py-2 xl:ml-0 text-sm hover:bg-paper-50"
-        >
-          <Globe size={16} aria-hidden="true" />
-          {english ? "Français" : "English"}
-        </a>
+        {["/connexion", "/inscription-evenement", "/demande-service"].includes(pathname) ? (
+          <BookingLanguageLink
+            english={english}
+            href={alternateHref}
+            login={pathname === "/connexion"}
+          />
+        ) : (
+          <LanguageLink english={english} href={alternateHref} />
+        )}
         <details
+          ref={menu}
           className="group xl:hidden"
           onBlur={(event) => {
             if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
@@ -96,7 +146,7 @@ export function Header() {
             <Menu aria-hidden="true" className="group-open:hidden" />
             <X aria-hidden="true" className="hidden group-open:block" />
           </summary>
-          <div className="absolute inset-x-0 top-full z-20 border-y border-paper-200 bg-paper-50 px-5 py-4 shadow-lg md:px-10">
+          <div className="absolute inset-x-0 top-full z-20 max-h-[75dvh] overflow-y-auto border-y border-paper-200 bg-paper-50 px-5 py-4 shadow-lg md:px-10">
             {navigation}
           </div>
         </details>
@@ -137,7 +187,7 @@ export function Footer() {
           <p className="mt-2 text-sm">{t("footer.address")}</p>
         </address>
         <nav
-          aria-label={t("footer.newsletter")}
+          aria-label={prefix ? "Footer" : "Pied de page"}
           className="flex flex-wrap gap-x-8 gap-y-4 border-t border-fog-500 pt-6 underline underline-offset-4 md:col-span-2"
         >
           {[

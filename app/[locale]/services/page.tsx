@@ -1,6 +1,6 @@
 import { ActionLink } from "@/components/action-link";
 import { services } from "@/components/service-index";
-import { ArrowDown } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -31,10 +31,13 @@ export default async function Services({ params }: Props) {
         <ActionLink href={locale === "en" ? "/en/demande-service" : "/demande-service"}>
           {locale === "en" ? "Request a service" : "Demander un service"}
         </ActionLink>
-        <ActionLink href={locale === "en" ? "/en/contact" : "/contact"}>
+        <a
+          className="inline-flex items-center gap-2 py-3 font-medium hover:underline underline-offset-4"
+          href={locale === "en" ? "/en/contact" : "/contact"}
+        >
           {t("contact")}
-          <ArrowDown size={18} aria-hidden="true" />
-        </ActionLink>
+          <ArrowRight size={18} aria-hidden="true" />
+        </a>
       </div>
       <ul className="mt-12 grid gap-x-14 md:grid-cols-2">
         {services.map(({ key }, index) => (
@@ -44,7 +47,10 @@ export default async function Services({ params }: Props) {
             tabIndex={-1}
             className="flex scroll-mt-8 gap-4 border-t border-paper-200 py-8 target:border-ember-700 target:bg-paper-50 target:px-4"
           >
-            <span aria-hidden="true" className="mt-1 font-mono text-sm text-ember-700">
+            <span
+              aria-hidden="true"
+              className="mt-1 shrink-0 whitespace-nowrap font-mono text-sm text-ember-700"
+            >
               {String(index + 1).padStart(2, "0")}
             </span>
             <div>
