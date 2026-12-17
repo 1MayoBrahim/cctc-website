@@ -10,7 +10,8 @@ export default defineConfig({
   use: { baseURL },
   webServer: {
     cwd: process.cwd(),
-    command: "npm run build && npm run start -- --hostname localhost --port 3188",
+    command:
+      "npm run build && node --require ./integration/stripe-local.cjs node_modules/next/dist/bin/next start --hostname localhost --port 3188",
     url: baseURL,
     timeout: 180000,
     env: {
@@ -19,7 +20,9 @@ export default defineConfig({
       NEXT_PUBLIC_SUPABASE_ANON_KEY: key,
       SUPABASE_SERVICE_ROLE_KEY: process.env.CCTC_LOCAL_SERVICE_KEY ?? "unused",
       RESEND_API_KEY: "",
-      STRIPE_TEST_MODE: "false",
+      STRIPE_TEST_MODE: "true",
+      STRIPE_SECRET_KEY: "sk_test_localonly",
+      STRIPE_WEBHOOK_SECRET: "whsec_localonly",
       CCTC_INDEXING: "false",
     },
   },

@@ -33,6 +33,8 @@ The booking tests use the service key to publish synthetic records and count sto
 
 Leave Storage enabled. The test server uses the disposable service key to upload a synthetic PNG and serve the converted WebP from the private bucket. The media test checks EXIF removal, staff restrictions, guest access during publication and withdrawal. The Studio test checks that only the notification recipient can read the approval notice or change its read timestamp.
 
+For local integration tests only, Playwright supplies fictional Stripe test keys and loads integration/stripe-local.cjs into the Next server. It intercepts checkout creation locally. The test inspects the redirect without following it, sends locally signed webhooks and verifies payment privacy, duplicate delivery, separate totals and an unchanged pending membership. Do not load this helper on a hosted preview. A separate Stripe sandbox run is still needed to verify actual card checkout and provider delivery.
+
 Keep CLI output private. After testing, confirm the copied project ID is cctc-auth-review before discarding its synthetic records. Rebuild to restore normal local settings.
 
 ```powershell
