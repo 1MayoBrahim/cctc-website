@@ -17,7 +17,7 @@ Only three Supabase dependencies were installed. Lint, typecheck, unit, E2E, axe
 
 ## Local validation
 
-Biome lint and check, TypeScript, nine Vitest cases, production build and seven Chromium tests passed. Both locales on home, services and sign-in were checked for language, canonical URL, keyboard skip navigation, browser exceptions, horizontal overflow and axe WCAG A/AA rules at 360, 768 and 1280 px. Use localhost for the local Next server. A test bound to 127.0.0.1 redirected repeatedly during locale rewrites. Verify host handling in preview.
+Biome lint and check, TypeScript, nine Vitest cases, production build and seven Chromium tests passed. Nine public routes in both locales were checked for language, canonical URL, keyboard skip navigation, browser exceptions, horizontal overflow and axe WCAG A/AA rules at 360, 768 and 1280 px. Use localhost for the local Next server. A test bound to 127.0.0.1 redirected repeatedly during locale rewrites. Verify host handling in preview.
 
 ## Database and release risks
 
@@ -27,15 +27,22 @@ Both migrations and supabase/tests/access.sql passed on isolated PostgreSQL 15 w
 
 ## Foundation and design follow-up
 
-- Local secrets are in ignored .env.local. The example contains blank key fields. Existing users can sign in with a password, see their authenticated email and sign out on this device. Registration, password recovery, magic links, Google login, staff MFA and member data remain open. No production settings changed.
+- Local secrets are in ignored .env.local. The example contains blank key fields. Existing users can sign in with a password, see their authenticated email and sign out on this device. Magic links, Google login, staff MFA and member data remain open. No production settings changed.
 - Playwright builds with loopback test settings. A simulated Auth server verified invalid login, successful login, reload, logout and guest redirects. Rebuild with npm run build before using npm start outside tests. Do not deploy test output.
 - 0003 requires RLS and empty private buckets. Receipt reads require a unique path tied to the donor. Intake paths use the intake UUID followed by a slash and filename. Owners and assigned staff may read. Browser writes are closed. Server uploads, signed URL workflow and file validation remain open. All three migrations and both rollback suites passed with tests/postgres.sql simulating Auth and Storage tables. CI repeats these checks on disposable PostgreSQL. Never run that bootstrap against an existing project.
 - Phase 3 started with design-system.html, shared action links, service navigation, account controls and ten bilingual deep links. Fonts still use system fallbacks. Brand and content sign-off are pending.
+
+## Membership and public pages
+
+- Added bilingual About, Mission, Board, membership, registration and password recovery routes. Navigation includes a collapsible mobile menu. The board page offers direct contact until a verified roster is available. Mission, vision, values and the membership notice need CCTC review.
+- /inscription verifies a signup code and /mot-de-passe verifies a recovery code. The recovery session is isolated from browser cookies. Local templates under supabase/templates use the Supabase Token field. Before enabling either flow on a hosted instance, configure matching confirmation and recovery templates, email confirmation, delivery, throttling, OTP expiry and password rules. Test real delivery, expiry, replay and session revocation in staging. No hosted settings were changed.
+- /devenir-membre/adhesion requires an authenticated account. Migration 0004 requires confirmed email, name and consent. The first application records the name on the profile, creates one pending row for the Toronto calendar year and writes an audit event for membership-v1. Repeated requests preserve the original decision. Keep the notice version in sync with lib/auth/membership.ts. No fee, automatic approval or renewal is inferred. A review dashboard is outstanding.
+- All four migrations and three rollback suites passed with isolated PostgreSQL. Chromium used local Auth and REST simulations for registration, status, password recovery and login. Manual design review and real Supabase integration remain release gates.
 
 ## Priorities
 
 1. Finish Phase 2 in a disposable Supabase stack. Test actual Auth, session expiry, assigned and unrelated staff, privacy boundaries and all policies in CI. Add private intake and receipt buckets, signed access, audit coverage, consent records and retention procedures. Review Law 25 and Canadian privacy obligations with counsel. Configure CSP, monitoring and rate limits. No compliance sign-off yet.
 2. Validate the canonical domain (brief and plan differ), contact details, logo, licensed photos, typography and content. Complete design-system review, manual keyboard and screen reader checks, Lighthouse and cross-browser testing. Build reported 103 kB first-load JS. No measured LCP or CLS yet.
-3. Complete mission, vision, values, history, governance and verified board, service details, events, six original posts, FAQ, contact and assistance forms. Validate standalone programs/projects scope. Many legacy redirects still target absent pages or differ from planned language and retirement rules. Add sitemap, robots, structured data and feeds.
-4. Implement Stripe test checkout, verified idempotent webhooks, private receipts and donor portal before enabling payments. Then deliver registration, membership, volunteer workflows, booking, intake, newsletter confirmation and email. Server handlers must validate input, capacity and consent before writes.
+3. Validate mission, vision and values. Complete history, governance details and verified board, service details, events, six original posts, FAQ, contact and assistance forms. Validate standalone programs/projects scope. Many legacy redirects still target absent pages or differ from planned language and retirement rules. Add sitemap, robots, structured data and feeds.
+4. Implement Stripe test checkout, verified idempotent webhooks, private receipts and donor portal before enabling payments. Then deliver membership review, volunteer workflows, booking, intake, newsletter confirmation and email. Server handlers must validate input, capacity and consent before writes.
 5. Build Studio CMS, role-specific dashboards, partner and sponsor management and content migration. Confirm hosting and launch approvals before any deployment or DNS changes.

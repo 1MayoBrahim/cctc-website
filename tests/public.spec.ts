@@ -1,7 +1,19 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-for (const path of ["/", "/en", "/services", "/en/services", "/connexion", "/en/connexion"]) {
+for (const path of ["", "/en"].flatMap((prefix) =>
+  [
+    "",
+    "/services",
+    "/connexion",
+    "/inscription",
+    "/mot-de-passe",
+    "/devenir-membre",
+    "/qui-sommes-nous",
+    "/qui-sommes-nous/mission",
+    "/qui-sommes-nous/conseil-administration",
+  ].map((page) => prefix + page || "/"),
+)) {
   test(`@a11y ${path}`, async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
@@ -12,7 +24,7 @@ for (const path of ["/", "/en", "/services", "/en/services", "/connexion", "/en/
       path.startsWith("/en") ? "en-CA" : "fr-CA",
     );
     await expect(page.locator("h1")).toHaveCount(1);
-    if (path.endsWith("/connexion")) {
+    if (["/connexion", "/inscription", "/mot-de-passe"].some((route) => path.endsWith(route))) {
       await expect(page.locator("meta[name=robots]")).toHaveAttribute("content", /noindex/);
     } else
       expect(

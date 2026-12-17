@@ -1,0 +1,47 @@
+{
+  "navigation": "About CCTC",
+  "overview": {
+    "title": "About us",
+    "lead": "The Centre Communautaire Tchadien du Canada (CCTC) is a registered charity based in Laval, Quebec.",
+    "sections": [
+      {
+        "title": "A place to start",
+        "body": "Settling in Canada can mean looking for a school, figuring out your rights and finding work all at once. CCTC helps Chadian families identify useful local resources and decide where to start."
+      },
+      {
+        "title": "Connections across generations",
+        "body": "Cultural activities bring young people and older adults together to share knowledge, build friendships and keep Chadian traditions alive in Canada."
+      }
+    ]
+  },
+  "mission": {
+    "title": "Our mission",
+    "lead": "We support the Chadian community’s social, cultural and economic integration in Canada.",
+    "sections": [
+      {
+        "title": "Our vision",
+        "body": "We envision a thriving community where everyone can take part in local life and pass on their cultural heritage."
+      },
+      {
+        "title": "Our values in practice",
+        "body": "Solidarity starts with listening. Mutual support can mean pointing someone to a local service, helping a young person find academic support or sharing experiences across generations."
+      }
+    ]
+  },
+  "board": {
+    "title": "Board of directors",
+    "lead": "Do you have a question for the CCTC board of directors or a proposal you would like to share?",
+    "sections": [
+      {
+        "title": "Board members",
+        "body": "For the names and roles of current board members, contact the Centre by phone or email and ask for the latest list."
+      },
+      {
+        "title": "Writing to the board",
+        "body": "Include “For the attention of the board of directors” in your email subject. Briefly describe your question or proposal and say how you would like to be contacted."
+      }
+    ]
+  },
+  "write": "Email the Centre",
+  "subject": "For the attention of the board of directors"
+}

@@ -1,0 +1,47 @@
+{
+  "navigation": "À propos du CCTC",
+  "overview": {
+    "title": "Qui sommes-nous ?",
+    "lead": "Le Centre Communautaire Tchadien du Canada (CCTC) est un organisme de bienfaisance enregistré établi à Laval, au Québec.",
+    "sections": [
+      {
+        "title": "Un point de repère à l’arrivée",
+        "body": "Quand on s’installe au Canada, il faut souvent chercher une école, comprendre ses droits et trouver du travail en même temps. Le CCTC aide les familles tchadiennes à identifier les ressources utiles et à choisir par où commencer."
+      },
+      {
+        "title": "Des liens entre générations",
+        "body": "Pour les jeunes comme pour les aînés, les activités culturelles offrent des occasions de se rencontrer, de partager des savoirs et de faire vivre les traditions tchadiennes au Canada."
+      }
+    ]
+  },
+  "mission": {
+    "title": "Notre mission",
+    "lead": "Nous accompagnons la communauté tchadienne dans son intégration sociale, culturelle et économique au Canada.",
+    "sections": [
+      {
+        "title": "Notre vision",
+        "body": "Pour une intégration réussie et une communauté épanouie, où chacun peut participer à la vie locale et transmettre son héritage culturel."
+      },
+      {
+        "title": "Nos valeurs en pratique",
+        "body": "La solidarité commence par l’écoute. L’entraide peut prendre la forme d’une première orientation vers un service de proximité, d’un soutien dans un parcours scolaire ou d’un échange entre générations."
+      }
+    ]
+  },
+  "board": {
+    "title": "Conseil d’administration",
+    "lead": "Vous avez une question sur le conseil d’administration du CCTC ou souhaitez lui transmettre une proposition ?",
+    "sections": [
+      {
+        "title": "Composition du conseil",
+        "body": "Pour connaître les noms et les fonctions des membres actuels du conseil, demandez la liste à jour au Centre par téléphone ou par courriel."
+      },
+      {
+        "title": "Écrire au conseil",
+        "body": "Indiquez « À l’attention du conseil d’administration » dans l’objet du courriel. Résumez votre question ou votre proposition et précisez comment vous joindre."
+      }
+    ]
+  },
+  "write": "Écrire au Centre",
+  "subject": "À l’attention du conseil d’administration"
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "@/lib/i18n/navigation";
-import { Globe, Mail, Phone } from "lucide-react";
+import { Globe, Mail, Menu, Phone, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
 export function Header() {
@@ -12,43 +12,78 @@ export function Header() {
   const prefix = english ? "/en" : "";
   const alternate = english ? "fr" : "en";
 
+  const links = [
+    ["/qui-sommes-nous", t("nav.about")],
+    ["/services", t("nav.services")],
+    ["#contact", t("nav.contact")],
+    ["/compte", t("nav.account")],
+    ["/devenir-membre", t("nav.member")],
+  ] as const;
+  const navigation = (
+    <nav
+      aria-label={english ? "Main" : "Principale"}
+      className="flex flex-col gap-1 text-sm font-medium lg:flex-row lg:items-center lg:gap-5 xl:gap-8"
+    >
+      {links.map(([path, label]) => (
+        <a
+          key={path}
+          href={path.startsWith("#") ? path : prefix + path}
+          aria-current={pathname === path ? "page" : undefined}
+          onClick={(event) => event.currentTarget.closest("details")?.removeAttribute("open")}
+          className={
+            path === "/devenir-membre"
+              ? "rounded-full bg-ink-950 px-5 py-3 text-center text-paper-50 hover:bg-ember-700 aria-[current=page]:underline"
+              : "py-3 underline-offset-8 hover:underline aria-[current=page]:underline"
+          }
+        >
+          {label}
+        </a>
+      ))}
+    </nav>
+  );
+
   return (
-    <header className="border-b border-paper-200">
-      <div className="mx-auto flex max-w-xl flex-wrap items-center justify-between gap-x-5 gap-y-2 px-5 py-4 md:px-10 md:py-6">
+    <header className="relative border-b border-paper-200">
+      <div className="mx-auto flex max-w-xl flex-wrap items-center justify-between gap-x-2 gap-y-2 sm:gap-x-5 px-5 py-4 md:px-10 md:py-6">
         <a href={prefix || "/"} className="flex items-center gap-4 text-ink-950">
           <span className="font-display text-4xl font-bold tracking-tight">CCTC</span>
           <span className="sr-only max-w-48 border-l border-fog-500 text-sm leading-tight sm:not-sr-only sm:pl-4">
             {t("meta.siteName")}
           </span>
         </a>
-        <nav className="order-last flex w-full flex-wrap justify-between gap-x-3 text-sm font-medium lg:order-none lg:ml-auto lg:w-auto lg:gap-9 lg:pr-6">
-          <a
-            href={`${prefix}/services`}
-            aria-current={pathname === "/services" ? "page" : undefined}
-            className="py-2 underline-offset-8 hover:underline aria-[current=page]:underline"
-          >
-            {t("nav.services")}
-          </a>
-          <a href="#contact" className="py-2 underline-offset-8 hover:underline">
-            {t("nav.contact")}
-          </a>
-          <a
-            href={`${prefix}/compte`}
-            aria-current={pathname === "/compte" ? "page" : undefined}
-            className="py-2 underline-offset-8 hover:underline aria-[current=page]:underline"
-          >
-            {t("nav.account")}
-          </a>
-        </nav>
+        <div className="ml-auto hidden lg:block">{navigation}</div>
         <a
           href={(english ? "" : "/en") + (pathname === "/" && !english ? "" : pathname)}
           lang={alternate}
           hrefLang={alternate}
-          className="flex items-center gap-2 rounded-full border border-fog-500 px-4 py-2 text-sm hover:bg-paper-50"
+          className="ml-auto flex min-h-11 items-center gap-2 rounded-full border border-fog-500 px-3 py-2 lg:ml-0 text-sm hover:bg-paper-50"
         >
           <Globe size={16} aria-hidden="true" />
           {english ? "Français" : "English"}
         </a>
+        <details
+          className="group lg:hidden"
+          onBlur={(event) => {
+            if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+              event.currentTarget.open = false;
+            }
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "Escape" && event.currentTarget.open) {
+              event.currentTarget.open = false;
+              event.currentTarget.querySelector("summary")?.focus();
+            }
+          }}
+        >
+          <summary className="flex size-11 cursor-pointer list-none items-center justify-center rounded-full bg-ink-950 text-paper-50 [&::-webkit-details-marker]:hidden">
+            <span className="sr-only">Menu</span>
+            <Menu aria-hidden="true" className="group-open:hidden" />
+            <X aria-hidden="true" className="hidden group-open:block" />
+          </summary>
+          <div className="absolute inset-x-0 top-full z-20 border-y border-paper-200 bg-paper-50 px-5 py-4 shadow-lg md:px-10">
+            {navigation}
+          </div>
+        </details>
       </div>
     </header>
   );

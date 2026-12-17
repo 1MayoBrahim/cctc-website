@@ -8,7 +8,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations();
-  const href = locale === "en" ? "/en/services" : "/services";
+  const english = locale === "en";
+  const prefix = english ? "/en" : "";
+  const href = `${prefix}/services`;
   return (
     <>
       <article className="mx-auto grid max-w-xl items-center gap-12 px-5 py-14 md:px-10 lg:grid-cols-[1.25fr_1fr] lg:py-20">
@@ -37,6 +39,45 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <Community />
       </article>
       <ServiceIndex href={href} />
+      <section
+        aria-labelledby="membership-title"
+        className="mx-auto grid max-w-xl items-center gap-8 px-5 py-14 md:grid-cols-[1.3fr_1fr] md:px-10 lg:py-20"
+      >
+        <div>
+          <div aria-hidden="true" className="mb-6 flex h-1.5 w-24">
+            <span className="flex-1 bg-ink-950" />
+            <span className="flex-1 bg-saffron-500" />
+            <span className="flex-1 bg-ember-600" />
+          </div>
+          <h2 id="membership-title" className="text-balance text-4xl text-ink-950 sm:text-5xl">
+            {english ? "Join the CCTC community" : "Rejoignez la communauté du CCTC"}
+          </h2>
+          <p className="mt-5 max-w-[48ch] text-lg text-muted">
+            {english
+              ? "Explore our mission and learn how to become a member. Already have an account? Sign in to your account."
+              : "Découvrez notre mission et les démarches pour devenir membre. Vous avez déjà un compte ? Accédez à votre espace personnel."}
+          </p>
+        </div>
+        <div className="border-b border-fog-500">
+          {[
+            ["/qui-sommes-nous", t("nav.about")],
+            ["/devenir-membre", t("nav.member")],
+            ["/compte", t("nav.account")],
+          ].map(([path, label]) => (
+            <a
+              key={path}
+              href={prefix + path}
+              className="group flex items-center justify-between gap-4 border-t border-fog-500 py-5 text-lg font-medium text-ink-950 hover:text-ember-700"
+            >
+              <span className="underline-offset-4 group-hover:underline">{label}</span>
+              <ArrowUpRight
+                aria-hidden="true"
+                className="text-ember-700 transition-transform motion-safe:group-hover:translate-x-1"
+              />
+            </a>
+          ))}
+        </div>
+      </section>
     </>
   );
 }
