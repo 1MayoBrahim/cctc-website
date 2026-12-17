@@ -10,6 +10,30 @@ No deployment or database synchronization is part of this checklist. The linked 
 6. Keep STRIPE_TEST_MODE=false unless using isolated Stripe test credentials. A checkout test requires a verified account, the exact HTTPS preview origin without a trailing slash, a test secret key and a matching test webhook secret. Use only test cards. The endpoint /api/stripe/webhook expects checkout.session.completed. Confirm a repeated event creates one test payment. Check that other accounts cannot see the payment. Do not issue a tax receipt or copy a test payment into the donation ledger.
 7. Authorize hosting, any external test emails and provider configuration separately. No launch until review of the official domain, organizational assets, content, payment and receipt handling, privacy obligations, real integrations, backups and recovery.
 
+## Disposable authentication test
+
+Run from the repository root in PowerShell with Docker running on a private development machine. Reserve ports 58420 through 58429 and 3188. Use a fresh workspace and an unused project ID. Check that the local configuration uses Mailpit with external SMTP disabled. Copy only configuration, templates and migrations so the linked project stays separate.
+
+```powershell
+$dir = 'scratchpad/auth-review/supabase'
+New-Item -ItemType Directory -Path $dir -ErrorAction Stop | Out-Null
+Copy-Item supabase/migrations,supabase/templates -Destination $dir -Recurse
+node -e "const fs=require('fs');fs.writeFileSync('scratchpad/auth-review/supabase/config.jsonc',fs.readFileSync('supabase/config.jsonc','utf8').replace('cctc','cctc-auth-review').replaceAll('5432','5842'))"
+$cli = 'node_modules/.bin/supabase.cmd'
+& $cli --workdir scratchpad/auth-review start -x studio,postgres-meta,edge-runtime,realtime,vector,logflare,imgproxy,storage-api
+if ($LASTEXITCODE -ne 0) { throw 'Local stack failed to start' }
+$env:CCTC_LOCAL_ANON_KEY = ((& $cli --workdir scratchpad/auth-review status -o env | Select-String '^ANON_KEY=').Line -split '"')[1]
+node_modules/.bin/playwright.cmd test -c integration/playwright.config.ts
+```
+
+The test reads confirmation and recovery codes from local Mailpit, submits a synthetic application and checks invalid codes, password replacement, session persistence and sign-out. Keep CLI output private. After testing, confirm the copied project ID is cctc-auth-review before discarding its synthetic records. Rebuild to restore normal local settings.
+
+```powershell
+node_modules/.bin/supabase.cmd --workdir scratchpad/auth-review stop --no-backup
+Remove-Item Env:CCTC_LOCAL_ANON_KEY
+npm.cmd run build
+```
+
 ## Media library
 
 Use the preview origin for NEXT_PUBLIC_SITE_URL. Apply 0016 after 0015 in the disposable environment. Confirm the server-only service key can access the private studio-media bucket. Verify host request limits support 5 MiB plus multipart overhead. Test with a synthetic image and confirm the original filename and location metadata are absent. Check private visibility as a guest and staff member, publish, select the image in each language, then withdraw it and check both public pages again. Review access logs and orphaned objects after failed writes. Withdrawal cannot recall downloaded copies. Keep the existing logo and homepage photo independent of the media workflow.
