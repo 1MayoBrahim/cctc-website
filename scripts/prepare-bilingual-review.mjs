@@ -12,6 +12,15 @@ const quote = (value) => `'${value.replaceAll("'", "''")}'`;
 const unique = new Set();
 const values = [];
 const cards = rows.map(({ topic, source, originalPublishedAt, review, fr, en }, index) => {
+  const category = {
+    "Premiers pas": "integration",
+    Amina: "integration",
+    Festival: "culture",
+    École: "education",
+    Fatimé: "entrepreneuriat",
+    Bénévolat: "benevolat",
+  }[topic];
+  assert.ok(category);
   const old = archive.find((x) => x.source === source);
   assert.ok(old && old.draft.slug === fr.slug && old.originalPublishedAt === originalPublishedAt);
   const columns = [fr, en]
@@ -23,7 +32,7 @@ const cards = rows.map(({ topic, source, originalPublishedAt, review, fr, en }, 
       assert.ok(post.excerpt && post.body_mdx && !unique.has(post.slug));
       unique.add(post.slug);
       values.push(
-        `(${[post.slug, post.locale, post.title, post.excerpt, post.body_mdx, "draft"].map(quote).join(", ")})`,
+        `(${[post.slug, post.locale, post.title, post.excerpt, post.body_mdx, "draft"].map(quote).join(", ")}, (select id from public.post_categories where slug=${quote(category)}))`,
       );
       return `<article lang="${post.locale}"><b>${i ? "English" : "Français"}</b><h2>${esc(post.title)}</h2><p class="lead">${esc(post.excerpt)}</p>${post.body_mdx
         .split("\n\n")
@@ -49,7 +58,7 @@ writeFileSync(
     "-- Isolated staging only. Import this set instead of the original drafts.",
     "begin;",
     "set local standard_conforming_strings = on;",
-    "insert into public.posts (slug,locale,title,excerpt,body_mdx,status) values",
+    "insert into public.posts (slug,locale,title,excerpt,body_mdx,status,category_id) values",
     values.join(",\n"),
     "on conflict (locale,slug) do nothing returning slug,locale,status;",
     "commit;",

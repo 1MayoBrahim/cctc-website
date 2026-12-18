@@ -1,8 +1,9 @@
-import { type Collection, type Entry, pageSize, readEditorial } from "@/lib/editorial";
+import { type Collection, type Entry, pageSize, readEditorial, topics } from "@/lib/editorial";
 import { ArrowLeft, ArrowUpRight, MapPin } from "lucide-react";
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { BlogGrid, BlogStory, TopicNav, listing } from "./blog";
 
 const messages = {
   fr: {
@@ -42,7 +43,7 @@ const messages = {
 };
 export type EditorialProps = {
   params: Promise<{ locale: string; slug?: string }>;
-  searchParams: Promise<{ page?: string | string[] }>;
+  searchParams: Promise<{ page?: string | string[]; category?: string | string[] }>;
 };
 async function context({ params, searchParams }: EditorialProps, collection: Collection) {
   const { locale, slug } = await params;
@@ -52,21 +53,32 @@ async function context({ params, searchParams }: EditorialProps, collection: Col
   const page = Number(rawPage ?? 1);
   const copy = locale === "en" ? messages.en : messages.fr;
   const base = `${locale === "en" ? "/en" : ""}/${collection}`;
-  const entries = await readEditorial(collection, locale, slug, page);
+  const filter = collection === "blog" && !slug ? (await searchParams).category : undefined;
+  const categories = collection === "blog" && !slug ? await topics() : [];
+  const active = categories?.find((c) => c.slug === filter);
+  if (filter !== undefined && categories && !active) notFound();
+  const entries =
+    filter !== undefined && !categories
+      ? null
+      : await readEditorial(collection, locale, slug, page, active?.id);
   if (entries && !entries.length && (slug || page > 1)) notFound();
-  return { locale, slug, page, copy, base, entries, section: copy[collection] };
+  return { categories, active, locale, slug, page, copy, base, entries, section: copy[collection] };
 }
 
 export async function editorialMetadata(
   props: EditorialProps,
   collection: Collection,
 ): Promise<Metadata> {
-  const { slug, page, base, entries, section } = await context(props, collection);
+  const { active, slug, page, base, entries, section } = await context(props, collection);
   const entry = slug ? entries?.[0] : undefined;
-  const suffix = slug ? `/${encodeURIComponent(slug)}` : page > 1 ? `?page=${page}` : "";
+  const suffix = slug ? `/${encodeURIComponent(slug)}` : listing("", page, active?.slug);
   const path = `/${collection}${suffix}`;
   return {
-    title: entry?.title ?? section.title,
+    title:
+      entry?.title ??
+      (active
+        ? `${base.startsWith("/en/") ? active.name_en || active.name_fr : active.name_fr} · ${section.title}`
+        : section.title),
     description: entry?.summary?.slice(0, 180) || section.lead,
     robots: entries ? undefined : { index: false },
     alternates: {
@@ -111,9 +123,14 @@ export async function Editorial({
   collection,
   ...props
 }: EditorialProps & { collection: Collection }) {
-  const { locale, slug, page, copy, base, entries, section } = await context(props, collection);
+  const { categories, active, locale, slug, page, copy, base, entries, section } = await context(
+    props,
+    collection,
+  );
   setRequestLocale(locale);
   const entry = slug ? entries?.[0] : undefined;
+  if (collection === "blog" && entry)
+    return <BlogStory entry={entry} base={base} en={locale === "en"} />;
   return (
     <article className="mx-auto [overflow-wrap:anywhere] max-w-xl px-5 py-14 md:px-10 lg:py-20">
       {slug && (
@@ -146,6 +163,9 @@ export async function Editorial({
               : "Télécharger le calendrier"}
         </a>
       )}
+      {collection === "blog" && !slug && categories?.length ? (
+        <TopicNav base={base} topics={categories} active={active} en={locale === "en"} />
+      ) : null}
       {entry ? (
         <div className="mt-9 max-w-prose border-t border-saffron-500 pt-6">
           <Dateline entry={entry} locale={locale} />
@@ -180,40 +200,52 @@ export async function Editorial({
         </div>
       ) : entries?.length ? (
         <>
-          <ul className="mt-12">
-            {entries.slice(0, pageSize).map((item) => (
-              <li key={item.slug} className="border-t border-paper-200">
-                <a href={`${base}/${encodeURIComponent(item.slug)}`} className="group block py-8">
-                  <Dateline entry={item} locale={locale} />
-                  <h2
-                    lang={item.titleLang}
-                    className="mt-4 flex items-center justify-between gap-5 text-3xl text-ink-950 group-hover:text-ember-700 sm:text-4xl"
-                  >
-                    {item.title}
-                    <ArrowUpRight size={24} className="shrink-0" aria-hidden="true" />
-                  </h2>
-                  {item.summary && (
-                    <p
-                      lang={item.summaryLang}
-                      className="mt-3 line-clamp-2 max-w-prose text-lg text-muted"
+          {collection === "blog" ? (
+            <BlogGrid entries={entries.slice(0, pageSize)} base={base} en={locale === "en"} />
+          ) : (
+            <ul className="mt-12">
+              {entries.slice(0, pageSize).map((item) => (
+                <li key={item.slug} className="border-t border-paper-200">
+                  <a href={`${base}/${encodeURIComponent(item.slug)}`} className="group block py-8">
+                    <Dateline entry={item} locale={locale} />
+                    <h2
+                      lang={item.titleLang}
+                      className="mt-4 flex items-center justify-between gap-5 text-3xl text-ink-950 group-hover:text-ember-700 sm:text-4xl"
                     >
-                      {item.summary}
-                    </p>
-                  )}
-                </a>
-              </li>
-            ))}
-          </ul>
+                      {item.title}
+                      <ArrowUpRight size={24} className="shrink-0" aria-hidden="true" />
+                    </h2>
+                    {item.summary && (
+                      <p
+                        lang={item.summaryLang}
+                        className="mt-3 line-clamp-2 max-w-prose text-lg text-muted"
+                      >
+                        {item.summary}
+                      </p>
+                    )}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
           <div className="mt-6 flex flex-wrap gap-8 underline underline-offset-4">
-            {page > 1 && (
-              <a href={page === 2 ? base : `${base}?page=${page - 1}`}>{copy.previous}</a>
+            {page > 1 && <a href={listing(base, page - 1, active?.slug)}>{copy.previous}</a>}
+            {entries.length > pageSize && (
+              <a href={listing(base, page + 1, active?.slug)}>{copy.next}</a>
             )}
-            {entries.length > pageSize && <a href={`${base}?page=${page + 1}`}>{copy.next}</a>}
           </div>
         </>
       ) : (
         <div className="mt-10 border-l-4 border-saffron-500 bg-paper-50 p-7">
-          <p className="text-lg">{entries === null ? copy.unavailable : section.empty}</p>
+          <p className="text-lg">
+            {entries === null
+              ? copy.unavailable
+              : active
+                ? locale === "en"
+                  ? "No articles in this category yet."
+                  : "Aucun article dans cette catégorie pour le moment."
+                : section.empty}
+          </p>
           <a
             href="#contact"
             className="mt-4 inline-block py-2 font-medium text-ember-700 underline underline-offset-4"

@@ -17,7 +17,7 @@ Only three Supabase dependencies were installed. Lint, typecheck, unit, E2E, axe
 
 ## Local validation
 
-Biome lint and check, TypeScript, 80 Vitest cases, five offline staging checks, production build and 60 Chromium tests passed. See the [launch review](docs/launch-review.md) for redirect mappings, performance and release gates. Seventeen public routes in both locales were checked for language, canonical URL, keyboard skip navigation, browser exceptions, horizontal overflow and axe WCAG A/AA rules at 360, 768 and 1280 px. Use localhost for the local Next server. A test bound to 127.0.0.1 redirected repeatedly during locale rewrites. Verify host handling in preview.
+Biome lint and check, TypeScript, 81 Vitest cases, five offline staging checks, production build and 60 Chromium tests passed. See the [launch review](docs/launch-review.md) for redirect mappings, performance and release gates. Seventeen public routes in both locales were checked for language, canonical URL, keyboard skip navigation, browser exceptions, horizontal overflow and axe WCAG A/AA rules at 360, 768 and 1280 px. Use localhost for the local Next server. A test bound to 127.0.0.1 redirected repeatedly during locale rewrites. Verify host handling in preview.
 
 ## Database and release risks
 
@@ -78,6 +78,10 @@ Both migrations and supabase/tests/access.sql passed on isolated PostgreSQL 15 w
 ## Responsive review and staging
 
 The bilingual Chromium tour covers 25 routes with synthetic data. Set CCTC_CAPTURE=1 during the browser suite to save 390 and 1280 px screenshots under scratchpad/review. Verify screen reader behavior, real devices and performance on the isolated preview. Staging still needs a preview origin and dedicated Supabase settings. Follow [the staging checklist](docs/staging.md) before deployment.
+
+## Bilingual news
+
+Migration 0023 connects articles to published Studio images and seeds five categories. The bilingual directory features the most recent story, supports category filters and displays artwork when no public image is selected. The offline review uses private local drafts. See [staging](docs/staging.md#blog-categories-and-images) before deployment.
 
 ## Priorities
 

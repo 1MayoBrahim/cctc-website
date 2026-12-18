@@ -2,8 +2,8 @@
 import { reviewer } from "@/components/studio-access";
 export async function listImages(page: number) {
   if (!Number.isInteger(page) || page < 0 || page > 99999) return null;
-  const { admin, client } = await reviewer();
-  if (!admin) return null;
+  const { client } = await reviewer();
+
   const { data, error } = await client
     .from("studio_media")
     .select("id,title,folder,alt_fr,alt_en")

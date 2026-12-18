@@ -38,6 +38,7 @@ const optional = (limit: number) =>
     .trim()
     .max(limit)
     .transform((value) => value || null);
+const reference = z.union([z.string().uuid(), z.literal("").transform(() => null)]).optional();
 const shared = z.object({
   slug: z
     .string()
@@ -55,6 +56,8 @@ export const submission = z
       title,
       excerpt: optional(500),
       body_mdx: optional(60000),
+      category_id: reference,
+      featured_image_id: reference,
     }),
     shared.extend({
       kind: z.literal("events"),

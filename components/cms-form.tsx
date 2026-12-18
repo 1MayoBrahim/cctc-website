@@ -2,7 +2,9 @@
 
 import { save } from "@/app/[locale]/studio/contenu/actions";
 import { type Collection, type SaveError, wallClock } from "@/lib/cms";
+import type { Topic } from "@/lib/editorial";
 import { useState, useTransition } from "react";
+import { MediaPicker } from "./media-picker";
 
 export type Editing = {
   id: string;
@@ -11,6 +13,8 @@ export type Editing = {
   slug: string;
   locale?: string;
   title?: string;
+  category_id?: string | null;
+  featured_image_id?: string | null;
   excerpt?: string | null;
   body_mdx?: string | null;
   title_fr?: string;
@@ -29,8 +33,11 @@ export function CmsForm({
   locale,
   kind,
   row,
-}: { locale: string; kind: Collection; row: Editing | null }) {
+  categories,
+}: { locale: string; kind: Collection; row: Editing | null; categories: Topic[] | null }) {
   const en = locale === "en";
+  const [language, setLanguage] = useState(row?.locale ?? locale);
+  const [photo, setPhoto] = useState(row?.featured_image_id ?? "");
   const [error, setError] = useState<SaveError | null>(null);
   const [pending, start] = useTransition();
   const errors: Record<SaveError, string> = en
@@ -210,7 +217,12 @@ export function CmsForm({
         <>
           <label className="block">
             {en ? "Article language" : "Langue de l’article"}
-            <select className={field} name="locale" defaultValue={row?.locale ?? locale}>
+            <select
+              className={field}
+              name="locale"
+              value={language}
+              onChange={(e) => setLanguage(e.target.value)}
+            >
               <option value="fr">Français</option>
               <option value="en">English</option>
             </select>
@@ -225,6 +237,36 @@ export function CmsForm({
               defaultValue={row?.title}
             />
           </label>
+          {categories?.length ? (
+            <label className="block">
+              {en ? "Category" : "Catégorie"}
+              <select className={field} name="category_id" defaultValue={row?.category_id ?? ""}>
+                <option value="">{en ? "Uncategorized" : "Sans catégorie"}</option>
+                {categories.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {en ? c.name_en || c.name_fr : c.name_fr}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ) : null}
+          <fieldset className="space-y-3">
+            <legend className="font-medium">{en ? "Featured image" : "Image à la une"}</legend>
+            <input type="hidden" name="featured_image_id" value={photo} />
+            {photo && (
+              <div className="flex flex-wrap items-center gap-4">
+                <img
+                  src={`/api/media/${photo}.webp`}
+                  className="w-44 rounded-lg"
+                  alt={en ? "Selected image" : "Image sélectionnée"}
+                />
+                <button className="underline py-3" type="button" onClick={() => setPhoto("")}>
+                  {en ? "Remove image" : "Retirer l’image"}
+                </button>
+              </div>
+            )}
+            <MediaPicker en={en} locale={language} choose={(_src, _alt, id) => setPhoto(id)} />
+          </fieldset>
           <label className="block">
             {en ? "Summary (optional)" : "Résumé (facultatif)"}
             <textarea

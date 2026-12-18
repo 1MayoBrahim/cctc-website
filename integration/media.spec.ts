@@ -96,6 +96,25 @@ test("admin publishes a page with private storage and withdraws the image", asyn
       const src = await image.getAttribute("src");
       if (!src) throw Error("Missing image source");
       expect((await request.get(src)).status()).toBe(200);
+      await reviewer.goto("/en/studio/contenu?kind=posts&edit=new");
+      await reviewer.locator("[name=slug]").fill(slug);
+      await reviewer.locator("[name=title]").fill("Our cultural bulletin");
+      await reviewer
+        .locator("[name=category_id]")
+        .selectOption({ label: "Culture" }, { timeout: 5000 });
+      await reviewer.getByRole("button", { name: "Choose from library" }).click();
+      await reviewer.getByRole("button", { name: new RegExp(title) }).click({ timeout: 5000 });
+      await reviewer.locator("[name=body_mdx]").fill("First paragraph.\n\nSecond paragraph.");
+      await reviewer.getByRole("button", { name: "Publish now" }).click();
+      await expect(reviewer).toHaveURL(/saved=1/);
+      const blog = await browser.newPage();
+      await blog.goto("/en/blog?category=education");
+      await expect(blog.getByText("Our cultural bulletin")).toHaveCount(0);
+      await blog.getByRole("link", { name: "Culture", exact: true }).click({ timeout: 5000 });
+      await expect(blog.getByAltText(alt)).toBeVisible();
+      await blog.getByRole("heading", { name: "Our cultural bulletin" }).click();
+      await expect(blog.getByText("Second paragraph.", { exact: true })).toBeVisible();
+      await expect(blog.getByAltText(alt)).toBeVisible();
       await page.goto("/en/studio/medias");
       const item = page.locator("li").filter({ hasText: title });
       await item.locator("summary").click();
@@ -104,6 +123,10 @@ test("admin publishes a page with private storage and withdraws the image", asyn
       await expect(page).toHaveURL(/saved=1/);
       expect((await request.get(src)).status()).toBe(404);
       expect((await reviewer.request.get(src)).status()).toBe(404);
+      await blog.reload();
+      await expect(blog.getByAltText(alt)).toHaveCount(0);
+      await expect(blog.getByText("Second paragraph.", { exact: true })).toBeVisible();
+      await blog.close();
       await guest.reload();
       await expect(guest.getByRole("heading", { name: "Photo page" })).toBeVisible();
       await expect(image).toHaveCount(0);

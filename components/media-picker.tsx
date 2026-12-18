@@ -7,7 +7,7 @@ export function MediaPicker({
   en,
   locale,
   choose,
-}: { en: boolean; locale: string; choose: (src: string, alt: string) => void }) {
+}: { en: boolean; locale: string; choose: (src: string, alt: string, id: string) => void }) {
   const [open, setOpen] = useState(false);
   const [page, setPage] = useState(0);
   const [data, setData] = useState<Results>(null);
@@ -64,7 +64,7 @@ export function MediaPicker({
                     className="min-w-0 rounded-lg border border-paper-200 bg-white p-2 text-left text-sm hover:border-ember-700 [overflow-wrap:anywhere]"
                     key={item.id}
                     onClick={() => {
-                      choose(src, locale === "en" ? item.alt_en : item.alt_fr);
+                      choose(src, locale === "en" ? item.alt_en : item.alt_fr, item.id);
                       setOpen(false);
                     }}
                   >

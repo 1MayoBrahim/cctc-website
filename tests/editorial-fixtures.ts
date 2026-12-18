@@ -29,6 +29,12 @@ export function serveEditorial(req: IncomingMessage, res: ServerResponse) {
         location: { name: "Bibliothèque", city: "Laval" },
       }
     : {
+        post_categories: {
+          id: "10000000-0000-4000-8000-000000000001",
+          slug: "culture",
+          name_fr: "Culture",
+          name_en: "Culture",
+        },
         slug: "bulletin",
         published_at,
         title: locale === "eq.en" ? "Community update" : "Nouvelles du Centre",

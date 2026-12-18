@@ -18,7 +18,29 @@ const event = common.extend({
   ends_at: date,
   location: z.unknown(),
 });
+const topic = z.object({
+  id: z.string().uuid(),
+  slug: common.shape.slug,
+  name_fr: z.string(),
+  name_en: z.string().nullable(),
+});
+export type Topic = z.infer<typeof topic>;
+export const topics = cache(async () => {
+  const db = await createClient();
+  const { data } = await db.from("post_categories").select("id,slug,name_fr,name_en").order("slug");
+  const parsed = topic.array().safeParse(data);
+  return parsed.success ? parsed.data : null;
+});
 const post = common.extend({
+  post_categories: topic.nullish(),
+  studio_media: z
+    .object({
+      id: z.string().uuid(),
+      published: z.boolean(),
+      alt_en: z.string(),
+      alt_fr: z.string(),
+    })
+    .nullish(),
   title: z.string(),
   excerpt: z.string().nullable(),
   body_mdx: z.string().nullish(),
@@ -33,7 +55,13 @@ function venue(location: unknown) {
 
 export const pageSize = 12;
 export const readEditorial = cache(
-  async (collection: Collection, locale: string, slug: string | undefined, page: number) => {
+  async (
+    collection: Collection,
+    locale: string,
+    slug: string | undefined,
+    page: number,
+    categoryId?: string,
+  ) => {
     if (slug !== undefined && !common.shape.slug.safeParse(slug).success) return [];
     const db = await createClient();
     const now = new Date().toISOString();
@@ -62,6 +90,8 @@ export const readEditorial = cache(
           summary: english && item.description_en ? item.description_en : item.description_fr,
           summaryLang: english && item.description_en ? "en" : "fr",
           body: null,
+          category: null,
+          image: null,
           date: item.starts_at,
           end: item.ends_at,
           place: venue(item.location),
@@ -70,10 +100,13 @@ export const readEditorial = cache(
     }
     let query = db
       .from("posts")
-      .select(slug ? "slug,published_at,title,excerpt,body_mdx" : "slug,published_at,title,excerpt")
+      .select(
+        `slug,published_at,title,excerpt,post_categories(id,slug,name_fr,name_en),studio_media(id,published,alt_en,alt_fr)${slug ? ",body_mdx" : ""}`,
+      )
       .eq("locale", locale)
       .eq("status", "published")
       .lte("published_at", now);
+    if (categoryId) query = query.eq("category_id", categoryId);
     if (slug) query = query.eq("slug", slug);
     const { data, error } = await query
       .order("published_at", { ascending: false })
@@ -88,6 +121,13 @@ export const readEditorial = cache(
       summary: item.excerpt,
       summaryLang: locale,
       body: item.body_mdx,
+      category: item.post_categories,
+      image: item.studio_media?.published
+        ? {
+            src: `/api/media/${item.studio_media.id}.webp`,
+            alt: locale === "en" ? item.studio_media.alt_en : item.studio_media.alt_fr,
+          }
+        : null,
       date: item.published_at,
       end: null,
       place: null,

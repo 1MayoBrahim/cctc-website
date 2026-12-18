@@ -49,6 +49,19 @@ const auth = createServer(async (req, res) => {
   res.setHeader("Content-Type", "application/json");
 
   const { pathname: path, searchParams } = new URL(req.url ?? "/", "http://localhost");
+  if (path === "/rest/v1/post_categories") {
+    res.end(
+      JSON.stringify([
+        {
+          id: "10000000-0000-4000-8000-000000000001",
+          slug: "culture",
+          name_fr: "Culture",
+          name_en: "Culture",
+        },
+      ]),
+    );
+    return;
+  }
   if (path === "/rest/v1/homepage") {
     const locale = searchParams.get("locale")?.replace(/^eq\./, "");
     const current = locale ? homepages.get(locale) : undefined;

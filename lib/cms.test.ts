@@ -58,3 +58,12 @@ it("rejects non-positive durations and normalizes optional fields", () => {
   });
   expect(submission.safeParse({ ...event, ends_at: event.starts_at }).success).toBe(false);
 });
+
+it("validates optional article category and featured image references", () => {
+  expect(submission.parse({ ...post, category_id: "", featured_image_id: "" })).toMatchObject({
+    category_id: null,
+    featured_image_id: null,
+  });
+  for (const field of ["category_id", "featured_image_id"])
+    expect(submission.safeParse({ ...post, [field]: "invalid" }).success).toBe(false);
+});

@@ -1,6 +1,7 @@
 import { CmsForm, type Editing } from "@/components/cms-form";
 import { collection } from "@/lib/cms";
 import { editor } from "@/lib/cms-server";
+import { topics } from "@/lib/editorial";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 
@@ -69,7 +70,7 @@ export default async function Content({ params, searchParams }: Props) {
         .select(
           events
             ? "id,updated_at,status,slug,title_fr,title_en,description_fr,description_en,capacity,location,starts_at,ends_at"
-            : "id,updated_at,status,slug,title,locale,excerpt,body_mdx",
+            : "id,updated_at,status,slug,title,locale,excerpt,body_mdx,category_id,featured_image_id",
         )
         .eq("id", edit)
         .maybeSingle();
@@ -90,7 +91,13 @@ export default async function Content({ params, searchParams }: Props) {
             {labels[row.status as "published" | "draft" | "archived"]}
           </p>
         )}
-        <CmsForm key={edit} locale={locale} kind={kind} row={row} />
+        <CmsForm
+          categories={events ? null : await topics()}
+          key={edit}
+          locale={locale}
+          kind={kind}
+          row={row}
+        />
       </article>
     );
   }
