@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  ArrowUpRight,
   Blocks as BlocksIcon,
   CalendarDays,
   ChevronDown,
@@ -48,7 +49,7 @@ export function StudioNavigation({ admin, en }: { admin: boolean; en: boolean })
         }
       }}
       aria-label="Studio"
-      className="bg-ink-950 text-paper-50 [--color-ring:var(--color-saffron-500)]"
+      className="bg-ink-950 xl:min-h-screen text-paper-50 [--color-ring:var(--color-saffron-500)]"
     >
       <button
         type="button"
@@ -56,7 +57,7 @@ export function StudioNavigation({ admin, en }: { admin: boolean; en: boolean })
         aria-controls="studio-links"
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-        className="flex w-full items-center gap-3 px-5 py-4 text-left text-sm md:hidden"
+        className="flex w-full items-center gap-3 px-5 py-4 text-left text-sm xl:hidden"
       >
         <span className="font-semibold text-saffron-500">Studio</span>
         <span className="border-l border-white/40 pl-3">{active?.[1]}</span>
@@ -66,26 +67,39 @@ export function StudioNavigation({ admin, en }: { admin: boolean; en: boolean })
           className={open ? "ml-auto rotate-180" : "ml-auto"}
         />
       </button>
-      <div
-        id="studio-links"
-        className={`mx-auto max-w-xl grid-cols-2 gap-1 px-5 pb-4 text-sm font-medium sm:grid-cols-3 md:grid md:px-10 md:pt-4 lg:flex lg:flex-wrap ${open ? "grid" : "hidden"}`}
-      >
-        {items.map(([part, label, Icon, adminOnly]) => {
-          if (adminOnly && !admin) return null;
-          const path = `/studio${part}`;
-          return (
-            <a
-              key={part}
-              onClick={() => setOpen(false)}
-              href={en ? `/en${path}` : path}
-              aria-current={current === path ? "page" : undefined}
-              className="flex items-center gap-2 rounded-md px-2 py-3 hover:underline aria-[current=page]:bg-paper-50 aria-[current=page]:text-ink-950 md:px-3"
-            >
-              <Icon aria-hidden="true" className="shrink-0" size={16} />
-              {label}
-            </a>
-          );
-        })}
+      <div className="xl:sticky xl:top-0 xl:max-h-dvh xl:overflow-y-auto">
+        <div className="hidden items-center gap-3 px-6 py-7 xl:flex">
+          <span aria-hidden="true" className="h-6 w-1 rounded-full bg-saffron-500" />
+          <span className="text-xl font-semibold">CCTC Studio</span>
+        </div>
+        <div
+          id="studio-links"
+          className={`gap-1 px-4 pb-5 text-sm font-medium sm:grid-cols-2 md:grid-cols-3 xl:grid xl:grid-cols-1 ${open ? "grid" : "hidden"}`}
+        >
+          {items.map(([part, label, Icon, adminOnly]) => {
+            if (adminOnly && !admin) return null;
+            const path = `/studio${part}`;
+            return (
+              <a
+                key={part}
+                onClick={() => setOpen(false)}
+                href={en ? `/en${path}` : path}
+                aria-current={current === path ? "page" : undefined}
+                className="flex items-center gap-3 rounded-lg px-3 py-3 hover:bg-white/10 aria-[current=page]:bg-paper-50 aria-[current=page]:text-ink-950"
+              >
+                <Icon aria-hidden="true" className="shrink-0" size={18} />
+                {label}
+              </a>
+            );
+          })}
+          <a
+            className="mt-4 flex items-center gap-3 border-t border-white/20 px-3 py-4 text-saffron-500 hover:underline sm:col-span-full"
+            href={en ? "/en" : "/"}
+          >
+            <ArrowUpRight aria-hidden="true" size={18} />
+            {en ? "View website" : "Voir le site"}
+          </a>
+        </div>
       </div>
     </nav>
   );

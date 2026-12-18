@@ -1318,6 +1318,21 @@ test("responsive site review", async ({ page }) => {
     await page.keyboard.press("Escape");
     await expect(menu).toBeFocused();
     await expect(page.locator("#studio-links")).toBeHidden();
+    await page.setViewportSize({ width: 1280, height: 850 });
+    for (const prefix of ["", "/en"]) {
+      await page.goto(`${prefix}/studio`);
+      await expect(menu).toBeHidden();
+      await expect(page.locator('#studio-links [aria-current="page"]')).toHaveAttribute(
+        "href",
+        `${prefix}/studio`,
+      );
+      for (const kind of ["posts", "events"]) {
+        const url = `${prefix}/studio/contenu?kind=${kind}&edit=new`;
+        await page.locator(`a[href="${url}"]`).click();
+        await expect(page.locator("[name=slug]")).toBeVisible();
+        await page.goto(`${prefix}/studio`);
+      }
+    }
     const routes = [
       "/",
       "/services",

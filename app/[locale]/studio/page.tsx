@@ -4,7 +4,7 @@ import { StudioSummary, studioSummary } from "@/components/studio-summary";
 import { membership } from "@/lib/auth/membership";
 import { decision, periods, skills, volunteerCopy } from "@/lib/auth/reviews";
 import { queueTotal } from "@/lib/dashboard";
-import { ArrowUpRight, Inbox, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, CalendarPlus, FilePlus, Inbox, ShieldCheck } from "lucide-react";
 import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
 
@@ -217,6 +217,25 @@ export default async function Studio({ params, searchParams }: Props) {
             {admin ? (en ? "Administrator" : "Administration") : en ? "Staff" : "Équipe"}
           </span>
         </div>
+        <nav
+          aria-label={en ? "Quick actions" : "Actions rapides"}
+          className="flex flex-wrap gap-3 text-sm font-semibold"
+        >
+          <a
+            className="inline-flex items-center gap-2 rounded-full bg-ink-950 px-5 py-3 text-paper-50 hover:underline"
+            href={`${membership(locale).prefix}/studio/contenu?kind=posts&edit=new`}
+          >
+            <FilePlus size={17} aria-hidden="true" />
+            {en ? "New article" : "Nouvel article"}
+          </a>
+          <a
+            className="inline-flex items-center gap-2 rounded-full border border-ink-950 px-5 py-3 hover:underline"
+            href={`${membership(locale).prefix}/studio/contenu?kind=events&edit=new`}
+          >
+            <CalendarPlus size={17} aria-hidden="true" />
+            {en ? "New event" : "Nouvel événement"}
+          </a>
+        </nav>
         <div
           className={
             admin ? "grid gap-4 sm:grid-cols-2 lg:grid-cols-3" : "grid gap-4 sm:grid-cols-2"
