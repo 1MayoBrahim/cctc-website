@@ -36,3 +36,11 @@ The [old homepage](https://cctc-td.ca/) displayed these 2027 dates under unrelat
 Run node scripts/prepare-legacy-posts.mjs from the repository root with the local UTF-8 source snapshots in scratchpad. The importer reads source-feed.txt, source-post-sitemap.xml.txt and source-{slug}.txt for each article. It stops on a missing match or unexpected additional prose. Regeneration replaces the generated review files. Keep editorial changes separately. No connection to a database is made by this script.
 
 The draft SQL was tested twice in a disposable PostgreSQL container with all 22 migrations. All six titles, slugs and bodies matched the source records. The second pass preserved a manual edit, added no duplicates and left the event table empty.
+
+## Bilingual editorial drafts
+
+Open scratchpad/bilingual-review/index.html to compare the six expanded French drafts and English translations. Expand each original for comparison. The 2023 dates apply only to the source material. Exercises and scenarios are editorial suggestions. They are not attributed to the people in the articles. Verify consent for Amina and Fatimé, current services and programme availability before publication. No event dates have been added.
+
+The bilingual package is an alternative to the original SQL import. Both sets use the same French slugs. Use only one package on a clean authorized staging database. When a locale and slug already exist, the SQL skips that row. If the originals are already staged, review differences manually before editing French records in Studio. Compare the returned rows with the twelve expected drafts. The script does not publish, update or remove existing records.
+
+Keep the private review directory outside the deployed app. Edit the fr and en fields in scratchpad/bilingual-review/posts.json. With the original scratchpad/legacy-review/posts.json present, run node scripts/prepare-bilingual-review.mjs under Node 24 to validate Studio fields and rebuild the bilingual preview and draft SQL. The original review files remain unchanged.
