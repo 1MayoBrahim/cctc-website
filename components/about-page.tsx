@@ -4,6 +4,7 @@ import fr from "@/messages/about-fr.json";
 import { ArrowUpRight, Mail } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { BoardRoster } from "./board-roster";
 import { Community } from "./community";
 
 const paths = {
@@ -62,6 +63,7 @@ export async function AboutPage({ params, topic }: AboutProps & { topic: Topic }
         </div>
         {topic === "overview" && <Community />}
       </div>
+      {topic === "board" && <BoardRoster locale={locale} />}
       <div className="my-12 grid gap-10 md:grid-cols-2 md:gap-14">
         {page.sections.map(({ title, body }) => (
           <section key={title} className="border-t-2 border-saffron-500 pt-6">

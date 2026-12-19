@@ -13,6 +13,7 @@ import {
   Image as ImageIcon,
   LayoutDashboard,
   Newspaper,
+  Users,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 
@@ -35,6 +36,7 @@ export function StudioNavigation({ admin, en }: { admin: boolean; en: boolean })
     ["/accueil", en ? "Homepage" : "Accueil", House, true],
     ["/medias", en ? "Media library" : "Médiathèque", ImageIcon, true],
     ["/partenaires", en ? "Partners" : "Partenaires", Handshake, false],
+    ["/conseil", en ? "Board" : "Conseil", Users, false],
     ["/journal", en ? "Audit log" : "Journal d’audit", History, true],
   ] as const;
   const [open, setOpen] = useState(false);
