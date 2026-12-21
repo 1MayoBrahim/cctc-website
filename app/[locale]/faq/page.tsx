@@ -110,7 +110,10 @@ export default async function FAQ({ params }: Props) {
           })),
         }).replaceAll("<", "\\u003c")}
       </script>
-      <h1 className="text-balance text-4xl text-ink-950 sm:text-6xl">{title}</h1>
+      <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.12em] text-ember-700 before:h-0.5 before:w-8 before:shrink-0 before:bg-ember-600">
+        {en ? "Visitor help" : "Pour s’orienter"}
+      </p>
+      <h1 className="mt-4 text-balance text-4xl text-ink-950 sm:text-6xl">{title}</h1>
       <p className="mt-6 max-w-[55ch] text-xl text-muted">{lead}</p>
       <div className="mt-10 max-w-[52rem] border-b border-paper-200">
         {questions.map(({ href, question, answer, link }, i) => (

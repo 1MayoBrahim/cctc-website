@@ -45,55 +45,88 @@ export async function Header() {
 }
 export async function Footer() {
   const t = await getTranslations();
-  const prefix = (await getLocale()) === "en" ? "/en" : "";
+  const locale = await getLocale();
+  const en = locale === "en";
+  const prefix = en ? "/en" : "";
   const email = t.raw("footer.email") as string;
   return (
     <footer
       id="contact"
       className="bg-ink-950 text-paper-50 [--color-ring:var(--color-saffron-500)]"
     >
-      <div className="mx-auto grid max-w-xl gap-8 px-5 py-14 md:grid-cols-2 md:px-10 md:py-20">
-        <div>
-          <h2 className="text-4xl">{t("directory.contact")}</h2>
-          <p className="mt-4 max-w-md text-paper-200">{t("directory.privacy")}</p>
+      <div aria-hidden="true" className="flex h-1">
+        <span className="flex-1 bg-ink-700" />
+        <span className="flex-1 bg-saffron-500" />
+        <span className="flex-1 bg-ember-600" />
+      </div>
+      <div className="mx-auto max-w-xl px-5 py-16 md:px-10 md:py-24">
+        <div className="grid gap-14 md:grid-cols-[1.35fr_1fr] md:gap-20">
+          <div>
+            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.12em] text-saffron-500 before:h-0.5 before:w-8 before:shrink-0 before:bg-saffron-500">
+              {en ? "The Centre" : "Le Centre"}
+            </p>
+            <h2 className="mt-5 max-w-[22ch] text-balance font-display text-4xl text-paper-50 sm:text-5xl">
+              {t("meta.siteName")}
+            </h2>
+            <p className="mt-6 max-w-[52ch] text-lg text-paper-200">
+              {t("meta.defaultDescription")}
+            </p>
+          </div>
+          <address className="flex flex-col gap-4 not-italic">
+            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.12em] text-saffron-500 before:h-0.5 before:w-8 before:shrink-0 before:bg-saffron-500">
+              {t("directory.contact")}
+            </p>
+            <a href={`mailto:${email}`} className="group inline-flex items-center gap-3 text-lg">
+              <Mail size={18} className="shrink-0 text-saffron-500" aria-hidden="true" />
+              <span className="underline-offset-4 group-hover:text-saffron-500 group-hover:underline">
+                {email}
+              </span>
+            </a>
+            <a href="tel:+15145725566" className="group inline-flex items-center gap-3 text-lg">
+              <Phone size={18} className="shrink-0 text-saffron-500" aria-hidden="true" />
+              <span className="underline-offset-4 group-hover:text-saffron-500 group-hover:underline">
+                {t("footer.phone")}
+              </span>
+            </a>
+            <p className="mt-1 text-sm text-paper-200">{t("footer.address")}</p>
+          </address>
         </div>
-        <address className="flex flex-col items-start gap-3 not-italic">
-          <a
-            href={`mailto:${email}`}
-            className="flex items-center gap-3 text-xl underline-offset-4 hover:underline"
-          >
-            <Mail size={20} className="text-saffron-500" aria-hidden="true" />
-            {email}
-          </a>
-          <a
-            href="tel:+15145725566"
-            className="flex items-center gap-3 text-xl underline-offset-4 hover:underline"
-          >
-            <Phone size={20} className="text-saffron-500" aria-hidden="true" />
-            {t("footer.phone")}
-          </a>
-          <p className="mt-2 text-sm">{t("footer.address")}</p>
-        </address>
         <nav
-          aria-label={prefix ? "Footer" : "Pied de page"}
-          className="flex flex-wrap gap-x-8 gap-y-4 border-t border-fog-500 pt-6 underline underline-offset-4 md:col-span-2"
+          aria-label={en ? "Footer" : "Pied de page"}
+          className="mt-14 grid gap-x-8 gap-y-3 border-t border-fog-500/60 pt-8 text-sm sm:grid-cols-2 lg:grid-cols-3"
         >
           {[
             ["/contact", t("nav.contact")],
             ["/faq", "FAQ"],
-            ["/pages", prefix ? "Resources" : "Ressources"],
+            ["/pages", en ? "Resources" : "Ressources"],
             ["/confidentialite", t("footer.privacy")],
             ["/faire-un-don", t("nav.donate")],
             ["/devenir-benevole", t("nav.volunteer")],
-            ["/infolettre", prefix ? "Newsletter" : "Infolettre"],
-            ["/blog", prefix ? "News" : "Actualit\u00e9s"],
+            ["/infolettre", en ? "Newsletter" : "Infolettre"],
+            ["/blog", en ? "News" : "Actualit\u00e9s"],
             ["/evenements", t("nav.events")],
           ].map(([path, label]) => (
-            <a key={path} href={prefix + path}>
+            <a
+              key={path}
+              href={prefix + path}
+              className="min-h-10 py-1 underline-offset-4 hover:text-saffron-500 hover:underline"
+            >
               {label}
             </a>
           ))}
         </nav>
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-fog-500/30 pt-6 text-xs text-paper-200">
+          <span>
+            © {new Date().getFullYear()} {t("meta.siteShortName")} ·{" "}
+            {en ? "Registered charity" : "Organisme de bienfaisance"} 708321021RR0001
+          </span>
+          <a
+            href={prefix + "/confidentialite"}
+            className="underline underline-offset-4 hover:text-saffron-500"
+          >
+            {t("footer.privacy")}
+          </a>
+        </div>
       </div>
     </footer>
   );

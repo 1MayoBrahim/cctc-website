@@ -1,3 +1,4 @@
+import { Cover } from "@/components/blog";
 import { readEditorial } from "@/lib/editorial";
 import { ArrowUpRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
@@ -33,36 +34,42 @@ export async function LatestNews({ locale }: { locale: string }) {
         </div>
         <a
           href={`${prefix}/blog`}
-          className="inline-flex items-center gap-2 py-3 font-medium underline-offset-4 hover:underline hover:text-ember-700"
+          className="inline-flex items-center gap-2 py-3 font-medium underline-offset-4 hover:text-ember-700 hover:underline"
         >
           {t("newsAll")}
           <ArrowUpRight size={18} aria-hidden="true" />
         </a>
       </div>
-      <ul className="mt-10 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
-        {latest.map((item) => (
-          <li key={item.slug} className="relative">
-            <article className="group flex h-full flex-col gap-4 border-t border-paper-200 pt-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ember-700">
+      <ul className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+        {latest.map((item, i) => (
+          <li key={item.slug} className="relative min-w-0">
+            <a
+              href={`${prefix}/blog/${encodeURIComponent(item.slug)}`}
+              className="group flex h-full flex-col gap-5 after:absolute after:inset-0"
+            >
+              <Cover entry={item} priority={i === 0} />
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
+                {item.category && (
+                  <span className="font-semibold text-ember-700">
+                    {english && item.category.name_en
+                      ? item.category.name_en
+                      : item.category.name_fr}
+                  </span>
+                )}
                 <time dateTime={item.date}>{dateFormatter.format(new Date(item.date))}</time>
-              </p>
+              </div>
               <h3
                 lang={item.titleLang}
-                className="text-2xl text-ink-950 group-hover:text-ember-700"
+                className="text-balance text-2xl text-ink-950 group-hover:text-ember-700 sm:text-3xl"
               >
-                <a
-                  href={`${prefix}/blog/${encodeURIComponent(item.slug)}`}
-                  className="after:absolute after:inset-0 group-hover:underline underline-offset-4"
-                >
-                  {item.title}
-                </a>
+                {item.title}
               </h3>
               {item.summary && (
                 <p lang={item.summaryLang} className="line-clamp-3 text-muted">
                   {item.summary}
                 </p>
               )}
-            </article>
+            </a>
           </li>
         ))}
       </ul>

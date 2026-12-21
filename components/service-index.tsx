@@ -34,10 +34,18 @@ export async function ServiceIndex({ href }: { href: string }) {
       aria-labelledby="services-title"
     >
       <div className="mx-auto max-w-xl px-5 py-14 md:px-10 lg:py-20">
-        <div className="grid items-center gap-6 lg:grid-cols-2 lg:gap-14">
-          <h2 id="services-title" className="text-4xl text-paper-50 sm:text-5xl">
-            {t("title")}
-          </h2>
+        <div className="grid items-end gap-6 lg:grid-cols-2 lg:gap-14">
+          <div>
+            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.12em] text-saffron-500 before:h-0.5 before:w-8 before:shrink-0 before:bg-saffron-500">
+              {t("eyebrow")}
+            </p>
+            <h2
+              id="services-title"
+              className="mt-4 text-balance text-4xl text-paper-50 sm:text-5xl"
+            >
+              {t("title")}
+            </h2>
+          </div>
           <p className="max-w-[54ch] text-lg text-paper-200">{t("lead")}</p>
         </div>
         <ul className="mt-10 grid gap-x-14 md:grid-cols-2">

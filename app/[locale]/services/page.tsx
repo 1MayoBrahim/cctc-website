@@ -22,7 +22,12 @@ export default async function Services({ params }: Props) {
   const t = await getTranslations("directory");
   return (
     <article className="mx-auto max-w-xl px-5 py-14 md:px-10 lg:py-20">
-      <h1 className="text-4xl text-ink-950 sm:text-6xl lg:text-7xl">{t("title")}</h1>
+      <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.12em] text-ember-700 before:h-0.5 before:w-8 before:shrink-0 before:bg-ember-600">
+        {t("eyebrow")}
+      </p>
+      <h1 className="mt-4 text-balance text-4xl text-ink-950 sm:text-6xl lg:text-7xl">
+        {t("title")}
+      </h1>
       <div className="mt-7 grid items-start gap-6 lg:grid-cols-2">
         <p className="text-xl">{t("lead")}</p>
         <p className="border-l-4 border-saffron-500 pl-5 text-muted">{t("limits")}</p>

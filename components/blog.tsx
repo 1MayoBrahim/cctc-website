@@ -34,11 +34,11 @@ export function TopicNav({
     </nav>
   );
 }
-function Cover({ entry, priority = false }: { entry: Entry; priority?: boolean }) {
+export function Cover({ entry, priority = false }: { entry: Entry; priority?: boolean }) {
   const key = entry.slug;
   const variant = Array.from(key).reduce((n, c) => n + c.charCodeAt(0), 0) % 3;
   return (
-    <div className="aspect-[16/9] overflow-hidden rounded-tr-[4rem] rounded-bl-[2rem] bg-paper-200">
+    <div className="aspect-[16/9] overflow-hidden rounded-tr-[4rem] rounded-bl-[2rem] bg-paper-200 transition duration-700 ease-[var(--ease-brand)] motion-safe:group-hover:scale-[1.02]">
       {entry.image ? (
         <img
           className="size-full object-cover"

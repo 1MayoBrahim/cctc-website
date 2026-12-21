@@ -83,7 +83,11 @@
     min-height: 100vh;
     min-height: 100dvh;
     overflow-wrap: anywhere;
-    background: var(--color-background);
+    background-color: var(--color-background);
+    background-image:
+      radial-gradient(60rem 36rem at 0% -8%, rgba(230, 178, 59, 0.1), transparent 70%),
+      radial-gradient(56rem 36rem at 100% 112%, rgba(201, 68, 54, 0.06), transparent 70%);
+    background-attachment: fixed;
     color: var(--color-foreground);
     font-family: var(--font-body);
     font-feature-settings: "ss01", "cv11";

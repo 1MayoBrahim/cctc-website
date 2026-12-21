@@ -9,11 +9,13 @@ const messages = {
   fr: {
     evenements: {
       title: "Événements",
+      eyebrow: "Au programme",
       lead: "Retrouvez les prochaines activités de la communauté tchadienne au Canada.",
       empty: "Aucune activité à venir n’est annoncée pour le moment.",
     },
     blog: {
       title: "Actualités",
+      eyebrow: "Dernières nouvelles",
       lead: "Les nouvelles et les annonces du Centre Communautaire Tchadien du Canada.",
       empty: "Aucune actualité n’est publiée pour le moment.",
     },
@@ -26,11 +28,13 @@ const messages = {
   en: {
     evenements: {
       title: "Events",
+      eyebrow: "What’s on",
       lead: "Find upcoming activities for the Chadian community in Canada.",
       empty: "No upcoming activities have been announced yet.",
     },
     blog: {
       title: "News",
+      eyebrow: "Latest stories",
       lead: "News and announcements from the Chadian Community Centre of Canada.",
       empty: "No news has been published yet.",
     },
@@ -142,9 +146,14 @@ export async function Editorial({
           {section.title}
         </a>
       )}
+      {!slug && (
+        <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.12em] text-ember-700 before:h-0.5 before:w-8 before:shrink-0 before:bg-ember-600">
+          {section.eyebrow}
+        </p>
+      )}
       <h1
         lang={entry?.titleLang}
-        className="max-w-[22ch] text-balance text-4xl text-ink-950 sm:text-6xl lg:text-7xl"
+        className={`max-w-[22ch] text-balance text-4xl text-ink-950 sm:text-6xl lg:text-7xl ${slug ? "" : "mt-4"}`}
       >
         {entry?.title ?? section.title}
       </h1>
