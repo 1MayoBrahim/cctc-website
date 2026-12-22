@@ -102,9 +102,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 <>
                   <span className="block">Des racines</span>
                   <span className="block">communes.</span>
-                  <span className="block">
-                    Un avenir à
-                  </span>
+                  <span className="block">Un avenir à</span>
                   <span className="block">
                     <em className="italic font-light text-saffron-300">construire.</em>
                   </span>
@@ -290,7 +288,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                     <div className="flex-1">
                       <p
                         className="font-display text-ink-950"
-                        style={{ fontSize: "clamp(1.1rem, 0.95rem + 0.4vw, 1.35rem)", lineHeight: 1.15 }}
+                        style={{
+                          fontSize: "clamp(1.1rem, 0.95rem + 0.4vw, 1.35rem)",
+                          lineHeight: 1.15,
+                        }}
                       >
                         {pillar.title}
                       </p>
@@ -412,8 +413,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               >
                 {english ? (
                   <>
-                    Three more{" "}
-                    <em className="italic font-light text-clay-700">ways to show up.</em>
+                    Three more <em className="italic font-light text-clay-700">ways to show up.</em>
                   </>
                 ) : (
                   <>
@@ -555,13 +555,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           >
             {english ? (
               <>
-                Keep the doors{" "}
-                <em className="italic font-light text-saffron-300">open.</em>
+                Keep the doors <em className="italic font-light text-saffron-300">open.</em>
               </>
             ) : (
               <>
-                Gardez les portes{" "}
-                <em className="italic font-light text-saffron-300">ouvertes.</em>
+                Gardez les portes <em className="italic font-light text-saffron-300">ouvertes.</em>
               </>
             )}
           </h2>
@@ -664,8 +662,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 </>
               ) : (
                 <>
-                  Un courrier court{" "}
-                  <em className="italic font-light text-clay-700">du Centre.</em>
+                  Un courrier court <em className="italic font-light text-clay-700">du Centre.</em>
                 </>
               )}
             </h2>
