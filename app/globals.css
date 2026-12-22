@@ -56,9 +56,18 @@
   --color-saffron-600: #c7962a;
   --color-saffron-700: #9c7320; /* deep enough for text on paper (AA) */
 
-  /* Forest — long-form editorial surface (mission, history, individual service pages) */
+  /* Forest — long-form editorial surface + anchor hero/donate blocks */
+  --color-forest-500: #1f5748;
+  --color-forest-600: #194a3d;
   --color-forest-700: #153d35;
+  --color-forest-800: #10322b;
   --color-forest-900: #0d2823;
+
+  /* Clay — earthy terracotta (warmer counterpart to ember; use for section labels, pull-quote rules, non-CTA accents) */
+  --color-clay-200: #e9b79e;
+  --color-clay-500: #c25f3f;
+  --color-clay-600: #a94e30;
+  --color-clay-700: #8c3f26;
 
   /* Fog — cool neutrals; 500 is decorative only (WCAG), 700 for muted text on paper */
   --color-fog-500: #7889a4;
