@@ -71,6 +71,20 @@ export async function Footer() {
             <p className="mt-6 max-w-[52ch] text-lg text-paper-200">
               {t("meta.defaultDescription")}
             </p>
+            <div className="mt-8 inline-flex items-center gap-3 rounded-full bg-ink-700/40 px-3 py-1.5 ring-1 ring-fog-500/30">
+              <img
+                src="/brand/flag-chad.webp"
+                width={22}
+                height={15}
+                alt={en ? "Chad" : "Tchad"}
+                loading="lazy"
+                decoding="async"
+                className="rounded-[2px]"
+              />
+              <span className="text-xs font-medium tracking-wide text-paper-100">
+                {en ? "Chadian community of Canada" : "Communauté tchadienne du Canada"}
+              </span>
+            </div>
           </div>
           <address className="flex flex-col gap-4 not-italic">
             <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.12em] text-saffron-500 before:h-0.5 before:w-8 before:shrink-0 before:bg-saffron-500">
