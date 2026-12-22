@@ -1,5 +1,7 @@
 import { AboutPage, type AboutProps, aboutMetadata } from "@/components/about-page";
 
+export const dynamic = "force-dynamic";
+
 export function generateMetadata(props: AboutProps) {
   return aboutMetadata(props, "board");
 }
