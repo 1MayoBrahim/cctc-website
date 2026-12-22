@@ -43,8 +43,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         aria-labelledby="hero-title"
         className="relative isolate w-full bg-paper-50"
       >
-        <div className="grid min-h-[76svh] lg:min-h-[86svh] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-          <div className="relative flex flex-col justify-center px-6 py-16 sm:px-10 md:py-20 lg:px-16 xl:px-24">
+        <div className="grid min-h-[76svh] lg:min-h-[84svh] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+          <div className="relative flex flex-col justify-center px-6 py-16 sm:px-10 md:py-20 lg:px-14 xl:px-20">
             <div aria-hidden="true" className="mb-8 flex h-2 w-32">
               <span className="flex-1 bg-ink-950" />
               <span className="flex-1 bg-saffron-500" />
@@ -55,11 +55,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </p>
             <h1
               id="hero-title"
-              className="mt-7 text-balance font-display text-ink-950"
+              className="mt-7 text-balance font-display text-ink-950 [overflow-wrap:break-word] [word-break:normal] [hyphens:none]"
               style={{
-                fontSize: "var(--text-display-lg)",
-                lineHeight: 0.96,
-                letterSpacing: "-0.035em",
+                fontSize: "clamp(2.5rem, 1.5rem + 2.6vw, 4.25rem)",
+                lineHeight: 1.0,
+                letterSpacing: "-0.03em",
               }}
             >
               {home?.title ? (
@@ -127,7 +127,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               loading="eager"
               decoding="async"
               fetchPriority="high"
-              className="absolute inset-0 h-full w-full object-cover object-[58%_center]"
+              className="absolute inset-0 h-full w-full object-cover object-[70%_30%]"
             />
             <div
               aria-hidden="true"
