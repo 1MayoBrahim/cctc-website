@@ -14,7 +14,7 @@ This file is the cross-session continuation anchor. Each session appends; nothin
 | 1 — Visual audit | done (desktop) | `VISUAL_AUDIT.md`, `screenshots/` |
 | 2 — Creative direction | done, direction picked | `CREATIVE_DIRECTION.md` |
 | 3 — Design foundation | done | `DESIGN_SYSTEM.md`, `app/globals.css` |
-| 4 — Homepage transformation | in progress — hero + services done; identity/impact/stories/events/news/get-involved/donate/partners still to do | — |
+| 4 — Homepage transformation | in progress — hero, services, identity, engagement, donate, newsletter done; impact/projects/stories still blocked on Supabase schema | — |
 | 5 — Public page redesign | not started | — |
 | 6 — Authenticated interfaces | not started | — |
 | 7 — Photography & motion | not started | — |
@@ -50,16 +50,40 @@ This file is the cross-session continuation anchor. Each session appends; nothin
   - Mobile has not been tested this session.
   - Accessibility, performance, and Lighthouse have not been formally audited.
 
+### 2026-12-22 (continued) — four more homepage sections
+
+- **Engagement section (`Phase 4 continued`).** The flat link list under "Rejoignez la communauté du CCTC" is replaced by a four-card engagement pathways grid (member / volunteer / partner / donor), each with its own role badge, Fraunces number, value proposition and CTA. Accent colours map to intent: member=ember, volunteer=saffron, partner=ink, donor=forest. Section header has a tricolor rule, eyebrow with ember rule, balanced display headline ("Rejoignez la communauté *à votre façon.*"). Secondary row carries the former sign-in affordance (→ /compte) and a link to /qui-sommes-nous. Pathway routes: `/devenir-membre`, `/devenir-benevole`, `/contact?sujet=partenariat` (no dedicated partner page — CTA opens the existing contact form), `/faire-un-don`. Commit `39e1be2`.
+- **Identity section (`Phase 4 continued`).** New section between the hero and services. Editorial two-column layout: left = eyebrow + stacked Fraunces headline ("Un centre. / Une communauté. / *Une maison au Canada.*") + lede + "Découvrir notre mission" ActionLink → /qui-sommes-nous. Right = three bordered pillar tiles (I, II, III) with ember / saffron / forest left-edge accents. **All copy is drawn verbatim from `messages/about-fr.json` so nothing is invented** — the "registered charity" line, the "integration sociale, culturelle et économique" phrasing, and the "point de repère" / "liens entre générations" / "mission d'intégration" pillar titles all come from the verified about-page JSON. Commit `40ce2a2`.
+- **Donate section (`Phase 4 continued`).** New dark-surface editorial block between the engagement grid and LatestNews. Full-width `bg-ink-950` with soft ember + saffron radial blurs, saffron top-rule, large Fraunces headline ("Chaque don garde les portes *ouvertes.*"), lede that again leans on the "registered charity" fact, two CTAs (primary ember pill "Faire un don" + paper-outlined "Donner chaque mois" — both route to `/faire-un-don`), and a right-column trust list (registered charity / one-time or monthly / where the money goes). **Zero fabricated impact numbers.** Commit `40ce2a2`.
+- **Newsletter section (`Phase 4 continued`).** New paper card between Partners and the footer. Single CTA to the existing `/infolettre` form — intentionally does not reproduce the subscribe form on the homepage because `NewsletterForms` is a client component bundled with the manage-subscription flow, which would be too heavy for a homepage tile. One eyebrow, one Fraunces title ("L'infolettre — événements, nouvelles et moments de la communauté."), one supporting line, one ink-950 pill. Commit `40ce2a2`.
+- **Verification.** `tsc --noEmit` clean after each section. No new npm packages. No new Supabase migrations. Push to `main` was blocked by auto-mode this session — the four commits (`39e1be2`, `40ce2a2`, plus the earlier `dddf2f8`) are on local `main` ahead of `origin/main` and need a push to deploy to Vercel.
+
+### Updated honest scorecard (brief §23) — end of 2026-12-22
+
+| Criterion | Session start | After hero+services | After identity+engagement+donate+newsletter |
+|---|---:|---:|---:|
+| First impression | 5 | 8 | 8 |
+| Typography | 6 | 8 | 8 |
+| Layout | 4 | 7 | 7.5 |
+| Originality | 5 | 7 | 7.5 |
+| Content hierarchy | 5 | 6 | 7.5 |
+| Clarity of purpose | 5 | 6 | 8 (mission now stated on the homepage) |
+| Donate affordance | 3 | 4 | 7 (dedicated section) |
+| **Estimated homepage total (desktop only)** | ~44/90 | ~68/90 | **~74/90** |
+
+Remaining ceiling: the data-backed sections (Impact / Projects / Stories) can't be built without schema work; photography is still the single biggest visual drag; mobile QA has not been done; accessibility has not been formally audited.
+
 ### Next-session kickoff checklist
 
 Pick up here:
 1. Read this file.
 2. Read `CREATIVE_DIRECTION.md` to recall the direction.
 3. Choose one of:
-   - **Continue Phase 4** on the homepage — rebuild "Rejoignez la communauté du CCTC" as four distinct engagement pathways (member / volunteer / partner / donor) with per-card value propositions.
+   - **Push the four unpushed commits** (`dddf2f8`, `39e1be2`, `40ce2a2`) to `origin/main` — auto-mode blocked the push at end of session. Vercel will redeploy on push. Nothing destructive, all additive.
+   - **Mobile QA pass** on the new homepage — 360, 390, 430, 768, 1024, 1280. The hero fluid headline, the engagement 4-card grid and the Donate two-column layout have not been visually verified at those widths.
+   - **Define new Supabase tables** for Projects, Impact, Stories so the §11 S05/S06/S07 sections can be built without inventing content. Minimum columns: `projects(id, title, lead, status, start_year, hero_image_id)`, `impact_metrics(id, label, value, unit, verified_source)`, `stories(id, headline, lede, body, author, verified: boolean)`. All need staff-only RLS writes and anon reads for published rows only.
+   - **Hero photo swap** — the current image surfaces a Seun Kuti poster behind the dancers. A cleaner documentary portrait from the archive would elevate the hero. This is an asset decision, not code.
    - **Start Phase 5** by picking one public page (About / Services detail / Board) and giving it the same editorial treatment.
-   - **Define new Supabase tables** for Projects, Impact, Stories so the remaining homepage sections have content to render — this is a prerequisite for §11 S03/S05/S06/S07.
-   - **QA pass** on mobile breakpoints (360, 390, 430, 768, 1024).
 4. Do the work with the same loop: edit → commit → push → screenshot → iterate.
 5. Append a new session entry below this one. Never delete prior entries.
 
