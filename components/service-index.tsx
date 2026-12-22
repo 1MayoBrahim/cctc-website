@@ -33,7 +33,10 @@ export async function ServiceIndex({ href }: { href: string }) {
       className="relative isolate bg-ink-950 text-paper-50 [--color-ring:var(--color-saffron-500)]"
       aria-labelledby="services-title"
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-saffron-500/40 to-transparent" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-saffron-500/40 to-transparent"
+      />
       <div
         className="mx-auto max-w-xl px-5 md:px-10"
         style={{ paddingTop: "var(--space-section-md)", paddingBottom: "var(--space-section-md)" }}
