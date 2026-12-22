@@ -1,7 +1,6 @@
 import { ActionLink } from "@/components/action-link";
 import { LatestNews } from "@/components/latest-news";
 import { Partners } from "@/components/partners";
-import { Performance } from "@/components/performance";
 import { ServiceIndex } from "@/components/service-index";
 import { UpcomingEvents } from "@/components/upcoming-events";
 import { liveHome } from "@/lib/homepage-server";
@@ -40,47 +39,111 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           {home.announcement}
         </aside>
       )}
-      <article className="mx-auto grid [overflow-wrap:anywhere] max-w-xl items-center gap-12 px-5 py-10 md:px-10 lg:grid-cols-[1.08fr_1fr] lg:gap-16 lg:py-20">
-        <div>
-          <div aria-hidden="true" className="mb-6 flex h-2 w-28">
-            <span className="flex-1 bg-ink-950" />
-            <span className="flex-1 bg-saffron-500" />
-            <span className="flex-1 bg-ember-600" />
-          </div>
-          <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.12em] text-ember-700 before:h-0.5 before:w-8 before:shrink-0 before:bg-ember-600">
-            {t("home.heroEyebrow")}
-          </p>
-          <h1 className="mt-5 text-balance text-[clamp(2.4rem,8vw,3.8rem)] leading-[1.04] text-ink-950 lg:text-[clamp(3rem,4.65vw,4.2rem)]">
-            {home?.title || t("home.heroTitle")}
-          </h1>
-          <p className="mt-6 max-w-[46ch] text-base leading-relaxed text-muted md:text-lg">
-            {home?.lead || t("home.heroLead")}
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2">
-            <ActionLink href={href}>
-              {t("home.heroServices")}
-              <ArrowUpRight aria-hidden="true" size={20} />
-            </ActionLink>
-            <a
-              href={locale === "en" ? "/en/contact" : "/contact"}
-              className="inline-flex items-center gap-2 py-3 font-medium underline-offset-4 hover:underline"
+      <section
+        aria-labelledby="hero-title"
+        className="relative isolate w-full bg-paper-50"
+      >
+        <div className="grid min-h-[76svh] lg:min-h-[86svh] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+          <div className="relative flex flex-col justify-center px-6 py-16 sm:px-10 md:py-20 lg:px-16 xl:px-24">
+            <div aria-hidden="true" className="mb-8 flex h-2 w-32">
+              <span className="flex-1 bg-ink-950" />
+              <span className="flex-1 bg-saffron-500" />
+              <span className="flex-1 bg-ember-600" />
+            </div>
+            <p className="flex items-center gap-3 font-semibold uppercase tracking-[0.14em] text-ember-700 before:h-0.5 before:w-10 before:shrink-0 before:bg-ember-600" style={{ fontSize: "var(--text-eyebrow)" }}>
+              {t("home.heroEyebrow")}
+            </p>
+            <h1
+              id="hero-title"
+              className="mt-7 text-balance font-display text-ink-950"
+              style={{
+                fontSize: "var(--text-display-lg)",
+                lineHeight: 0.96,
+                letterSpacing: "-0.035em",
+              }}
             >
-              {t("directory.contact")}
-              <ArrowRight size={18} aria-hidden="true" />
-            </a>
-          </div>
-          {home?.featured_path && (
-            <a
-              href={home.featured_path}
-              className="mt-4 inline-flex items-center gap-2 py-3 font-semibold text-ember-700 underline underline-offset-4"
+              {home?.title ? (
+                home.title
+              ) : english ? (
+                <>
+                  <span className="block">Shared roots.</span>
+                  <span className="block">
+                    A future <em className="italic text-ember-700">to build.</em>
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span className="block">Des racines communes.</span>
+                  <span className="block">
+                    Un avenir à <em className="italic text-ember-700">construire.</em>
+                  </span>
+                </>
+              )}
+            </h1>
+            <p
+              className="mt-8 max-w-[46ch] text-fog-700"
+              style={{ fontSize: "var(--text-lede)", lineHeight: 1.45 }}
             >
-              {home.featured_title}
-              <ArrowUpRight size={18} aria-hidden="true" />
-            </a>
-          )}
+              {home?.lead || t("home.heroLead")}
+            </p>
+            <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-3">
+              <ActionLink href={href}>
+                {t("home.heroServices")}
+                <ArrowUpRight aria-hidden="true" size={20} />
+              </ActionLink>
+              <a
+                href={prefix + "/demande-service"}
+                className="group inline-flex items-center gap-2 rounded-full border border-ink-950/15 bg-paper-100 px-5 py-3 text-sm font-semibold text-ink-950 transition hover:border-saffron-600 hover:bg-saffron-500/15"
+              >
+                <span>
+                  {english ? "Need support?" : "Besoin d'accompagnement ?"}
+                </span>
+                <ArrowUpRight
+                  size={16}
+                  aria-hidden="true"
+                  className="text-ember-700 transition-transform motion-safe:group-hover:translate-x-0.5"
+                />
+              </a>
+            </div>
+            {home?.featured_path && (
+              <a
+                href={home.featured_path}
+                className="mt-8 inline-flex items-center gap-2 py-2 text-sm font-semibold text-ember-700 underline underline-offset-4 decoration-ember-600/40 hover:decoration-ember-600"
+              >
+                {home.featured_title}
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            )}
+          </div>
+          <div className="relative isolate overflow-hidden bg-ink-950 min-h-[52svh] lg:min-h-0">
+            <img
+              src={home?.image ? `/api/media/${home.image.id}.webp` : "/brand/performance.jpg"}
+              alt={
+                home?.image?.alt ??
+                (english
+                  ? "Musicians in blue, yellow and red perform outdoors with a balafon."
+                  : "Des musiciens vêtus de bleu, de jaune et de rouge jouent en plein air avec un balafon.")
+              }
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+              className="absolute inset-0 h-full w-full object-cover object-[58%_center]"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-br from-ink-950/0 via-transparent to-ink-950/40"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 flex w-1.5 flex-col"
+            >
+              <span className="flex-1 bg-ember-600" />
+              <span className="flex-1 bg-saffron-500" />
+              <span className="flex-1 bg-ink-950/80" />
+            </div>
+          </div>
         </div>
-        <Performance english={english} image={home?.image} />
-      </article>
+      </section>
       <ServiceIndex href={href} />
       <Suspense fallback={null}>
         <UpcomingEvents locale={locale} />
