@@ -214,7 +214,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 [
                   {
                     n: "I.",
-                    title: english ? "A reference point on arrival" : "Un point de repère à l'arrivée",
+                    title: english
+                      ? "A reference point on arrival"
+                      : "Un point de repère à l'arrivée",
                     body: english
                       ? "Where to turn, how to get started, and the people who can help you find your bearings in Canada."
                       : "Où se tourner, par où commencer, et les personnes qui peuvent vous aider à trouver vos repères au Canada.",
@@ -263,7 +265,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                     >
                       {pillar.title}
                     </h3>
-                    <p className="mt-2 text-fog-700" style={{ fontSize: "0.95rem", lineHeight: 1.55 }}>
+                    <p
+                      className="mt-2 text-fog-700"
+                      style={{ fontSize: "0.95rem", lineHeight: 1.55 }}
+                    >
                       {pillar.body}
                     </p>
                   </div>
@@ -318,7 +323,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   </>
                 ) : (
                   <>
-                    Rejoignez la communauté <em className="italic text-ember-700">à votre façon.</em>
+                    Rejoignez la communauté{" "}
+                    <em className="italic text-ember-700">à votre façon.</em>
                   </>
                 )}
               </h2>
@@ -403,7 +409,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                       className={`font-semibold uppercase tracking-[0.2em] ${card.labelClass}`}
                       style={{ fontSize: "var(--text-eyebrow)" }}
                     >
-                      <span className={`mr-2 inline-block h-1.5 w-1.5 rounded-full align-middle ${card.dotClass}`} aria-hidden="true" />
+                      <span
+                        className={`mr-2 inline-block h-1.5 w-1.5 rounded-full align-middle ${card.dotClass}`}
+                        aria-hidden="true"
+                      />
                       {card.role}
                     </span>
                     <span
@@ -424,7 +433,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   >
                     {card.title}
                   </h3>
-                  <p className="mt-3 text-fog-700" style={{ fontSize: "0.95rem", lineHeight: 1.55 }}>
+                  <p
+                    className="mt-3 text-fog-700"
+                    style={{ fontSize: "0.95rem", lineHeight: 1.55 }}
+                  >
                     {card.blurb}
                   </p>
                   <span className="mt-auto flex items-center gap-2 pt-8 text-sm font-semibold text-ink-950">
@@ -440,9 +452,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             ))}
           </ul>
           <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-ink-950/10 pt-8 text-sm text-fog-700">
-            <span>
-              {english ? "Already a member?" : "Déjà membre ?"}
-            </span>
+            <span>{english ? "Already a member?" : "Déjà membre ?"}</span>
             <a
               href={prefix + "/compte"}
               className="inline-flex items-center gap-1.5 font-semibold text-ember-700 underline underline-offset-4 decoration-ember-600/40 transition hover:decoration-ember-600"
@@ -505,7 +515,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   </>
                 ) : (
                   <>
-                    Chaque don garde les portes <em className="italic text-saffron-300">ouvertes.</em>
+                    Chaque don garde les portes{" "}
+                    <em className="italic text-saffron-300">ouvertes.</em>
                   </>
                 )}
               </h2>
@@ -568,7 +579,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   >
                     {item.label}
                   </p>
-                  <p className="mt-2 text-paper-300" style={{ fontSize: "0.95rem", lineHeight: 1.55 }}>
+                  <p
+                    className="mt-2 text-paper-300"
+                    style={{ fontSize: "0.95rem", lineHeight: 1.55 }}
+                  >
                     {item.body}
                   </p>
                 </li>
@@ -613,7 +627,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   ? "The newsletter — events, news, and moments from the community."
                   : "L'infolettre — événements, nouvelles et moments de la communauté."}
               </h2>
-              <p className="mt-4 max-w-[52ch] text-fog-700" style={{ fontSize: "1rem", lineHeight: 1.55 }}>
+              <p
+                className="mt-4 max-w-[52ch] text-fog-700"
+                style={{ fontSize: "1rem", lineHeight: 1.55 }}
+              >
                 {english
                   ? "A short email when there's something worth your time. No spam, unsubscribe anytime."
                   : "Un courriel court quand il y a quelque chose qui vaut votre temps. Aucun spam, désabonnement en tout temps."}
