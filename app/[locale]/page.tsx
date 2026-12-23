@@ -256,10 +256,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               className="group relative isolate flex flex-col overflow-hidden border-l-4 border-ember-500 bg-paper-100 p-8 text-ink-950 md:p-12 lg:min-h-[32rem] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-500"
             >
               <div className="flex items-center justify-between gap-6">
-                <span
-                  className="font-body text-ember-700"
-                  style={{ fontSize: "0.9rem" }}
-                >
+                <span className="font-body text-ember-700" style={{ fontSize: "0.9rem" }}>
                   {english ? "Member" : "Membre"}
                 </span>
                 <span
@@ -376,10 +373,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                         {row.n}
                       </span>
                       <div className="flex-1">
-                        <p
-                          className="font-body text-ember-700"
-                          style={{ fontSize: "0.9rem" }}
-                        >
+                        <p className="font-body text-ember-700" style={{ fontSize: "0.9rem" }}>
                           {row.role}
                         </p>
                         <p
@@ -457,10 +451,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 </>
               )}
             </h2>
-            <span
-              aria-hidden="true"
-              className="hidden h-24 w-3 shrink-0 bg-saffron-500 lg:block"
-            />
+            <span aria-hidden="true" className="hidden h-24 w-3 shrink-0 bg-saffron-500 lg:block" />
           </div>
           <div className="mt-12 grid gap-10 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:items-end md:gap-16">
             <p
@@ -512,10 +503,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               ] as const
             ).map((item) => (
               <div key={item.label}>
-                <dt
-                  className="font-body text-ember-700"
-                  style={{ fontSize: "0.9rem" }}
-                >
+                <dt className="font-body text-ember-700" style={{ fontSize: "0.9rem" }}>
                   {item.label}
                 </dt>
                 <dd
