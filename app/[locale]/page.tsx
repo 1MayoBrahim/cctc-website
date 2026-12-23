@@ -41,7 +41,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       )}
       <section
         aria-labelledby="hero-title"
-        className="relative isolate w-full overflow-hidden bg-forest-900 text-paper-50"
+        className="relative isolate w-full overflow-hidden bg-royal-900 text-paper-50"
       >
         <div
           aria-hidden="true"
@@ -62,7 +62,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             {english ? "Chadian community of Canada" : "Communauté tchadienne du Canada"}
           </span>
         </div>
-        <div className="relative mx-auto grid min-h-[92svh] max-w-[1400px] grid-cols-1 gap-10 px-6 pt-14 pb-20 sm:px-10 md:pt-20 md:pb-24 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:gap-16 lg:px-20 lg:pt-28">
+        <div className="relative mx-auto grid min-h-[92svh] max-w-[1400px] grid-cols-1 gap-10 px-6 pt-14 pb-20 sm:px-10 md:pt-20 md:pb-24 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-16 lg:px-20 lg:pt-28">
           <div className="relative flex flex-col justify-between">
             <div>
               <div
@@ -139,7 +139,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </div>
           </div>
           <div className="relative">
-            <div className="relative aspect-[3/4] overflow-hidden lg:mt-10">
+            <div className="relative aspect-[4/5] overflow-hidden lg:mt-10">
               <img
                 src={home?.image ? `/api/media/${home.image.id}.webp` : "/brand/performance.jpg"}
                 alt={
@@ -155,7 +155,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               />
               <span
                 aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-forest-900 via-forest-900/40 to-transparent"
+                className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-royal-900 via-royal-900/40 to-transparent"
               />
               <span
                 aria-hidden="true"
@@ -163,7 +163,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               />
               <span
                 aria-hidden="true"
-                className="absolute -bottom-2 -right-2 h-10 w-10 border-b-2 border-r-2 border-clay-500"
+                className="absolute -bottom-2 -right-2 h-10 w-10 border-b-2 border-r-2 border-ember-500"
               />
             </div>
             {home?.featured_path && (
@@ -181,9 +181,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-0 flex h-1"
         >
+          <span className="flex-1 bg-royal-500" />
           <span className="flex-1 bg-saffron-500" />
-          <span className="flex-1 bg-clay-500" />
-          <span className="flex-1 bg-forest-900" />
+          <span className="flex-1 bg-ember-500" />
         </div>
       </section>
       <section
@@ -198,7 +198,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,5fr)]">
             <div className="flex flex-col gap-4">
               <p
-                className="font-semibold uppercase tracking-[0.28em] text-clay-700"
+                className="font-semibold uppercase tracking-[0.28em] text-ember-700"
                 style={{ fontSize: "0.7rem" }}
               >
                 {english ? "§ 01" : "§ 01"}
@@ -223,20 +223,19 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 {english ? (
                   <>
                     A registered charity, rooted in Chad,{" "}
-                    <em className="italic font-light text-clay-700">at home in Canada.</em>
+                    <em className="italic font-light text-ember-700">at home in Canada.</em>
                   </>
                 ) : (
                   <>
                     Un organisme de bienfaisance, enraciné au Tchad,{" "}
-                    <em className="italic font-light text-clay-700">à la maison au Canada.</em>
+                    <em className="italic font-light text-ember-700">à la maison au Canada.</em>
                   </>
                 )}
               </h2>
             </div>
           </div>
-          <div className="mt-16 grid gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,5fr)] md:gap-16">
-            <div className="hidden md:block" />
-            <div className="grid gap-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-20">
+          <div className="mt-16">
+            <div className="grid gap-12 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-20">
               <div>
                 <p
                   className="font-display text-ink-950"
@@ -279,7 +278,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 ).map((pillar) => (
                   <li key={pillar.n} className="flex items-baseline gap-5 py-5">
                     <span
-                      className="font-display text-clay-600"
+                      className="font-display text-ember-600"
                       style={{ fontSize: "0.95rem", letterSpacing: "0.05em" }}
                       aria-hidden="true"
                     >
@@ -321,7 +320,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <div className="mx-auto max-w-[1200px] px-6 md:px-10 lg:px-20">
           <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,5fr)]">
             <p
-              className="font-semibold uppercase tracking-[0.28em] text-clay-700"
+              className="font-semibold uppercase tracking-[0.28em] text-ember-700"
               style={{ fontSize: "0.7rem" }}
             >
               § 05
@@ -336,7 +335,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-20">
             <a
               href={prefix + "/devenir-membre"}
-              className="group relative isolate flex flex-col overflow-hidden bg-forest-900 p-8 text-paper-50 md:p-12 lg:min-h-[32rem] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron-500"
+              className="group relative isolate flex flex-col overflow-hidden bg-royal-900 p-8 text-paper-50 md:p-12 lg:min-h-[32rem] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron-500"
             >
               <span
                 aria-hidden="true"
@@ -406,19 +405,19 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 id="engagement-title"
                 className="font-display text-ink-950"
                 style={{
-                  fontSize: "clamp(1.75rem, 1.2rem + 1.6vw, 3rem)",
-                  lineHeight: 1.03,
-                  letterSpacing: "-0.025em",
+                  fontSize: "clamp(1.9rem, 1.2rem + 2.3vw, 4rem)",
+                  lineHeight: 0.98,
+                  letterSpacing: "-0.03em",
                 }}
               >
                 {english ? (
                   <>
-                    Three more <em className="italic font-light text-clay-700">ways to show up.</em>
+                    Three more <em className="italic font-light text-ember-700">ways to show up.</em>
                   </>
                 ) : (
                   <>
                     Trois autres{" "}
-                    <em className="italic font-light text-clay-700">façons d'être là.</em>
+                    <em className="italic font-light text-ember-700">façons d'être là.</em>
                   </>
                 )}
               </h2>
@@ -457,10 +456,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   <li key={row.n}>
                     <a
                       href={prefix + row.path}
-                      className="group flex items-start gap-6 py-6 transition hover:bg-ink-950/[0.02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay-600"
+                      className="group flex items-start gap-6 py-6 transition hover:bg-ink-950/[0.02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-600"
                     >
                       <span
-                        className="shrink-0 font-display text-clay-600"
+                        className="shrink-0 font-display text-ember-600"
                         style={{ fontSize: "1rem", letterSpacing: "0.05em" }}
                         aria-hidden="true"
                       >
@@ -482,7 +481,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                         >
                           {row.line}
                         </p>
-                        <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-clay-700">
+                        <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-ember-700">
                           <span className="underline-offset-4 group-hover:underline">
                             {row.cta}
                           </span>
@@ -503,7 +502,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <span>{english ? "Already a member?" : "Déjà membre ?"}</span>
             <a
               href={prefix + "/compte"}
-              className="inline-flex items-center gap-1.5 font-semibold text-clay-700 underline underline-offset-4 decoration-clay-600/40 transition hover:decoration-clay-600"
+              className="inline-flex items-center gap-1.5 font-semibold text-ember-700 underline underline-offset-4 decoration-ember-600/40 transition hover:decoration-ember-600"
             >
               {english ? "Sign in to your account" : "Accéder à votre espace"}
               <ArrowUpRight size={14} aria-hidden="true" />
@@ -513,7 +512,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
       <section
         aria-labelledby="donate-title"
-        className="relative isolate overflow-hidden bg-forest-900 text-paper-50"
+        className="relative isolate overflow-hidden bg-royal-900 text-paper-50"
       >
         <div
           aria-hidden="true"
@@ -532,7 +531,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         >
           <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,5fr)]">
             <p
-              className="font-semibold uppercase tracking-[0.28em] text-clay-500"
+              className="font-semibold uppercase tracking-[0.28em] text-ember-500"
               style={{ fontSize: "0.7rem" }}
             >
               § 06
@@ -658,11 +657,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               {english ? (
                 <>
                   A short letter{" "}
-                  <em className="italic font-light text-clay-700">from the Centre.</em>
+                  <em className="italic font-light text-ember-700">from the Centre.</em>
                 </>
               ) : (
                 <>
-                  Un courrier court <em className="italic font-light text-clay-700">du Centre.</em>
+                  Un courrier court <em className="italic font-light text-ember-700">du Centre.</em>
                 </>
               )}
             </h2>
@@ -670,13 +669,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               href={prefix + "/infolettre"}
               className="group inline-flex items-center gap-2 self-start text-sm font-semibold text-ink-950 md:self-end"
             >
-              <span className="underline underline-offset-[6px] decoration-clay-600 group-hover:decoration-ink-950">
+              <span className="underline underline-offset-[6px] decoration-ember-600 group-hover:decoration-ink-950">
                 {english ? "Subscribe to the newsletter" : "S'abonner à l'infolettre"}
               </span>
               <ArrowUpRight
                 size={18}
                 aria-hidden="true"
-                className="text-clay-700 transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+                className="text-ember-700 transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
               />
             </a>
           </div>

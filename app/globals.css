@@ -44,29 +44,31 @@
   --color-ivory-50: #fdfbf5;
   --color-ivory-100: #f8f4e9;
 
-  /* Ember — flag red at full saturation */
-  --color-ember-500: #d94d3e;
-  --color-ember-600: #c94436; /* primary CTA */
-  --color-ember-700: #a9372c;
-  --color-ember-800: #7f291f;
+  /* Ember — matches the Chadian flag red in the CCTC logo */
+  --color-ember-400: #ef5245;
+  --color-ember-500: #e63628;
+  --color-ember-600: #cc2a1e; /* primary CTA */
+  --color-ember-700: #a72015;
+  --color-ember-800: #7d1810;
 
-  /* Saffron — flag yellow, usable as a full surface */
-  --color-saffron-300: #f0cd6f;
-  --color-saffron-500: #e6b23b;
-  --color-saffron-600: #c7962a;
-  --color-saffron-700: #9c7320; /* deep enough for text on paper (AA) */
+  /* Saffron — matches the flag yellow in the CCTC logo */
+  --color-saffron-200: #fff0b8;
+  --color-saffron-300: #ffe08a;
+  --color-saffron-500: #fecb2e;
+  --color-saffron-600: #d8a922;
+  --color-saffron-700: #8c6c15; /* text on paper (AA) */
 
-  /* Forest — long-form editorial surface + anchor hero/donate blocks */
-  --color-forest-500: #1f5748;
-  --color-forest-600: #194a3d;
+  /* Royal — the Chadian blue from the CCTC logo; replaces forest as the dark anchor */
+  --color-royal-400: #3b7dd1;
+  --color-royal-500: #1f5faa;
+  --color-royal-600: #174d8c;
+  --color-royal-700: #103a6b;
+  --color-royal-900: #0a2548;
+
+  /* Forest + clay kept only to avoid breaking any lingering reference; not used on homepage any more */
   --color-forest-700: #153d35;
-  --color-forest-800: #10322b;
   --color-forest-900: #0d2823;
-
-  /* Clay — earthy terracotta (warmer counterpart to ember; use for section labels, pull-quote rules, non-CTA accents) */
-  --color-clay-200: #e9b79e;
   --color-clay-500: #c25f3f;
-  --color-clay-600: #a94e30;
   --color-clay-700: #8c3f26;
 
   /* Fog — cool neutrals; 500 is decorative only (WCAG), 700 for muted text on paper */
