@@ -43,6 +43,27 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         aria-labelledby="hero-title"
         className="relative isolate w-full overflow-hidden bg-royal-900 text-paper-50"
       >
+        <img
+          src={home?.image ? `/api/media/${home.image.id}.webp` : "/brand/performance.jpg"}
+          alt={
+            home?.image?.alt ??
+            (english
+              ? "Musicians in blue, yellow and red perform outdoors with a balafon."
+              : "Des musiciens vêtus de bleu, de jaune et de rouge jouent en plein air avec un balafon.")
+          }
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
+          className="absolute inset-0 -z-10 h-full w-full object-cover object-[70%_30%]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-royal-900 from-25% via-royal-900/80 via-55% to-royal-900/20"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-royal-900 via-royal-900/40 to-transparent md:bg-none"
+        />
         <div className="relative mx-auto flex min-h-[80svh] max-w-[1200px] flex-col justify-center px-6 pt-20 pb-24 sm:px-10 md:pt-28 md:pb-32 lg:px-20 lg:pt-32 lg:pb-40">
           <p
             className="font-body text-paper-300"
