@@ -412,7 +412,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               >
                 {english ? (
                   <>
-                    Three more <em className="italic font-light text-ember-700">ways to show up.</em>
+                    Three more{" "}
+                    <em className="italic font-light text-ember-700">ways to show up.</em>
                   </>
                 ) : (
                   <>
