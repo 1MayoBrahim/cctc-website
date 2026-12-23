@@ -43,139 +43,73 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         aria-labelledby="hero-title"
         className="relative isolate w-full overflow-hidden bg-royal-900 text-paper-50"
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-[0.07]"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 1px 1px, rgba(246,241,232,0.8) 1px, transparent 0)",
-            backgroundSize: "28px 28px",
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-6 hidden flex-col items-center justify-between py-10 font-semibold uppercase tracking-[0.3em] text-paper-50/50 md:flex md:left-8 lg:left-10"
-          style={{ fontSize: "0.625rem" }}
-        >
-          <span>CCTC · Montréal</span>
-          <span className="rotate-180" style={{ writingMode: "vertical-rl" }}>
-            {english ? "Chadian community of Canada" : "Communauté tchadienne du Canada"}
-          </span>
-        </div>
-        <div className="relative mx-auto grid min-h-[92svh] max-w-[1400px] grid-cols-1 gap-10 px-6 pt-14 pb-20 sm:px-10 md:pt-20 md:pb-24 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-16 lg:px-20 lg:pt-28">
-          <div className="relative flex flex-col justify-between">
-            <div>
-              <div
-                className="flex items-center gap-4 font-semibold uppercase tracking-[0.3em] text-saffron-300"
-                style={{ fontSize: "0.7rem" }}
-              >
-                <span className="h-px w-10 bg-saffron-500" aria-hidden="true" />
-                <span>Édition 2026 · N°01</span>
-              </div>
-              <p
-                className="mt-14 max-w-[18ch] font-medium uppercase tracking-[0.18em] text-paper-300"
-                style={{ fontSize: "0.75rem" }}
-              >
-                {t("home.heroEyebrow")}
-              </p>
-            </div>
-            <h1
-              id="hero-title"
-              className="font-display text-paper-50 [overflow-wrap:break-word] [word-break:normal] [hyphens:none]"
-              style={{
-                fontSize: "clamp(3rem, 1.5rem + 5.5vw, 7.5rem)",
-                lineHeight: 0.92,
-                letterSpacing: "-0.035em",
-                marginTop: "clamp(2.5rem, 2rem + 2vw, 4.5rem)",
-              }}
-            >
-              {home?.title ? (
-                home.title
-              ) : english ? (
-                <>
-                  <span className="block">Shared roots.</span>
-                  <span className="block">
-                    A future <em className="italic font-light text-saffron-300">to build.</em>
-                  </span>
-                </>
-              ) : (
-                <>
-                  <span className="block">Des racines</span>
-                  <span className="block">communes.</span>
-                  <span className="block">Un avenir à</span>
-                  <span className="block">
-                    <em className="italic font-light text-saffron-300">construire.</em>
-                  </span>
-                </>
-              )}
-            </h1>
-            <div className="mt-12 flex flex-col gap-10 sm:flex-row sm:items-end sm:justify-between">
-              <p
-                className="max-w-[44ch] text-paper-300"
-                style={{ fontSize: "clamp(1rem, 0.95rem + 0.4vw, 1.25rem)", lineHeight: 1.5 }}
-              >
-                {home?.lead || t("home.heroLead")}
-              </p>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-3">
-                <a
-                  href={href}
-                  className="group inline-flex items-center gap-2 bg-saffron-500 px-6 py-3.5 text-sm font-semibold text-ink-950 transition hover:bg-saffron-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron-500"
-                >
-                  <span>{t("home.heroServices")}</span>
-                  <ArrowUpRight
-                    aria-hidden="true"
-                    size={18}
-                    className="transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
-                  />
-                </a>
-                <a
-                  href={prefix + "/demande-service"}
-                  className="group inline-flex items-center gap-2 border border-paper-50/25 px-5 py-3 text-sm font-semibold text-paper-50 transition hover:border-saffron-500 hover:text-saffron-300"
-                >
-                  <span>{english ? "Need support?" : "Besoin d'accompagnement ?"}</span>
-                  <ArrowUpRight size={16} aria-hidden="true" />
-                </a>
-              </div>
-            </div>
-          </div>
-          <div className="relative">
-            <div className="relative aspect-[4/5] overflow-hidden lg:mt-10">
-              <img
-                src={home?.image ? `/api/media/${home.image.id}.webp` : "/brand/performance.jpg"}
-                alt={
-                  home?.image?.alt ??
-                  (english
-                    ? "Musicians in blue, yellow and red perform outdoors with a balafon."
-                    : "Des musiciens vêtus de bleu, de jaune et de rouge jouent en plein air avec un balafon.")
-                }
-                loading="eager"
-                decoding="async"
-                fetchPriority="high"
-                className="absolute inset-0 h-full w-full object-cover object-[70%_30%]"
-              />
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-royal-900 via-royal-900/40 to-transparent"
-              />
-              <span
-                aria-hidden="true"
-                className="absolute -top-2 -left-2 h-10 w-10 border-t-2 border-l-2 border-saffron-500"
-              />
-              <span
-                aria-hidden="true"
-                className="absolute -bottom-2 -right-2 h-10 w-10 border-b-2 border-r-2 border-ember-500"
-              />
-            </div>
-            {home?.featured_path && (
-              <a
-                href={home.featured_path}
-                className="mt-6 inline-flex max-w-full items-center gap-2 py-2 text-sm font-semibold text-saffron-300 underline underline-offset-4 decoration-saffron-500/40 hover:decoration-saffron-500"
-              >
-                <span className="truncate">{home.featured_title}</span>
-                <ArrowUpRight size={16} aria-hidden="true" className="shrink-0" />
-              </a>
+        <div className="relative mx-auto flex min-h-[80svh] max-w-[1200px] flex-col justify-center px-6 pt-20 pb-24 sm:px-10 md:pt-28 md:pb-32 lg:px-20 lg:pt-32 lg:pb-40">
+          <p
+            className="font-body text-paper-300"
+            style={{ fontSize: "clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem)" }}
+          >
+            {english
+              ? "Centre Communautaire Tchadien du Canada · Montréal"
+              : "Centre Communautaire Tchadien du Canada · Montréal"}
+          </p>
+          <h1
+            id="hero-title"
+            className="mt-10 max-w-[18ch] font-display text-paper-50 [overflow-wrap:break-word] [word-break:normal] [hyphens:none]"
+            style={{
+              fontSize: "clamp(2.75rem, 1.5rem + 5vw, 6.5rem)",
+              lineHeight: 0.95,
+              letterSpacing: "-0.03em",
+            }}
+          >
+            {home?.title ? (
+              home.title
+            ) : english ? (
+              <>
+                Shared roots. A future{" "}
+                <em className="italic font-light text-saffron-300">to build.</em>
+              </>
+            ) : (
+              <>
+                Des racines communes. Un avenir à{" "}
+                <em className="italic font-light text-saffron-300">construire.</em>
+              </>
             )}
+          </h1>
+          <p
+            className="mt-10 max-w-[56ch] font-body text-paper-300"
+            style={{ fontSize: "clamp(1.05rem, 0.95rem + 0.5vw, 1.35rem)", lineHeight: 1.5 }}
+          >
+            {home?.lead || t("home.heroLead")}
+          </p>
+          <div className="mt-12 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+            <a
+              href={href}
+              className="group inline-flex items-center justify-center gap-2 whitespace-nowrap bg-saffron-500 px-6 py-3.5 text-sm font-semibold text-ink-950 transition hover:bg-saffron-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron-500"
+            >
+              <span>{t("home.heroServices")}</span>
+              <ArrowUpRight
+                aria-hidden="true"
+                size={18}
+                className="transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+              />
+            </a>
+            <a
+              href={prefix + "/demande-service"}
+              className="group inline-flex items-center justify-center gap-2 whitespace-nowrap border border-paper-50/30 px-5 py-3 text-sm font-semibold text-paper-50 transition hover:border-saffron-500 hover:text-saffron-300"
+            >
+              <span>{english ? "Need support?" : "Besoin d'accompagnement ?"}</span>
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
           </div>
+          {home?.featured_path && (
+            <a
+              href={home.featured_path}
+              className="mt-12 inline-flex items-center gap-2 text-sm font-medium text-saffron-300 underline underline-offset-4 decoration-saffron-500/40 hover:decoration-saffron-500"
+            >
+              <span className="truncate">{home.featured_title}</span>
+              <ArrowUpRight size={16} aria-hidden="true" className="shrink-0" />
+            </a>
+          )}
         </div>
         <div
           aria-hidden="true"
@@ -195,25 +129,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         }}
       >
         <div className="mx-auto max-w-[1200px] px-6 md:px-10 lg:px-20">
-          <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,5fr)]">
-            <div className="flex flex-col gap-4">
-              <p
-                className="font-semibold uppercase tracking-[0.28em] text-ember-700"
-                style={{ fontSize: "0.7rem" }}
-              >
-                {english ? "§ 01" : "§ 01"}
-              </p>
-              <p
-                className="font-semibold uppercase tracking-[0.18em] text-ink-950/70"
-                style={{ fontSize: "0.75rem" }}
-              >
-                {english ? "Who we are" : "Qui sommes-nous"}
-              </p>
-            </div>
-            <div>
+          <div>
+            <p
+              className="font-body text-ember-700"
+              style={{ fontSize: "clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem)" }}
+            >
+              {english ? "Who we are" : "Qui sommes-nous"}
+            </p>
+            <div className="mt-6">
               <h2
                 id="identity-title"
-                className="font-display text-ink-950"
+                className="max-w-[20ch] font-display text-ink-950"
                 style={{
                   fontSize: "clamp(2rem, 1rem + 4vw, 5rem)",
                   lineHeight: 1.03,
@@ -318,51 +244,34 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         }}
       >
         <div className="mx-auto max-w-[1200px] px-6 md:px-10 lg:px-20">
-          <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,5fr)]">
-            <p
-              className="font-semibold uppercase tracking-[0.28em] text-ember-700"
-              style={{ fontSize: "0.7rem" }}
-            >
-              § 05
-            </p>
-            <p
-              className="font-semibold uppercase tracking-[0.18em] text-ink-950/70"
-              style={{ fontSize: "0.75rem" }}
-            >
-              {english ? "Belonging, four ways" : "Appartenir, quatre façons"}
-            </p>
-          </div>
+          <p
+            className="font-body text-ember-700"
+            style={{ fontSize: "clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem)" }}
+          >
+            {english ? "How to belong" : "Comment s'engager"}
+          </p>
           <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-20">
             <a
               href={prefix + "/devenir-membre"}
-              className="group relative isolate flex flex-col overflow-hidden bg-royal-900 p-8 text-paper-50 md:p-12 lg:min-h-[32rem] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron-500"
+              className="group relative isolate flex flex-col overflow-hidden border-l-4 border-ember-500 bg-paper-100 p-8 text-ink-950 md:p-12 lg:min-h-[32rem] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-500"
             >
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 right-0 w-1/2 opacity-30"
-                style={{
-                  backgroundImage:
-                    "radial-gradient(circle at 1px 1px, rgba(246,241,232,0.5) 1px, transparent 0)",
-                  backgroundSize: "20px 20px",
-                }}
-              />
-              <div className="relative flex items-center justify-between gap-6">
+              <div className="flex items-center justify-between gap-6">
                 <span
-                  className="font-semibold uppercase tracking-[0.28em] text-saffron-300"
-                  style={{ fontSize: "0.7rem" }}
+                  className="font-body text-ember-700"
+                  style={{ fontSize: "0.9rem" }}
                 >
-                  {english ? "Featured · Member" : "À la une · Membre"}
+                  {english ? "Member" : "Membre"}
                 </span>
                 <span
-                  className="font-display text-paper-50/60"
-                  style={{ fontSize: "1.5rem", lineHeight: 1 }}
+                  className="font-display text-ink-950/40"
+                  style={{ fontSize: "1.25rem", lineHeight: 1 }}
                   aria-hidden="true"
                 >
                   01
                 </span>
               </div>
               <h3
-                className="relative mt-10 font-display text-paper-50"
+                className="mt-10 font-display text-ink-950"
                 style={{
                   fontSize: "clamp(2rem, 1.3rem + 2.5vw, 3.75rem)",
                   lineHeight: 0.98,
@@ -372,24 +281,24 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 {english ? (
                   <>
                     Join the Centre{" "}
-                    <em className="italic font-light text-saffron-300">officially.</em>
+                    <em className="italic font-light text-ember-700">officially.</em>
                   </>
                 ) : (
                   <>
                     Devenez membre{" "}
-                    <em className="italic font-light text-saffron-300">officiellement.</em>
+                    <em className="italic font-light text-ember-700">officiellement.</em>
                   </>
                 )}
               </h3>
               <p
-                className="relative mt-6 max-w-[42ch] text-paper-300"
+                className="mt-6 max-w-[42ch] text-fog-700"
                 style={{ fontSize: "clamp(1rem, 0.95rem + 0.3vw, 1.15rem)", lineHeight: 1.55 }}
               >
                 {english
                   ? "An official membership is the clearest way to stand with the Centre: you support the mandate and you take part in community decisions."
                   : "Une adhésion officielle est la manière la plus claire de vous tenir aux côtés du Centre : vous soutenez le mandat et vous prenez part aux décisions de la communauté."}
               </p>
-              <span className="relative mt-auto flex items-center gap-2 pt-10 text-sm font-semibold text-saffron-300">
+              <span className="mt-auto flex items-center gap-2 pt-10 text-sm font-semibold text-ember-700">
                 <span className="underline-offset-4 group-hover:underline">
                   {english ? "Become a member" : "Devenir membre"}
                 </span>
@@ -468,8 +377,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                       </span>
                       <div className="flex-1">
                         <p
-                          className="font-semibold uppercase tracking-[0.18em] text-ink-950"
-                          style={{ fontSize: "0.72rem" }}
+                          className="font-body text-ember-700"
+                          style={{ fontSize: "0.9rem" }}
                         >
                           {row.role}
                         </p>
@@ -513,16 +422,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
       <section
         aria-labelledby="donate-title"
-        className="relative isolate overflow-hidden bg-royal-900 text-paper-50"
+        className="relative isolate bg-paper-100 text-ink-950"
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 w-px bg-paper-50/10"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 w-px bg-paper-50/10"
-        />
         <div
           className="relative mx-auto max-w-[1200px] px-6 md:px-10 lg:px-20"
           style={{
@@ -530,42 +431,40 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             paddingBottom: "var(--space-section-lg)",
           }}
         >
-          <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,5fr)]">
-            <p
-              className="font-semibold uppercase tracking-[0.28em] text-ember-500"
-              style={{ fontSize: "0.7rem" }}
-            >
-              § 06
-            </p>
-            <p
-              className="font-semibold uppercase tracking-[0.18em] text-paper-300"
-              style={{ fontSize: "0.75rem" }}
-            >
-              {english ? "Support the Centre" : "Soutenir le Centre"}
-            </p>
-          </div>
-          <h2
-            id="donate-title"
-            className="mt-10 font-display text-paper-50"
-            style={{
-              fontSize: "clamp(3rem, 1.6rem + 5vw, 8.5rem)",
-              lineHeight: 0.9,
-              letterSpacing: "-0.04em",
-            }}
+          <p
+            className="font-body text-ember-700"
+            style={{ fontSize: "clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem)" }}
           >
-            {english ? (
-              <>
-                Keep the doors <em className="italic font-light text-saffron-300">open.</em>
-              </>
-            ) : (
-              <>
-                Gardez les portes <em className="italic font-light text-saffron-300">ouvertes.</em>
-              </>
-            )}
-          </h2>
-          <div className="mt-14 grid gap-10 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:items-end md:gap-20">
+            {english ? "Support the Centre" : "Soutenir le Centre"}
+          </p>
+          <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-12">
+            <h2
+              id="donate-title"
+              className="max-w-[18ch] font-display text-ink-950"
+              style={{
+                fontSize: "clamp(2.5rem, 1.5rem + 4vw, 6rem)",
+                lineHeight: 0.95,
+                letterSpacing: "-0.035em",
+              }}
+            >
+              {english ? (
+                <>
+                  Keep the doors <em className="italic font-light text-ember-700">open.</em>
+                </>
+              ) : (
+                <>
+                  Gardez les portes <em className="italic font-light text-ember-700">ouvertes.</em>
+                </>
+              )}
+            </h2>
+            <span
+              aria-hidden="true"
+              className="hidden h-24 w-3 shrink-0 bg-saffron-500 lg:block"
+            />
+          </div>
+          <div className="mt-12 grid gap-10 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:items-end md:gap-16">
             <p
-              className="max-w-[60ch] text-paper-300"
+              className="max-w-[60ch] text-fog-700"
               style={{ fontSize: "clamp(1.05rem, 0.95rem + 0.4vw, 1.3rem)", lineHeight: 1.5 }}
             >
               {english
@@ -575,7 +474,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <div className="flex flex-wrap items-center gap-x-3 gap-y-3 md:justify-end">
               <a
                 href={prefix + "/faire-un-don"}
-                className="group inline-flex items-center gap-2 bg-saffron-500 px-6 py-3.5 text-sm font-semibold text-ink-950 transition hover:bg-saffron-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron-500"
+                className="group inline-flex items-center justify-center gap-2 whitespace-nowrap bg-ember-600 px-6 py-3.5 text-sm font-semibold text-paper-50 transition hover:bg-ember-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-600"
               >
                 <span>{english ? "Make a donation" : "Faire un don"}</span>
                 <ArrowUpRight
@@ -586,14 +485,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               </a>
               <a
                 href={prefix + "/faire-un-don"}
-                className="inline-flex items-center gap-2 border border-paper-50/25 px-5 py-3 text-sm font-semibold text-paper-50 transition hover:border-saffron-500 hover:text-saffron-300"
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap border border-ink-950/25 px-5 py-3 text-sm font-semibold text-ink-950 transition hover:border-ember-600 hover:text-ember-700"
               >
                 <span>{english ? "Give monthly" : "Donner chaque mois"}</span>
                 <ArrowRight size={16} aria-hidden="true" />
               </a>
             </div>
           </div>
-          <dl className="mt-16 grid gap-6 border-t border-paper-50/15 pt-10 sm:grid-cols-3">
+          <dl className="mt-16 grid gap-8 border-t border-ink-950/15 pt-10 sm:grid-cols-3">
             {(
               [
                 {
@@ -614,13 +513,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             ).map((item) => (
               <div key={item.label}>
                 <dt
-                  className="font-semibold uppercase tracking-[0.18em] text-saffron-300"
-                  style={{ fontSize: "0.7rem" }}
+                  className="font-body text-ember-700"
+                  style={{ fontSize: "0.9rem" }}
                 >
                   {item.label}
                 </dt>
                 <dd
-                  className="mt-3 font-display text-paper-50"
+                  className="mt-2 font-display text-ink-950"
                   style={{ fontSize: "clamp(1.15rem, 1rem + 0.5vw, 1.5rem)", lineHeight: 1.2 }}
                 >
                   {item.value}
