@@ -95,10 +95,7 @@ export async function AboutPage({ params, topic }: AboutProps & { topic: Topic }
         </div>
       </section>
 
-      <nav
-        aria-label={copy.navigation}
-        className="relative bg-paper-50 border-b border-ink-950/10"
-      >
+      <nav aria-label={copy.navigation} className="relative bg-paper-50 border-b border-ink-950/10">
         <div className="mx-auto max-w-[1200px] px-6 sm:px-10 lg:px-20">
           <ul className="flex flex-wrap gap-x-8 gap-y-2 py-4 text-sm font-medium">
             {(Object.keys(paths) as Topic[]).map((key) => {
