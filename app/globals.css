@@ -65,12 +65,6 @@
   --color-royal-700: #103a6b;
   --color-royal-900: #0a2548;
 
-  /* Forest + clay kept only to avoid breaking any lingering reference; not used on homepage any more */
-  --color-forest-700: #153d35;
-  --color-forest-900: #0d2823;
-  --color-clay-500: #c25f3f;
-  --color-clay-700: #8c3f26;
-
   /* Fog — cool neutrals; 500 is decorative only (WCAG), 700 for muted text on paper */
   --color-fog-500: #7889a4;
   --color-fog-700: #4a5a76;

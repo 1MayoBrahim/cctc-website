@@ -165,7 +165,7 @@ export async function BoardRoster({ locale }: { locale: string }) {
                     />
                   </div>
                   <div className="mt-5">
-                    <p className="text-[11px] font-medium tracking-[0.2em] text-ember-700 uppercase">
+                    <p className="text-eyebrow font-medium tracking-[0.2em] text-ember-700 uppercase">
                       {role}
                     </p>
                     <h3 className="mt-2 font-display text-2xl text-ink-950 sm:text-3xl">

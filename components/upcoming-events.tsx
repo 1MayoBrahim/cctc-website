@@ -93,7 +93,7 @@ export async function UpcomingEvents({ locale }: { locale: string }) {
                 <div className="flex items-start gap-4">
                   <div className="flex w-16 shrink-0 flex-col items-center rounded-md bg-ink-950 py-2 font-display leading-none text-paper-50">
                     <span className="text-2xl">{day}</span>
-                    <span className="mt-1 text-[0.7rem] uppercase tracking-[0.1em] text-saffron-500">
+                    <span className="mt-1 text-eyebrow uppercase tracking-[0.1em] text-saffron-500">
                       {month}
                     </span>
                   </div>
