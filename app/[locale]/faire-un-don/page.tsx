@@ -47,7 +47,13 @@ export default async function Donate({ params, searchParams }: Props) {
               "radial-gradient(42rem 28rem at 8% 0%, rgba(254,203,46,0.18), transparent 70%), radial-gradient(44rem 32rem at 100% 100%, rgba(204,42,30,0.22), transparent 70%)",
           }}
         />
-        <div className="relative mx-auto max-w-[1200px] px-6 pt-24 pb-16 sm:px-10 md:pt-32 md:pb-24 lg:px-20 lg:pt-40 lg:pb-28">
+        <div
+          className="relative mx-auto max-w-[1200px] px-6 sm:px-10 lg:px-20"
+          style={{
+            paddingTop: "var(--space-section-lg)",
+            paddingBottom: "var(--space-section-lg)",
+          }}
+        >
           <p
             className="font-body text-saffron-300"
             style={{ fontSize: "clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem)" }}
