@@ -73,17 +73,33 @@ This file is the cross-session continuation anchor. Each session appends; nothin
 
 Remaining ceiling: the data-backed sections (Impact / Projects / Stories) can't be built without schema work; photography is still the single biggest visual drag; mobile QA has not been done; accessibility has not been formally audited.
 
+### 2026-12-25 — PREMIUM_UI_DESIGN audit + P0/P1 remediation
+
+Context: user set a new design-quality bar (`PREMIUM_UI_DESIGN.md` at repo root) and asked for a full audit + remediation pass.
+
+- **Audit (`docs/redesign/PREMIUM_AUDIT.md`).** Static code sweep (grep for arbitrary px/rem, mixed radii, inline hex, non-ramp fonts) + browser screenshots at 360/768/1280 for home, services, about, donate, contact, blog. Findings catalogued as 3 P0, 7 P1, 5 P2.
+- **P0-1 — `/faire-un-don` rebuild.** The page was a single "coming soon" card; every home donate CTA landed there. Replaced with an ink hero + why-give trust panel (CRA #708321021RR0001 called out) + three giving methods (cheque, contact-the-Centre with phone/email, transparent "en ligne — bientôt" with newsletter link). Stripe test flow preserved behind the existing `stripeTestEnabled()` flag. Commit `6ec03d1`.
+- **P0-3 — footer brand lockup.** `site-shell.tsx` footer `<h2>` was hyphenating "Communautaire" mid-word at ~768. Added `hyphens-none [overflow-wrap:normal]`. Same commit.
+- **P0-2 — blog/events empty state.** Was a single-line "Aucune actualité…" box. Replaced the collection-empty branch with an editorial panel (Fraunces heading, lede, three CTAs: newsletter / about / contact); kept the category-empty and unavailable branches as the compact alert. Same commit.
+- **P1-5 — typography off-ramp.** `text-[11px]` / `text-[0.7rem]` / `text-[clamp(...)]` → `text-eyebrow` / `text-eyebrow` / `text-display-md` tokens. Commit `5371232`.
+- **P1-6 — palette cleanup.** Removed unused `--color-forest-*` and `--color-clay-*` from `@theme`. Palette is 7 families now (ink, paper, ivory, ember, saffron, royal, fog). Same commit.
+- **Pushed to origin/main.** Vercel redeploys automatically.
+
+**Still open from the audit — explicitly documented in `PREMIUM_AUDIT.md`:**
+- P1-4 — radius standardization across ~29 components (inputs → rounded-lg, cards → rounded-xl, editorial → rounded-2xl, pills → rounded-full). Big diff, deserves its own session.
+- P1-7 — migrate `max-w-[1200px]` arbitrary value to a `.container-editorial` utility across ~10 call-sites.
+- P1-8 — form-container ↔ input radius mismatch; closes once P1-4 lands.
+- P1-9 — button loading states; needs per-form interaction audit on contact/membership/newsletter/auth flows.
+- P1-10 — services index rows look clickable but aren't; pick (a) tone-down or (b) anchor drill-downs.
+- P2-11 — hero Seun Kuti poster asset; user decision.
+- P2-13 — per-route `generateMetadata` SEO sweep; deferred to its own pass.
+
 ### Next-session kickoff checklist
 
 Pick up here:
-1. Read this file.
-2. Read `CREATIVE_DIRECTION.md` to recall the direction.
-3. Choose one of:
-   - **Push the four unpushed commits** (`dddf2f8`, `39e1be2`, `40ce2a2`) to `origin/main` — auto-mode blocked the push at end of session. Vercel will redeploy on push. Nothing destructive, all additive.
-   - **Mobile QA pass** on the new homepage — 360, 390, 430, 768, 1024, 1280. The hero fluid headline, the engagement 4-card grid and the Donate two-column layout have not been visually verified at those widths.
-   - **Define new Supabase tables** for Projects, Impact, Stories so the §11 S05/S06/S07 sections can be built without inventing content. Minimum columns: `projects(id, title, lead, status, start_year, hero_image_id)`, `impact_metrics(id, label, value, unit, verified_source)`, `stories(id, headline, lede, body, author, verified: boolean)`. All need staff-only RLS writes and anon reads for published rows only.
-   - **Hero photo swap** — the current image surfaces a Seun Kuti poster behind the dancers. A cleaner documentary portrait from the archive would elevate the hero. This is an asset decision, not code.
-   - **Start Phase 5** by picking one public page (About / Services detail / Board) and giving it the same editorial treatment.
+1. Read `PROGRESS.md` (this file) and `PREMIUM_AUDIT.md`.
+2. Choose one of the explicitly-documented open items above.
+3. Independent UI/UX reviewer pass — the audit task list still has it as the last step; could run before more remediation to catch anything missed.
 4. Do the work with the same loop: edit → commit → push → screenshot → iterate.
 5. Append a new session entry below this one. Never delete prior entries.
 
