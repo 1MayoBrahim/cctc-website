@@ -306,14 +306,14 @@ export async function Editorial({
           <div className="mt-8 flex flex-wrap gap-x-3 gap-y-3">
             <a
               href={`${locale === "en" ? "/en" : ""}/infolettre`}
-              className="inline-flex min-h-11 items-center gap-2 bg-ember-600 px-5 py-3 text-sm font-semibold text-paper-50 transition hover:bg-ember-500"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-ember-600 px-5 py-3 text-sm font-semibold text-paper-50 transition hover:bg-ember-500"
             >
               {locale === "en" ? "Subscribe to the newsletter" : "S'abonner à l'infolettre"}
               <ArrowUpRight size={16} aria-hidden="true" />
             </a>
             <a
               href={`${locale === "en" ? "/en" : ""}/qui-sommes-nous`}
-              className="inline-flex min-h-11 items-center gap-2 border border-ink-950/25 px-5 py-3 text-sm font-semibold text-ink-950 transition hover:border-ember-600 hover:text-ember-700"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-ink-950/25 px-5 py-3 text-sm font-semibold text-ink-950 transition hover:border-ember-600 hover:text-ember-700"
             >
               {locale === "en" ? "About the Centre" : "Le Centre"}
               <ArrowUpRight size={16} aria-hidden="true" />

@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
-import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import { Submit } from "@/components/account-panel";
 import { stripeTestEnabled } from "@/lib/stripe-config";
 import { createClient } from "@/lib/supabase/server";
+import { ArrowUpRight, Mail, Phone } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
@@ -65,13 +65,11 @@ export default async function Donate({ params, searchParams }: Props) {
           >
             {en ? (
               <>
-                Keep the doors{" "}
-                <em className="italic font-light text-ember-400">open.</em>
+                Keep the doors <em className="italic font-light text-ember-400">open.</em>
               </>
             ) : (
               <>
-                Gardez les portes{" "}
-                <em className="italic font-light text-ember-400">ouvertes.</em>
+                Gardez les portes <em className="italic font-light text-ember-400">ouvertes.</em>
               </>
             )}
           </h1>
@@ -292,13 +290,19 @@ export default async function Donate({ params, searchParams }: Props) {
               <ul className="mt-6 space-y-3 text-sm text-ink-950">
                 <li className="flex items-center gap-2">
                   <Mail size={16} aria-hidden="true" className="text-ember-700" />
-                  <a href="mailto:info@cctc-td.ca" className="underline decoration-ember-600/40 underline-offset-4 hover:decoration-ember-600">
+                  <a
+                    href="mailto:info@cctc-td.ca"
+                    className="underline decoration-ember-600/40 underline-offset-4 hover:decoration-ember-600"
+                  >
                     info@cctc-td.ca
                   </a>
                 </li>
                 <li className="flex items-center gap-2">
                   <Phone size={16} aria-hidden="true" className="text-ember-700" />
-                  <a href="tel:+15145725566" className="underline decoration-ember-600/40 underline-offset-4 hover:decoration-ember-600">
+                  <a
+                    href="tel:+15145725566"
+                    className="underline decoration-ember-600/40 underline-offset-4 hover:decoration-ember-600"
+                  >
                     (514) 572-5566
                   </a>
                 </li>
@@ -377,7 +381,10 @@ export default async function Donate({ params, searchParams }: Props) {
                 : "Utilisez uniquement une carte de test Stripe. Aucun montant ne sera prélevé et aucun reçu fiscal ne sera émis."}
             </p>
             {error && (
-              <p role="alert" className="mt-6 rounded-lg border border-ember-500/40 bg-ember-500/5 px-4 py-3 text-sm text-ember-700">
+              <p
+                role="alert"
+                className="mt-6 rounded-lg border border-ember-500/40 bg-ember-500/5 px-4 py-3 text-sm text-ember-700"
+              >
                 {en ? "Checkout failed. Please try again." : "La simulation a échoué. Réessayez."}
               </p>
             )}
@@ -387,7 +394,11 @@ export default async function Donate({ params, searchParams }: Props) {
               </p>
             )}
             {user?.email_confirmed_at ? (
-              <form action="/api/stripe/checkout" method="post" className="mt-10 space-y-6 rounded-2xl border border-ink-950/10 bg-paper-50 p-6 sm:p-8">
+              <form
+                action="/api/stripe/checkout"
+                method="post"
+                className="mt-10 space-y-6 rounded-2xl border border-ink-950/10 bg-paper-50 p-6 sm:p-8"
+              >
                 <input type="hidden" name="locale" value={locale} />
                 <input type="hidden" name="requestId" value={randomUUID()} />
                 <label className="block text-sm font-medium text-ink-950">
@@ -406,7 +417,10 @@ export default async function Donate({ params, searchParams }: Props) {
               </form>
             ) : (
               <div className="mt-10 rounded-2xl border border-ink-950/10 bg-paper-50 p-6 text-sm text-fog-700 sm:p-8">
-                <a className="font-semibold text-ember-700 underline decoration-ember-600/40 underline-offset-4 hover:decoration-ember-600" href={prefix + "/connexion"}>
+                <a
+                  className="font-semibold text-ember-700 underline decoration-ember-600/40 underline-offset-4 hover:decoration-ember-600"
+                  href={prefix + "/connexion"}
+                >
                   {en ? "Sign in with a verified account" : "Se connecter avec un compte vérifié"}
                 </a>
                 <span className="ml-1">

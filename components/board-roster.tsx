@@ -58,7 +58,7 @@ function Portrait({
       aria-hidden="true"
       className="relative flex size-full items-center justify-center bg-ink-950 text-paper-50"
     >
-      <span className="font-display text-[clamp(2.75rem,8vw,5.5rem)] leading-none tracking-tight">
+      <span className="font-display text-display-md leading-none tracking-tight">
         {initials(name)}
       </span>
       <span className="absolute inset-x-6 bottom-6 h-px bg-saffron-500" />
