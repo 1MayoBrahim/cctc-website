@@ -265,20 +265,13 @@ export async function Editorial({
           aria-labelledby="empty-title"
           className="mt-12 rounded-2xl border border-ink-950/10 bg-paper-50 p-8 sm:p-12"
         >
-          <p
-            className="font-body text-ember-700"
-            style={{ fontSize: "clamp(0.9rem, 0.85rem + 0.2vw, 1rem)" }}
-          >
+          <p className="font-body text-body text-ember-700">
             {locale === "en" ? "In preparation" : "En préparation"}
           </p>
           <h2
             id="empty-title"
-            className="mt-5 max-w-[22ch] font-display text-ink-950"
-            style={{
-              fontSize: "clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem)",
-              lineHeight: 1.1,
-              letterSpacing: "-0.02em",
-            }}
+            className="mt-5 max-w-[22ch] font-display text-display-xs text-ink-950"
+            style={{ lineHeight: 1.1, letterSpacing: "-0.02em" }}
           >
             {collection === "blog"
               ? locale === "en"
@@ -288,13 +281,7 @@ export async function Editorial({
                 ? "The next gathering is being planned."
                 : "Le prochain rassemblement se prépare."}
           </h2>
-          <p
-            className="mt-6 max-w-[56ch] text-fog-700"
-            style={{
-              fontSize: "clamp(1rem, 0.96rem + 0.2vw, 1.12rem)",
-              lineHeight: 1.6,
-            }}
-          >
+          <p className="mt-6 max-w-[56ch] text-body text-fog-700" style={{ lineHeight: 1.6 }}>
             {collection === "blog"
               ? locale === "en"
                 ? "While we prepare the next stories from the Centre, you can follow along through the newsletter, discover our mission, or write to us directly."

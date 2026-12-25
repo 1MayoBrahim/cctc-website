@@ -65,22 +65,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-royal-900 via-royal-900/40 to-transparent md:bg-none"
         />
         <div className="relative mx-auto flex min-h-[80svh] max-w-[1200px] flex-col justify-center px-6 pt-20 pb-24 sm:px-10 md:pt-28 md:pb-32 lg:px-20 lg:pt-32 lg:pb-40">
-          <p
-            className="font-body text-paper-300"
-            style={{ fontSize: "clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem)" }}
-          >
+          <p className="font-body text-body text-paper-300">
             {english
               ? "Centre Communautaire Tchadien du Canada · Montréal"
               : "Centre Communautaire Tchadien du Canada · Montréal"}
           </p>
           <h1
             id="hero-title"
-            className="mt-10 max-w-[18ch] font-display text-paper-50 [overflow-wrap:break-word] [word-break:normal] [hyphens:none]"
-            style={{
-              fontSize: "clamp(2.75rem, 1.5rem + 5vw, 6.5rem)",
-              lineHeight: 0.95,
-              letterSpacing: "-0.03em",
-            }}
+            className="mt-10 max-w-[18ch] font-display text-display-lg text-paper-50 [overflow-wrap:break-word] [word-break:normal] [hyphens:none]"
+            style={{ lineHeight: 0.95, letterSpacing: "-0.03em" }}
           >
             {home?.title ? (
               home.title
@@ -97,8 +90,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             )}
           </h1>
           <p
-            className="mt-10 max-w-[56ch] font-body text-paper-300"
-            style={{ fontSize: "clamp(1.05rem, 0.95rem + 0.5vw, 1.35rem)", lineHeight: 1.5 }}
+            className="mt-10 max-w-[56ch] font-body text-body-lg text-paper-300"
+            style={{ lineHeight: 1.5 }}
           >
             {home?.lead || t("home.heroLead")}
           </p>
@@ -151,21 +144,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       >
         <div className="mx-auto max-w-[1200px] px-6 md:px-10 lg:px-20">
           <div>
-            <p
-              className="font-body text-ember-700"
-              style={{ fontSize: "clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem)" }}
-            >
+            <p className="font-body text-body text-ember-700">
               {english ? "Who we are" : "Qui sommes-nous"}
             </p>
             <div className="mt-6">
               <h2
                 id="identity-title"
-                className="max-w-[20ch] font-display text-ink-950"
-                style={{
-                  fontSize: "clamp(2rem, 1rem + 4vw, 5rem)",
-                  lineHeight: 1.03,
-                  letterSpacing: "-0.028em",
-                }}
+                className="max-w-[20ch] font-display text-display-md text-ink-950"
+                style={{ lineHeight: 1.03, letterSpacing: "-0.028em" }}
               >
                 {english ? (
                   <>
@@ -185,12 +171,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <div className="grid gap-12 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-20">
               <div>
                 <p
-                  className="font-display text-ink-950"
-                  style={{
-                    fontSize: "clamp(1.4rem, 1rem + 1.2vw, 2.1rem)",
-                    lineHeight: 1.3,
-                    letterSpacing: "-0.015em",
-                  }}
+                  className="font-display text-display-xs text-ink-950"
+                  style={{ lineHeight: 1.3, letterSpacing: "-0.015em" }}
                 >
                   {english
                     ? "We accompany the Chadian community in its social, cultural and economic integration in Canada — and we hold open a place to belong."
@@ -233,11 +215,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                     </span>
                     <div className="flex-1">
                       <p
-                        className="font-display text-ink-950"
-                        style={{
-                          fontSize: "clamp(1.1rem, 0.95rem + 0.4vw, 1.35rem)",
-                          lineHeight: 1.15,
-                        }}
+                        className="font-display text-body-lg text-ink-950"
+                        style={{ lineHeight: 1.15 }}
                       >
                         {pillar.title}
                       </p>
@@ -265,10 +244,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         }}
       >
         <div className="mx-auto max-w-[1200px] px-6 md:px-10 lg:px-20">
-          <p
-            className="font-body text-ember-700"
-            style={{ fontSize: "clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem)" }}
-          >
+          <p className="font-body text-body text-ember-700">
             {english ? "How to belong" : "Comment s'engager"}
           </p>
           <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-20">
@@ -289,12 +265,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 </span>
               </div>
               <h3
-                className="mt-10 font-display text-ink-950"
-                style={{
-                  fontSize: "clamp(2rem, 1.3rem + 2.5vw, 3.75rem)",
-                  lineHeight: 0.98,
-                  letterSpacing: "-0.03em",
-                }}
+                className="mt-10 font-display text-display-sm text-ink-950"
+                style={{ lineHeight: 0.98, letterSpacing: "-0.03em" }}
               >
                 {english ? (
                   <>
@@ -309,8 +281,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 )}
               </h3>
               <p
-                className="mt-6 max-w-[42ch] text-fog-700"
-                style={{ fontSize: "clamp(1rem, 0.95rem + 0.3vw, 1.15rem)", lineHeight: 1.55 }}
+                className="mt-6 max-w-[42ch] text-body text-fog-700"
+                style={{ lineHeight: 1.55 }}
               >
                 {english
                   ? "An official membership is the clearest way to stand with the Centre: you support the mandate and you take part in community decisions."
@@ -330,12 +302,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <div>
               <h2
                 id="engagement-title"
-                className="font-display text-ink-950"
-                style={{
-                  fontSize: "clamp(1.9rem, 1.2rem + 2.3vw, 4rem)",
-                  lineHeight: 0.98,
-                  letterSpacing: "-0.03em",
-                }}
+                className="font-display text-display-sm text-ink-950"
+                style={{ lineHeight: 0.98, letterSpacing: "-0.03em" }}
               >
                 {english ? (
                   <>
@@ -398,11 +366,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                           {row.role}
                         </p>
                         <p
-                          className="mt-2 font-display text-ink-950"
-                          style={{
-                            fontSize: "clamp(1.15rem, 0.95rem + 0.6vw, 1.5rem)",
-                            lineHeight: 1.2,
-                          }}
+                          className="mt-2 font-display text-lede text-ink-950"
+                          style={{ lineHeight: 1.2 }}
                         >
                           {row.line}
                         </p>
@@ -446,21 +411,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             paddingBottom: "var(--space-section-lg)",
           }}
         >
-          <p
-            className="font-body text-ember-700"
-            style={{ fontSize: "clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem)" }}
-          >
+          <p className="font-body text-body text-ember-700">
             {english ? "Support the Centre" : "Soutenir le Centre"}
           </p>
           <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-12">
             <h2
               id="donate-title"
-              className="max-w-[18ch] font-display text-ink-950"
-              style={{
-                fontSize: "clamp(2.5rem, 1.5rem + 4vw, 6rem)",
-                lineHeight: 0.95,
-                letterSpacing: "-0.035em",
-              }}
+              className="max-w-[18ch] font-display text-display-md text-ink-950"
+              style={{ lineHeight: 0.95, letterSpacing: "-0.035em" }}
             >
               {english ? (
                 <>
@@ -476,8 +434,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
           <div className="mt-12 grid gap-10 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:items-end md:gap-16">
             <p
-              className="max-w-[60ch] text-fog-700"
-              style={{ fontSize: "clamp(1.05rem, 0.95rem + 0.4vw, 1.3rem)", lineHeight: 1.5 }}
+              className="max-w-[60ch] text-body-lg text-fog-700"
+              style={{ lineHeight: 1.5 }}
             >
               {english
                 ? "The Centre is a registered charity. A one-time or monthly gift funds the welcome, the referrals, the gatherings, and the daily work of integration for the Chadian community in Canada."
@@ -528,8 +486,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   {item.label}
                 </dt>
                 <dd
-                  className="mt-2 font-display text-ink-950"
-                  style={{ fontSize: "clamp(1.15rem, 1rem + 0.5vw, 1.5rem)", lineHeight: 1.2 }}
+                  className="mt-2 font-display text-lede text-ink-950"
+                  style={{ lineHeight: 1.2 }}
                 >
                   {item.value}
                 </dd>
@@ -556,12 +514,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <div className="flex flex-col gap-6 border-t border-ink-950/15 pt-10 md:flex-row md:items-end md:justify-between md:gap-10">
             <h2
               id="newsletter-title"
-              className="max-w-[26ch] font-display text-ink-950"
-              style={{
-                fontSize: "clamp(1.5rem, 1rem + 1.6vw, 2.75rem)",
-                lineHeight: 1.05,
-                letterSpacing: "-0.025em",
-              }}
+              className="max-w-[26ch] font-display text-display-xs text-ink-950"
+              style={{ lineHeight: 1.05, letterSpacing: "-0.025em" }}
             >
               {english ? (
                 <>

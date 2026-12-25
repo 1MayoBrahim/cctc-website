@@ -58,29 +58,19 @@ export async function AboutPage({ params, topic }: AboutProps & { topic: Topic }
           }}
         />
         <div className="relative mx-auto max-w-[1200px] px-6 pt-20 pb-20 sm:px-10 md:pt-28 md:pb-28 lg:px-20 lg:pt-32 lg:pb-32">
-          <p
-            className="font-body text-saffron-300"
-            style={{ fontSize: "clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem)" }}
-          >
+          <p className="font-body text-body text-saffron-300">
             {eyebrow[topic]}
           </p>
           <h1
             id="about-title"
-            className="mt-8 max-w-[18ch] font-display text-paper-50 [overflow-wrap:break-word] [word-break:normal] [hyphens:none]"
-            style={{
-              fontSize: "clamp(2.5rem, 1.4rem + 4.5vw, 6rem)",
-              lineHeight: 0.98,
-              letterSpacing: "-0.03em",
-            }}
+            className="mt-8 max-w-[18ch] font-display text-display-md text-paper-50 [overflow-wrap:break-word] [word-break:normal] [hyphens:none]"
+            style={{ lineHeight: 0.98, letterSpacing: "-0.03em" }}
           >
             {page.title}
           </h1>
           <p
-            className="mt-8 max-w-[58ch] font-body text-paper-300"
-            style={{
-              fontSize: "clamp(1.05rem, 0.95rem + 0.5vw, 1.35rem)",
-              lineHeight: 1.55,
-            }}
+            className="mt-8 max-w-[58ch] font-body text-body-lg text-paper-300"
+            style={{ lineHeight: 1.55 }}
           >
             {page.lead}
           </p>
@@ -164,11 +154,7 @@ export async function AboutPage({ params, topic }: AboutProps & { topic: Topic }
         }}
       >
         <div className="mx-auto max-w-[1200px] px-6 sm:px-10 lg:px-20">
-          <p
-            id="about-sections-title"
-            className="font-body text-ember-700"
-            style={{ fontSize: "clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem)" }}
-          >
+          <p id="about-sections-title" className="font-body text-body text-ember-700">
             {english ? "In detail" : "Pour aller plus loin"}
           </p>
           <ol className="mt-10 flex flex-col divide-y divide-ink-950/10 border-t border-ink-950/15">
@@ -178,33 +164,22 @@ export async function AboutPage({ params, topic }: AboutProps & { topic: Topic }
                 className="grid gap-x-10 gap-y-5 py-10 md:grid-cols-[6rem_minmax(0,1fr)] md:gap-x-14 md:py-14 lg:grid-cols-[7rem_minmax(0,1fr)] lg:gap-x-20"
               >
                 <span
-                  className="font-display text-ember-600"
-                  style={{
-                    fontSize: "clamp(1.6rem, 1rem + 1.6vw, 2.5rem)",
-                    lineHeight: 1,
-                    letterSpacing: "-0.02em",
-                  }}
+                  className="font-display text-display-xs text-ember-600"
+                  style={{ lineHeight: 1, letterSpacing: "-0.02em" }}
                   aria-hidden="true"
                 >
                   {String(idx + 1).padStart(2, "0")}
                 </span>
                 <div>
                   <h2
-                    className="font-display text-ink-950"
-                    style={{
-                      fontSize: "clamp(1.75rem, 1.15rem + 2vw, 2.75rem)",
-                      lineHeight: 1.08,
-                      letterSpacing: "-0.025em",
-                    }}
+                    className="font-display text-display-xs text-ink-950"
+                    style={{ lineHeight: 1.08, letterSpacing: "-0.025em" }}
                   >
                     {title}
                   </h2>
                   <p
-                    className="mt-5 max-w-[62ch] text-fog-700"
-                    style={{
-                      fontSize: "clamp(1.05rem, 0.95rem + 0.3vw, 1.2rem)",
-                      lineHeight: 1.6,
-                    }}
+                    className="mt-5 max-w-[62ch] text-body-lg text-fog-700"
+                    style={{ lineHeight: 1.6 }}
                   >
                     {body}
                   </p>
@@ -225,12 +200,8 @@ export async function AboutPage({ params, topic }: AboutProps & { topic: Topic }
         <div className="mx-auto max-w-[1200px] px-6 sm:px-10 lg:px-20">
           <div className="flex flex-col gap-6 border-t border-ink-950/15 pt-10 md:flex-row md:items-end md:justify-between md:gap-10">
             <p
-              className="max-w-[26ch] font-display text-ink-950"
-              style={{
-                fontSize: "clamp(1.5rem, 1rem + 1.6vw, 2.5rem)",
-                lineHeight: 1.08,
-                letterSpacing: "-0.025em",
-              }}
+              className="max-w-[26ch] font-display text-display-xs text-ink-950"
+              style={{ lineHeight: 1.08, letterSpacing: "-0.025em" }}
             >
               {topic === "board" ? copy.write : t("home.heroServices")}
             </p>

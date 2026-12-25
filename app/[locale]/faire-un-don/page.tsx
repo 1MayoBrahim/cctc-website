@@ -54,20 +54,13 @@ export default async function Donate({ params, searchParams }: Props) {
             paddingBottom: "var(--space-section-lg)",
           }}
         >
-          <p
-            className="font-body text-saffron-300"
-            style={{ fontSize: "clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem)" }}
-          >
+          <p className="font-body text-body text-saffron-300">
             {en ? "Support the Centre" : "Soutenir le Centre"}
           </p>
           <h1
             id="donate-hero-title"
-            className="mt-6 max-w-[22ch] font-display text-paper-50"
-            style={{
-              fontSize: "clamp(2.75rem, 1.8rem + 4.5vw, 6.5rem)",
-              lineHeight: 0.98,
-              letterSpacing: "-0.03em",
-            }}
+            className="mt-6 max-w-[22ch] font-display text-display-lg text-paper-50"
+            style={{ lineHeight: 0.98, letterSpacing: "-0.03em" }}
           >
             {en ? (
               <>
@@ -80,11 +73,8 @@ export default async function Donate({ params, searchParams }: Props) {
             )}
           </h1>
           <p
-            className="mt-10 max-w-[56ch] text-paper-200"
-            style={{
-              fontSize: "clamp(1.1rem, 1rem + 0.5vw, 1.35rem)",
-              lineHeight: 1.55,
-            }}
+            className="mt-10 max-w-[56ch] text-body-lg text-paper-200"
+            style={{ lineHeight: 1.55 }}
           >
             {en
               ? "The CCTC is a registered Canadian charity. Your gift funds the welcome, the referrals, the cultural moments, and the daily work of integration for the Chadian community in Canada."
@@ -110,20 +100,13 @@ export default async function Donate({ params, searchParams }: Props) {
         >
           <div className="grid gap-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-20">
             <div>
-              <p
-                className="font-body text-ember-700"
-                style={{ fontSize: "clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem)" }}
-              >
+              <p className="font-body text-body text-ember-700">
                 {en ? "Why give" : "Pourquoi donner"}
               </p>
               <h2
                 id="why-give-title"
-                className="mt-6 max-w-[22ch] font-display text-ink-950"
-                style={{
-                  fontSize: "clamp(2rem, 1.4rem + 2.4vw, 3.5rem)",
-                  lineHeight: 1.05,
-                  letterSpacing: "-0.02em",
-                }}
+                className="mt-6 max-w-[22ch] font-display text-display-sm text-ink-950"
+                style={{ lineHeight: 1.05, letterSpacing: "-0.02em" }}
               >
                 {en ? (
                   <>
@@ -138,11 +121,8 @@ export default async function Donate({ params, searchParams }: Props) {
                 )}
               </h2>
               <div
-                className="mt-8 space-y-5 text-fog-700"
-                style={{
-                  fontSize: "clamp(1rem, 0.96rem + 0.2vw, 1.12rem)",
-                  lineHeight: 1.65,
-                }}
+                className="mt-8 space-y-5 text-body text-fog-700"
+                style={{ lineHeight: 1.65 }}
               >
                 <p>
                   {en
@@ -168,12 +148,8 @@ export default async function Donate({ params, searchParams }: Props) {
                 {en ? "Registered charity" : "Organisme de bienfaisance enregistré"}
               </p>
               <p
-                className="mt-4 font-display text-ink-950"
-                style={{
-                  fontSize: "clamp(1.4rem, 1.1rem + 0.8vw, 1.9rem)",
-                  lineHeight: 1.15,
-                  letterSpacing: "-0.01em",
-                }}
+                className="mt-4 font-display text-display-xs text-ink-950"
+                style={{ lineHeight: 1.15, letterSpacing: "-0.01em" }}
               >
                 Centre Communautaire Tchadien du Canada
               </p>
@@ -221,20 +197,13 @@ export default async function Donate({ params, searchParams }: Props) {
             paddingBottom: "var(--space-section-md)",
           }}
         >
-          <p
-            className="font-body text-ember-700"
-            style={{ fontSize: "clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem)" }}
-          >
+          <p className="font-body text-body text-ember-700">
             {en ? "How to give" : "Comment donner"}
           </p>
           <h2
             id="how-give-title"
-            className="mt-6 max-w-[24ch] font-display text-ink-950"
-            style={{
-              fontSize: "clamp(2rem, 1.4rem + 2.4vw, 3.5rem)",
-              lineHeight: 1.05,
-              letterSpacing: "-0.02em",
-            }}
+            className="mt-6 max-w-[24ch] font-display text-display-sm text-ink-950"
+            style={{ lineHeight: 1.05, letterSpacing: "-0.02em" }}
           >
             {en ? (
               <>
@@ -257,11 +226,8 @@ export default async function Donate({ params, searchParams }: Props) {
                 01
               </p>
               <h3
-                className="mt-4 font-display text-ink-950"
-                style={{
-                  fontSize: "clamp(1.3rem, 1.1rem + 0.5vw, 1.6rem)",
-                  lineHeight: 1.15,
-                }}
+                className="mt-4 font-display text-lede text-ink-950"
+                style={{ lineHeight: 1.15 }}
               >
                 {en ? "By cheque" : "Par chèque"}
               </h3>
@@ -280,11 +246,8 @@ export default async function Donate({ params, searchParams }: Props) {
                 02
               </p>
               <h3
-                className="mt-4 font-display text-ink-950"
-                style={{
-                  fontSize: "clamp(1.3rem, 1.1rem + 0.5vw, 1.6rem)",
-                  lineHeight: 1.15,
-                }}
+                className="mt-4 font-display text-lede text-ink-950"
+                style={{ lineHeight: 1.15 }}
               >
                 {en ? "By contacting the Centre" : "En joignant le Centre"}
               </h3>
@@ -323,11 +286,8 @@ export default async function Donate({ params, searchParams }: Props) {
                 03
               </p>
               <h3
-                className="mt-4 font-display text-paper-50"
-                style={{
-                  fontSize: "clamp(1.3rem, 1.1rem + 0.5vw, 1.6rem)",
-                  lineHeight: 1.15,
-                }}
+                className="mt-4 font-display text-lede text-paper-50"
+                style={{ lineHeight: 1.15 }}
               >
                 {en ? "Online — coming soon" : "En ligne — bientôt"}
               </h3>
@@ -364,20 +324,13 @@ export default async function Donate({ params, searchParams }: Props) {
               paddingBottom: "var(--space-section-md)",
             }}
           >
-            <p
-              className="font-body text-ember-700"
-              style={{ fontSize: "clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem)" }}
-            >
+            <p className="font-body text-body text-ember-700">
               {en ? "Test environment" : "Environnement de test"}
             </p>
             <h2
               id="test-title"
-              className="mt-6 font-display text-ink-950"
-              style={{
-                fontSize: "clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem)",
-                lineHeight: 1.1,
-                letterSpacing: "-0.02em",
-              }}
+              className="mt-6 font-display text-display-xs text-ink-950"
+              style={{ lineHeight: 1.1, letterSpacing: "-0.02em" }}
             >
               {en ? "Checkout simulation" : "Simulation de don"}
             </h2>

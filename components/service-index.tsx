@@ -82,12 +82,8 @@ export async function ServiceIndex({ href }: { href: string }) {
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3
-                  className="flex-1 text-balance font-display text-paper-50 transition-colors group-hover:text-saffron-300"
-                  style={{
-                    fontSize: "clamp(1.4rem, 1.05rem + 1vw, 2rem)",
-                    lineHeight: 1.1,
-                    letterSpacing: "-0.02em",
-                  }}
+                  className="flex-1 text-balance font-display text-display-xs text-paper-50 transition-colors group-hover:text-saffron-300"
+                  style={{ lineHeight: 1.1, letterSpacing: "-0.02em" }}
                 >
                   {t(`${key}.title`)}
                 </h3>
