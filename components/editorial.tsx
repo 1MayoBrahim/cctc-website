@@ -244,16 +244,14 @@ export async function Editorial({
             )}
           </div>
         </>
-      ) : (
+      ) : entries === null || active ? (
         <div className="mt-10 border-l-4 border-saffron-500 bg-paper-50 p-7">
           <p className="text-lg">
             {entries === null
               ? copy.unavailable
-              : active
-                ? locale === "en"
-                  ? "No articles in this category yet."
-                  : "Aucun article dans cette catégorie pour le moment."
-                : section.empty}
+              : locale === "en"
+                ? "No articles in this category yet."
+                : "Aucun article dans cette catégorie pour le moment."}
           </p>
           <a
             href="#contact"
@@ -262,6 +260,72 @@ export async function Editorial({
             {copy.contact}
           </a>
         </div>
+      ) : (
+        <section
+          aria-labelledby="empty-title"
+          className="mt-12 rounded-2xl border border-ink-950/10 bg-paper-50 p-8 sm:p-12"
+        >
+          <p
+            className="font-body text-ember-700"
+            style={{ fontSize: "clamp(0.9rem, 0.85rem + 0.2vw, 1rem)" }}
+          >
+            {locale === "en" ? "In preparation" : "En préparation"}
+          </p>
+          <h2
+            id="empty-title"
+            className="mt-5 max-w-[22ch] font-display text-ink-950"
+            style={{
+              fontSize: "clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem)",
+              lineHeight: 1.1,
+              letterSpacing: "-0.02em",
+            }}
+          >
+            {collection === "blog"
+              ? locale === "en"
+                ? "Fresh writing is on the way."
+                : "De nouvelles publications arrivent."
+              : locale === "en"
+                ? "The next gathering is being planned."
+                : "Le prochain rassemblement se prépare."}
+          </h2>
+          <p
+            className="mt-6 max-w-[56ch] text-fog-700"
+            style={{
+              fontSize: "clamp(1rem, 0.96rem + 0.2vw, 1.12rem)",
+              lineHeight: 1.6,
+            }}
+          >
+            {collection === "blog"
+              ? locale === "en"
+                ? "While we prepare the next stories from the Centre, you can follow along through the newsletter, discover our mission, or write to us directly."
+                : "Pendant que nous préparons les prochaines publications du Centre, vous pouvez suivre nos nouvelles par infolettre, découvrir notre mission ou nous écrire directement."
+              : locale === "en"
+                ? "The calendar is being updated. Subscribe to the newsletter to be notified as soon as a new activity opens, or reach out with an idea."
+                : "Le calendrier est en cours de mise à jour. Abonnez-vous à l'infolettre pour être averti·e dès qu'une nouvelle activité est annoncée, ou proposez-nous une idée."}
+          </p>
+          <div className="mt-8 flex flex-wrap gap-x-3 gap-y-3">
+            <a
+              href={`${locale === "en" ? "/en" : ""}/infolettre`}
+              className="inline-flex min-h-11 items-center gap-2 bg-ember-600 px-5 py-3 text-sm font-semibold text-paper-50 transition hover:bg-ember-500"
+            >
+              {locale === "en" ? "Subscribe to the newsletter" : "S'abonner à l'infolettre"}
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+            <a
+              href={`${locale === "en" ? "/en" : ""}/qui-sommes-nous`}
+              className="inline-flex min-h-11 items-center gap-2 border border-ink-950/25 px-5 py-3 text-sm font-semibold text-ink-950 transition hover:border-ember-600 hover:text-ember-700"
+            >
+              {locale === "en" ? "About the Centre" : "Le Centre"}
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+            <a
+              href={`${locale === "en" ? "/en" : ""}/contact`}
+              className="inline-flex min-h-11 items-center gap-2 px-5 py-3 text-sm font-semibold text-ink-950 underline decoration-ember-600/40 underline-offset-4 transition hover:decoration-ember-600"
+            >
+              {copy.contact}
+            </a>
+          </div>
+        </section>
       )}
     </article>
   );

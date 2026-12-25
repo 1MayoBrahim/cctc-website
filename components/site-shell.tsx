@@ -65,7 +65,7 @@ export async function Footer() {
             <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.12em] text-saffron-500 before:h-0.5 before:w-8 before:shrink-0 before:bg-saffron-500">
               {en ? "The Centre" : "Le Centre"}
             </p>
-            <h2 className="mt-5 max-w-[22ch] text-balance font-display text-4xl text-paper-50 sm:text-5xl">
+            <h2 className="mt-5 max-w-[22ch] text-balance font-display text-4xl text-paper-50 hyphens-none [overflow-wrap:normal] sm:text-5xl">
               {t("meta.siteName")}
             </h2>
             <p className="mt-6 max-w-[52ch] text-lg text-paper-200">
@@ -79,7 +79,7 @@ export async function Footer() {
                 alt={en ? "Chad" : "Tchad"}
                 loading="lazy"
                 decoding="async"
-                className="rounded-[2px]"
+                className="rounded-xs"
               />
               <span className="text-xs font-medium tracking-wide text-paper-100">
                 {en ? "Chadian community of Canada" : "Communauté tchadienne du Canada"}
